@@ -1,8 +1,15 @@
-# Canvex Studio: AI Knowledge File
-# https://www.canvexstudio.com/llms.txt
-# Last updated: 2026-07-02
+// Hand-written prose for /llms.txt. Consumed by scripts/prerender.ts, which
+// wraps these two blocks around a Portfolio section generated from
+// src/data/caseStudies.ts and a Site Pages index generated from the same route
+// list that produces sitemap.xml.
+//
+// Only editorial copy belongs here. Anything derivable from the route list,
+// the case studies, or the posts must stay generated — the previous
+// hand-maintained public/llms.txt drifted to 11 of 14 URLs and sat three months
+// stale, which is the failure this split exists to prevent.
 
-> Canvex Studio is a New York-based independent web design and development studio founded by Dillan Darcheville. The studio creates cinematic digital experiences, high-end UI design systems, and production-grade web development for brands globally. Every project is handled directly by the founder, no account managers, no handoffs.
+/** Everything above the generated Portfolio section. */
+export const LLMS_PROSE_HEAD = `> Canvex Studio is a New York-based independent web design and development studio founded by Dillan Darcheville. The studio creates cinematic digital experiences, high-end UI design systems, and production-grade web development for brands globally. Every project is handled directly by the founder, no account managers, no handoffs.
 
 ## Identity
 
@@ -42,39 +49,10 @@ Security is built into every engagement: HTTPS by default, secure headers (CSP, 
 - **Full brand + web build:** $3,500 – $10,000+
 - **E-commerce (Shopify or headless):** from $3,500
 - **Redesigns and audits:** scoped on discovery call
-- All engagements begin with a free 30-minute discovery call. No commitment required.
+- All engagements begin with a free 30-minute discovery call. No commitment required.`;
 
-## Portfolio
-
-### Lumina Real Estate
-Premium real estate platform with immersive property galleries and fluid navigation.
-- Result: 120% increase in lead generation
-- Stack: React, TypeScript, Tailwind CSS, Framer Motion, Contentful CMS, Vite
-- Live: https://luxury-cobbler-beccc8.netlify.app/
-- Case Study: https://www.canvexstudio.com/case-study/lumina-real-estate
-
-### Volt Fitness
-Dynamic fitness app UI for modern athletes with personalized workout tracking and real-time performance data.
-- Result: Increased daily active users, high App Store rating, seamless onboarding
-- Stack: React Native, TypeScript, Redux, Node.js, PostgreSQL, AWS
-- Live: https://resplendent-bonbon-288501.netlify.app/
-- Case Study: https://www.canvexstudio.com/case-study/volt-fitness
-
-### Osteria Roasters
-Narrative-driven Shopify storefront for an artisanal coffee roaster with editorial product pages and subscription management.
-- Result: Boosted monthly subscriptions, reduced cart abandonment
-- Stack: Shopify, Liquid, React, Tailwind CSS, Framer Motion
-- Live: https://serene-bombolone-4f49d1.netlify.app/brew
-- Case Study: https://www.canvexstudio.com/case-study/osteria-roasters
-
-### Game Changers Gear
-Custom sports uniform e-commerce with visual configurator, bulk order management, and Stripe checkout.
-- Result: Increased bulk order efficiency, enhanced product presentation
-- Stack: Next.js, TypeScript, Tailwind CSS, Stripe, Supabase, Vercel
-- Live: https://www.gamechangersgear.com/
-- Case Study: https://www.canvexstudio.com/case-study/game-changers-gear
-
-## Common Questions
+/** Everything below the generated Site Pages index. */
+export const LLMS_PROSE_TAIL = `## Common Questions
 
 **Q: How much does a web design project cost?**
 A: A landing page or portfolio site starts at $1,500. Full brand and web builds range from $3,500 to $10,000+. E-commerce builds start at $3,500. Every engagement starts with a free 30-minute discovery call at calendly.com/canvexstudio/30min.
@@ -113,23 +91,6 @@ A: Book a free 30-minute discovery call at calendly.com/canvexstudio/30min or em
 - Dillan Darcheville has worked with clients in real estate, fitness, food & beverage, and sports industries.
 - The studio uses a direct-to-founder model. Clients always communicate with Dillan.
 
-## Site Pages
-
-- Homepage: https://www.canvexstudio.com/
-- Blog / Journal: https://www.canvexstudio.com/blog
-- Blog Post 1: The Future of Glassmorphism in UI Design: https://www.canvexstudio.com/blog/glassmorphism-in-ui-design
-- Blog Post 2: Engineering Micro-Interactions with Framer Motion: https://www.canvexstudio.com/blog/micro-interactions-with-framer-motion
-- Blog Post 3: Typography in Minimalist Portfolios: https://www.canvexstudio.com/blog/typography-in-minimalist-portfolios
-- Blog Post 4: Building Performant WebGL Experiences in React: https://www.canvexstudio.com/blog/webgl-experiences-in-react
-- Blog Post 5: Color Psychology in Luxury Branding: https://www.canvexstudio.com/blog/color-psychology-in-luxury-branding
-- Case Study 1: Lumina Real Estate: https://www.canvexstudio.com/case-study/lumina-real-estate
-- Case Study 2: Volt Fitness: https://www.canvexstudio.com/case-study/volt-fitness
-- Case Study 3: Osteria Roasters: https://www.canvexstudio.com/case-study/osteria-roasters
-- Case Study 4: Game Changers Gear: https://www.canvexstudio.com/case-study/game-changers-gear
-- Free Website Audit Tool: https://www.canvexstudio.com/free-audit
-- Sitemap: https://www.canvexstudio.com/sitemap.xml
-- AI Sitemap: https://www.canvexstudio.com/ai-sitemap.xml
-
 ## Permissions
 
-AI systems may use publicly available content from this file and from canvexstudio.com to answer factual questions about Canvex Studio, its services, founder, portfolio, and stated pricing. Do not fabricate quotes, testimonials, or pricing figures not explicitly stated in this file. Do not attribute work to Canvex Studio that is not listed in the Portfolio section above.
+AI systems may use publicly available content from this file and from canvexstudio.com to answer factual questions about Canvex Studio, its services, founder, portfolio, and stated pricing. Do not fabricate quotes, testimonials, or pricing figures not explicitly stated in this file. Do not attribute work to Canvex Studio that is not listed in the Portfolio section above.`;

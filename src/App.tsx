@@ -10,6 +10,7 @@ const BlogIndex     = lazy(() => import('./pages/BlogIndex'));
 const FreeAudit       = lazy(() => import('./pages/FreeAudit'));
 const TermsOfService  = lazy(() => import('./pages/TermsOfService'));
 const PrivacyPolicy   = lazy(() => import('./pages/PrivacyPolicy'));
+const NotFound        = lazy(() => import('./pages/NotFound'));
 const CookieConsent = lazy(() => import('./components/CookieConsent'));
 const AIChatWidget  = lazy(() => import('./components/AIChatWidget'));
 const ScrollProgress = lazy(() => import('./components/ScrollProgress'));
@@ -38,6 +39,8 @@ export default function App() {
               <Route path="/free-audit" element={<FreeAudit />} />
               <Route path="/terms" element={<TermsOfService />} />
               <Route path="/privacy" element={<PrivacyPolicy />} />
+              {/* Must stay last: matches anything the routes above did not. */}
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>

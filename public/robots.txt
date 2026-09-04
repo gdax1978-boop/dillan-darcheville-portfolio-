@@ -47,4 +47,3 @@ User-agent: SemrushBot
 Crawl-delay: 10
 
 Sitemap: https://www.canvexstudio.com/sitemap.xml
-Sitemap: https://www.canvexstudio.com/ai-sitemap.xml

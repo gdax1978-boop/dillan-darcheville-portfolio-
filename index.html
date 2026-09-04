@@ -22,7 +22,6 @@
     <meta name="color-scheme" content="dark" />
     <title>Dillan Darcheville | Web Designer &amp; Developer, New York</title>
     <meta name="description" content="New York web designer &amp; developer crafting cinematic digital experiences for global brands. Creative direction, interface design, web development. Book a free call." />
-    <meta name="keywords" content="web designer New York, web developer NYC, UI designer, creative director, interface design, Dillan Darcheville, Canvex Studio, freelance web design, React developer New York, web design agency NYC" />
     <meta name="author" content="Dillan Darcheville" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="geo.region" content="US-NY" />
@@ -228,33 +227,26 @@
           </head>
   <body>
     <div id="root"></div>
-    <!-- Static fallback for non-JS crawlers -->
-    <noscript>
-      <h1>Dillan Darcheville, Web Designer &amp; Developer, New York</h1>
-      <p>Canvex Studio is a New York-based independent creative and engineering studio delivering cinematic digital experiences, high-end web design, and production-grade development for brands globally. Founded by Dillan Darcheville, the studio specializes in Creative Direction, Interface Design, Web Development, and Experience Design.</p>
-      <p>Based in New York, NY 10001. Serving clients globally. Email: canvexstudio@gmail.com. Book a free 30-minute discovery call: calendly.com/canvexstudio/30min</p>
+    <!-- Static fallback for non-JS crawlers. scripts/prerender.ts replaces this
+         whole element per route, matching on id="crawler-fallback"; what is here
+         is only the build-time default the homepage template ships with. The
+         page's actual copy lives in the fallback block inside #root, so this
+         carries navigation and identity only, and no <h1> — that would give the
+         document a second one. -->
+    <noscript id="crawler-fallback">
+      <p><strong>Canvex Studio</strong> — New York-based web design and development studio founded by Dillan Darcheville.</p>
+      <nav aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#work">Work</a>
+        <a href="/blog">Journal</a>
+        <a href="/free-audit">Free Site Audit</a>
+        <a href="/#contact">Contact</a>
+      </nav>
       <address itemscope itemtype="https://schema.org/LocalBusiness">
         <span itemprop="name">Canvex Studio</span><br />
         <span itemprop="addressLocality">New York</span>, <span itemprop="addressRegion">NY</span> <span itemprop="postalCode">10001</span><br />
         <a href="mailto:canvexstudio@gmail.com" itemprop="email">canvexstudio@gmail.com</a>
       </address>
-      <nav>
-        <a href="/">Home</a>
-        <a href="/#work">Work</a>
-        <a href="/#services">Services</a>
-        <a href="/#about">About</a>
-        <a href="/#contact">Contact</a>
-        <a href="/blog">Journal</a>
-        <a href="/blog/glassmorphism-in-ui-design">The Future of Glassmorphism in UI Design</a>
-        <a href="/blog/micro-interactions-with-framer-motion">Engineering Micro-Interactions with Framer Motion</a>
-        <a href="/blog/typography-in-minimalist-portfolios">Typography in Minimalist Portfolios</a>
-        <a href="/blog/webgl-experiences-in-react">Building Performant WebGL Experiences in React</a>
-        <a href="/blog/color-psychology-in-luxury-branding">Color Psychology in Luxury Branding</a>
-        <a href="/case-study/lumina-real-estate">Lumina Real Estate Case Study</a>
-        <a href="/case-study/volt-fitness">Volt Fitness Case Study</a>
-        <a href="/case-study/osteria-roasters">Osteria Roasters Case Study</a>
-        <a href="/case-study/game-changers-gear">Game Changers Gear Case Study</a>
-      </nav>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

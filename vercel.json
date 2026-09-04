@@ -10,9 +10,6 @@
     { "source": "/case-study/3", "destination": "/case-study/osteria-roasters", "permanent": true },
     { "source": "/case-study/4", "destination": "/case-study/game-changers-gear", "permanent": true }
   ],
-  "rewrites": [
-    { "source": "/((?!api/)(?!.*\\.[^/]+$).*)", "destination": "/index.html" }
-  ],
   "headers": [
     {
       "source": "/assets/:path*",
