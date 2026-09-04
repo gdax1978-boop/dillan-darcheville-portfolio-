@@ -16,7 +16,16 @@ const POSTS = Object.values(ALL_POSTS).slice(0, 3).map((p) => ({
 
 export default function BlogSection() {
   return (
-    <section id="blog" aria-label="Blog" className="py-32 px-6 md:px-12 max-w-7xl mx-auto w-full">
+    /* data-self-reveal opts this section out of the GSAP reveal in Home.tsx.
+       Its cards animate themselves via motion below, and Home's selector
+       ([class*="grid"] > *) matched them too — GSAP's inline opacity:0 then
+       outlived motion's transform and left the cards permanently invisible. */
+    <section
+      id="blog"
+      aria-label="Blog"
+      data-self-reveal
+      className="py-32 px-6 md:px-12 max-w-7xl mx-auto w-full"
+    >
       <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
         <div className="max-w-xl">
           <h2 className="text-4xl md:text-6xl font-display font-bold tracking-tight mb-6 uppercase text-white">INSIGHTS</h2>
