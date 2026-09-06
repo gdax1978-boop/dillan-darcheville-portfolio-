@@ -1,0 +1,48 @@
+name: Gate
+
+# canvexstudio.com's deployment gate, running on canvex-node's own act-runner.
+#
+# Scope (2026-09-06, deliberately narrow): only checks that genuinely inspect
+# the code being pushed. seo-check / content-check / lhci are NOT included yet
+# — they hardcode https://www.canvexstudio.com and would test the live site,
+# not this push, so running them here would be theater. See the vault's
+# gitea-actions-gate runbook.
+#
+# Mirror step is a DRY RUN — it logs what it would push to GitHub but does not
+# push. No GitHub credential is wired in yet. Flip to a real push once this
+# gate has been trusted for a while.
+
+on:
+  push:
+    branches: ['**']
+
+jobs:
+  gate:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The runner image (localhost/canvex-gate-runner:v1) already bakes in
+      # node v20.15.1 and pnpm 9.15.9 — matches this repo's pnpm-lock.yaml
+      # (lockfileVersion 9.0) exactly, so no setup-node/setup-pnpm step, no
+      # extra downloads on this box's HDD.
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint (tsc --noEmit)
+        run: pnpm run lint
+
+      - name: Build (vite build + prerender)
+        run: pnpm run build
+
+      - name: Security gates (SCA + gitleaks + SAST, Trivy if present)
+        run: pnpm run security:gates
+
+      - name: Mirror to GitHub (DRY RUN — not wired live yet)
+        if: success()
+        run: |
+          echo "✅ All gates passed for ${{ gitea.sha }} on ${{ gitea.ref_name }}."
+          echo "Would run: git push github ${{ gitea.ref_name }}"
+          echo "(dry run — no GitHub credential configured, nothing was pushed)"
