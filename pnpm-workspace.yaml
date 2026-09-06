@@ -2,3 +2,24 @@ allowBuilds:
   '@google/genai': true
   esbuild: true
   protobufjs: true
+
+overrides:
+  # brace-expansion has independent CVE histories on its 1.x and 5.x lines —
+  # both are in play here via two different minimatch majors. Scoped so
+  # minimatch@3's expected 1.x API isn't force-upgraded to the incompatible 5.x.
+  'minimatch@3>brace-expansion': '>=1.1.18'
+  'minimatch@10>brace-expansion': '>=5.0.8'
+  ip-address: '>=10.3.1'
+  postcss: '>=8.5.23'
+  browserslist: '>=4.28.7'
+  qs: '>=6.16.0'
+  body-parser: '>=1.20.6'
+  uuid: '>=11.1.1'
+  protobufjs: '>=7.6.5'
+  nanoid: '>=3.3.18'
+  js-yaml: '>=3.15.1'
+  tmp: '>=0.2.6'
+  # extract-zip has NO patched version upstream (audit reports patched: none).
+  # Its only path in was @lhci/cli -> lighthouse -> puppeteer-core, which this
+  # gate doesn't even run yet (see gate.yml/pre-receive hook comments) — removed
+  # @lhci/cli from devDependencies instead of suppressing an unfixable finding.

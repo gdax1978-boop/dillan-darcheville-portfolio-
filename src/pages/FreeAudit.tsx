@@ -139,8 +139,17 @@ function normalizeUrl(raw: string): string {
   if (!s) return '';
 
   const host = s.split(/[/?#]/)[0];                   // host = before first / ? #
-  // Must look like a real domain: label(s) + 2+ char TLD.
-  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(host)) return '';
+  // Must look like a real domain: label(s) + 2+ char TLD. Validated per-label
+  // (not one combined regex) so there's no ambiguous overlap between the
+  // repeated label group and the trailing TLD match — that shape is what
+  // makes a regex vulnerable to catastrophic backtracking (ReDoS) on
+  // adversarial input, which matters here since `raw` is visitor-typed.
+  const labels = host.split('.');
+  const isValidDomain =
+    labels.length >= 2 &&
+    labels.every((label) => /^[a-z0-9-]+$/i.test(label)) &&
+    /^[a-z]{2,}$/i.test(labels[labels.length - 1]);
+  if (!isValidDomain) return '';
 
   return `https://${s}`;
 }
