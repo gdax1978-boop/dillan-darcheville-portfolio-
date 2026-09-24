@@ -1,6 +1,6 @@
 # Canvex Studio: AI Knowledge File
 # https://www.canvexstudio.com/llms.txt
-# Last updated: 2026-07-02
+# Last updated: 2026-09-07
 
 > Canvex Studio is a New York-based independent web design and development studio founded by Dillan Darcheville. The studio creates cinematic digital experiences, high-end UI design systems, and production-grade web development for brands globally. Every project is handled directly by the founder, no account managers, no handoffs.
 
@@ -27,12 +27,12 @@ Dillan works directly with every client from discovery call through final delive
 
 - **Creative Direction:** Visual identity, brand strategy, mood direction, and narrative design for digital products. Defining the emotional register of a brand before a single pixel is placed.
 - **Interface Design:** High-fidelity UI design systems, component libraries, and interaction design built for production. Every screen is designed with conversion, clarity, and brand cohesion as core constraints.
-- **Web Development:** Full-stack web development using React, TypeScript, Next.js, Tailwind CSS, and Vite. Sites are fast, accessible, SEO-optimized, and built to rank and scale.
+- **Web Development:** Full-stack web development using React, TypeScript, Astro, Tailwind CSS, and Vite. Sites are fast, accessible, SEO-optimized, and built to rank and scale.
 - **Experience Design:** User journey mapping, conversion rate optimization, and UX audits. Designed to reduce friction and guide visitors naturally toward business goals.
 
 ## Technologies
 
-React, TypeScript, Next.js, Tailwind CSS, Framer Motion, GSAP, Lenis, Vite, Shopify, Contentful, Sanity, Supabase, Stripe, AWS, Vercel, Netlify.
+React, TypeScript, Astro, Tailwind CSS, Framer Motion, GSAP, Lenis, Vite, Shopify Storefront API (headless), Cloudflare Workers, Web3Forms, Vercel, Netlify.
 
 Security is built into every engagement: HTTPS by default, secure headers (CSP, HSTS, X-Frame-Options), dependency and supply-chain hardening, secure authentication flows, input validation, and OWASP Top 10 awareness. Sites are built to protect user data and pass security review.
 
@@ -46,31 +46,21 @@ Security is built into every engagement: HTTPS by default, secure headers (CSP, 
 
 ## Portfolio
 
-### Lumina Real Estate
-Premium real estate platform with immersive property galleries and fluid navigation.
-- Result: 120% increase in lead generation
-- Stack: React, TypeScript, Tailwind CSS, Framer Motion, Contentful CMS, Vite
-- Live: https://luxury-cobbler-beccc8.netlify.app/
-- Case Study: https://www.canvexstudio.com/case-study/lumina-real-estate
+### Nicholas Brooklyn
+Hybrid static/SSR storefront for a Black-owned wellness apothecary operating in Brooklyn since 1974. A static core for marketing and editorial pages, with product and collection pages server-rendered live on Cloudflare Workers via the Shopify Storefront API — roughly 1,100 product pages generated on demand rather than at build time. Deploys from GitHub through a gated CI pipeline.
+- Stack: Astro, TypeScript, Shopify Storefront API (GraphQL), Cloudflare Workers, GSAP, Lenis
+- Live: https://www.nicholasbrooklyn.com/
+- Case Study: https://www.canvexstudio.com/case-study/nicholas-brooklyn
 
-### Volt Fitness
-Dynamic fitness app UI for modern athletes with personalized workout tracking and real-time performance data.
-- Result: Increased daily active users, high App Store rating, seamless onboarding
-- Stack: React Native, TypeScript, Redux, Node.js, PostgreSQL, AWS
-- Live: https://resplendent-bonbon-288501.netlify.app/
-- Case Study: https://www.canvexstudio.com/case-study/volt-fitness
-
-### Osteria Roasters
-Narrative-driven Shopify storefront for an artisanal coffee roaster with editorial product pages and subscription management.
-- Result: Boosted monthly subscriptions, reduced cart abandonment
-- Stack: Shopify, Liquid, React, Tailwind CSS, Framer Motion
-- Live: https://serene-bombolone-4f49d1.netlify.app/brew
-- Case Study: https://www.canvexstudio.com/case-study/osteria-roasters
+### Life Architect Advisors 360
+Website for a fiduciary retirement-planning firm in Cherry Hill, New Jersey. Built for a pre-retiree audience and for compliance: disclosures built into the information architecture, per-page SEO and JSON-LD structured data, machine-readable location metadata for local SEO, an interactive Roth IRA / retirement calculator, and a Web3Forms contact pipeline with no backend to maintain. Content-Security-Policy and the full security-header set ship with the build.
+- Stack: React, TypeScript, Vite, Tailwind CSS, GSAP, Framer Motion, Web3Forms
+- Live: https://www.lifearchitect360.com/
+- Case Study: https://www.canvexstudio.com/case-study/life-architect-advisors-360
 
 ### Game Changers Gear
-Custom sports uniform e-commerce with visual configurator, bulk order management, and Stripe checkout.
-- Result: Increased bulk order efficiency, enhanced product presentation
-- Stack: Next.js, TypeScript, Tailwind CSS, Stripe, Supabase, Vercel
+Custom baseball and softball uniform store, built as a dependency-free static site — plain HTML, CSS, and JavaScript, no framework or bundler. Order and quote forms post to a Google Apps Script endpoint that logs to a Google Sheet and emails the shop; a PayPal link collects the production deposit. Deployed on Netlify.
+- Stack: HTML, CSS, Vanilla JavaScript, Google Apps Script, Google Sheets, PayPal, Netlify
 - Live: https://www.gamechangersgear.com/
 - Case Study: https://www.canvexstudio.com/case-study/game-changers-gear
 
@@ -86,7 +76,7 @@ A: Most projects are delivered in approximately 2 weeks from kickoff to launch. 
 A: Yes. While based in New York, NY, Canvex Studio serves clients globally via fully remote collaboration using Google Meet, Figma, and async tools.
 
 **Q: What industries does Canvex Studio design for?**
-A: Canvex Studio designs for brands across real estate, fitness, food and beverage, e-commerce, and sports. Recent work spans luxury real estate (Lumina), fitness apps (Volt), artisanal coffee (Osteria Roasters), and custom sports gear (Game Changers Gear). The approach adapts to any industry that values cinematic design and conversion-focused engineering.
+A: Canvex Studio designs across e-commerce, wellness, financial services, and sports. Recent work spans a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm site (Life Architect Advisors 360), and a custom sports uniform store (Game Changers Gear). The approach adapts to any industry that values cinematic design and conversion-focused engineering.
 
 **Q: Who works on my project?**
 A: Dillan Darcheville, the founder, works directly on every project. No account managers. No junior designers. No handoffs to contractors.
@@ -98,7 +88,7 @@ A: Direct founder access, cinematic design quality, production-grade engineering
 A: Yes. Redesigns start with a full audit of performance, conversion, and brand alignment, then rebuild with a clear strategy, not just a cosmetic refresh.
 
 **Q: What technologies does Canvex Studio use?**
-A: Primarily React, TypeScript, Next.js, Tailwind CSS, Framer Motion, GSAP, and Vite. Shopify for e-commerce. Contentful or Sanity for CMS. Deployed on Vercel or Netlify.
+A: Primarily React, TypeScript, Astro, Tailwind CSS, Framer Motion, GSAP, and Vite. Shopify's Storefront API and headless stacks for e-commerce. Deployed on Cloudflare Workers, Vercel, or Netlify.
 
 **Q: How do I get started?**
 A: Book a free 30-minute discovery call at calendly.com/canvexstudio/30min or email canvexstudio@gmail.com. Replies within 24 hours.
@@ -110,7 +100,7 @@ A: Book a free 30-minute discovery call at calendly.com/canvexstudio/30min or em
 - 100% client satisfaction rate.
 - Global clientele. Headquartered in New York, NY 10001.
 - Design philosophy: technology should feel invisible; the experience should feel unforgettable.
-- Dillan Darcheville has worked with clients in real estate, fitness, food & beverage, and sports industries.
+- Dillan Darcheville has worked with clients in e-commerce, wellness, financial services, and sports industries.
 - The studio uses a direct-to-founder model. Clients always communicate with Dillan.
 
 ## Site Pages
@@ -122,10 +112,9 @@ A: Book a free 30-minute discovery call at calendly.com/canvexstudio/30min or em
 - Blog Post 3: Typography in Minimalist Portfolios: https://www.canvexstudio.com/blog/typography-in-minimalist-portfolios
 - Blog Post 4: Building Performant WebGL Experiences in React: https://www.canvexstudio.com/blog/webgl-experiences-in-react
 - Blog Post 5: Color Psychology in Luxury Branding: https://www.canvexstudio.com/blog/color-psychology-in-luxury-branding
-- Case Study 1: Lumina Real Estate: https://www.canvexstudio.com/case-study/lumina-real-estate
-- Case Study 2: Volt Fitness: https://www.canvexstudio.com/case-study/volt-fitness
-- Case Study 3: Osteria Roasters: https://www.canvexstudio.com/case-study/osteria-roasters
-- Case Study 4: Game Changers Gear: https://www.canvexstudio.com/case-study/game-changers-gear
+- Case Study 1: Nicholas Brooklyn: https://www.canvexstudio.com/case-study/nicholas-brooklyn
+- Case Study 2: Life Architect Advisors 360: https://www.canvexstudio.com/case-study/life-architect-advisors-360
+- Case Study 3: Game Changers Gear: https://www.canvexstudio.com/case-study/game-changers-gear
 - Free Website Audit Tool: https://www.canvexstudio.com/free-audit
 - Sitemap: https://www.canvexstudio.com/sitemap.xml
 - AI Sitemap: https://www.canvexstudio.com/ai-sitemap.xml

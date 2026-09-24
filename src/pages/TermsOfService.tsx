@@ -1,3 +1,4 @@
+import { scrollToTopInstant } from '../lib/lenisInstance';
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useSEO } from '../lib/useSEO';
@@ -9,7 +10,7 @@ export default function TermsOfService() {
     '/terms'
   );
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => { scrollToTopInstant(); }, []);
 
   return (
     <main className="min-h-screen bg-[#030303] text-white pt-36 pb-24 px-6 md:px-12">

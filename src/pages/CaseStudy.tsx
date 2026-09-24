@@ -1,3 +1,4 @@
+import { scrollToTopInstant } from '../lib/lenisInstance';
 import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -12,7 +13,7 @@ export default function CaseStudy() {
   const { id } = useParams();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToTopInstant();
   }, []);
 
   const found = findCaseStudy(id);

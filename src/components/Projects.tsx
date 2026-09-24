@@ -6,38 +6,29 @@ import { GlowingStarsBackgroundCard } from '@/src/components/ui/glowing-stars';
 
 const PROJECTS = [
   {
-    slug: 'lumina-real-estate',
-    title: 'Lumina Real Estate',
-    category: 'Real Estate / Luxury',
-    description: 'A real estate platform for high-end listings, built around large, fast-loading photo galleries.',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?fm=webp&auto=format&fit=crop&q=80&w=1200',
-    link: 'https://luxury-cobbler-beccc8.netlify.app/',
+    slug: 'nicholas-brooklyn',
+    title: 'Nicholas Brooklyn',
+    category: 'E-Commerce / Wellness',
+    description: 'A hybrid static/SSR storefront for a Brooklyn wellness apothecary, ~1,100 server-rendered product pages on Astro and the Shopify Storefront API.',
+    image: '/case-nicholas-brooklyn.webp',
+    link: 'https://www.nicholasbrooklyn.com/',
     span: 'col-span-1 md:col-span-2 row-span-2'
   },
   {
-    slug: 'volt-fitness',
-    title: 'Volt Fitness',
-    category: 'Fitness / Lifestyle',
-    description: 'A fitness app built around personalized workout plans and progress tracking.',
-    image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?fm=webp&auto=format&fit=crop&q=80&w=1200',
-    link: 'https://resplendent-bonbon-288501.netlify.app/#home',
-    span: 'col-span-1 row-span-1'
-  },
-  {
-    slug: 'osteria-roasters',
-    title: 'Osteria Roasters',
-    category: 'E-Commerce / Coffee',
-    description: 'An online store for an artisanal coffee roaster, built for easy ordering and subscriptions.',
-    image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?fm=webp&auto=format&fit=crop&q=80&w=1200',
-    link: 'https://serene-bombolone-4f49d1.netlify.app/brew',
-    span: 'col-span-1 row-span-1'
+    slug: 'life-architect-advisors-360',
+    title: 'Life Architect Advisors 360',
+    category: 'Financial Services / Retirement',
+    description: 'A fast, compliance-minded site for a fiduciary retirement-planning firm in Cherry Hill, NJ, with an interactive retirement calculator and no backend to maintain.',
+    image: '/case-life-architect.webp',
+    link: 'https://www.lifearchitect360.com/',
+    span: 'col-span-1 md:col-span-2 row-span-1'
   },
   {
     slug: 'game-changers-gear',
     title: 'Game Changers Gear',
     category: 'E-Commerce / Sports',
-    description: 'Custom baseball and softball uniforms, ordered online team by team.',
-    image: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?fm=webp&auto=format&fit=crop&q=80&w=1200',
+    description: 'Custom baseball and softball uniforms, ordered team by team on a dependency-free static site with a Google Apps Script order pipeline.',
+    image: '/case-game-changers-gear.webp',
     link: 'https://www.gamechangersgear.com/',
     span: 'col-span-1 md:col-span-2 row-span-1'
   },
@@ -131,7 +122,9 @@ export default function Projects() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
 
-              <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+              {/* Revealed on hover, on keyboard focus, and always on touch screens
+                  where there is no hover — otherwise the live-site link is unreachable. */}
+              <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-4 group-hover:translate-y-0 group-focus-within:translate-y-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 transition-all duration-500">
                 <span className="text-[#00F0FF] text-xs font-bold uppercase tracking-widest mb-2">{project.category}</span>
                 <h3 className="text-white text-3xl font-display font-bold mb-4 uppercase drop-shadow-lg">{project.title}</h3>
                 <p className="text-white/80 font-light text-sm mb-6 max-w-xs">{project.description}</p>
@@ -143,10 +136,10 @@ export default function Projects() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-full bg-white text-black hover:scale-110 transition-transform focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
-                    aria-label={`View ${project.title} Live Site`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                    aria-label={`Visit ${project.title} live site (opens in a new tab)`}
                   >
-                    <ExternalLink className="w-4 h-4" />
+                    Visit site <ExternalLink className="w-4 h-4" />
                   </a>
                   <Link
                     onClick={(e) => {

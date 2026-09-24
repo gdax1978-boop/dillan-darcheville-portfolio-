@@ -1,5 +1,9 @@
 // Case study content. Imported by src/pages/CaseStudy.tsx at runtime and by
 // scripts/prerender.ts at build time. Keep free of React imports.
+//
+// Every entry here is real client work. The described stack, scope, and
+// outcomes are checked against the actual project repo before they go in —
+// see public/llms.txt, which must be kept consistent with this file by hand.
 
 export interface ProjectData {
   slug: string;
@@ -20,79 +24,84 @@ export interface ProjectData {
 
 export const projectsData: Record<string, ProjectData> = {
   '1': {
-    slug: 'lumina-real-estate',
-    title: 'Lumina Real Estate',
-    metaDescription: 'How Canvex Studio built a cinematic, high-performance real estate platform for Lumina Group, immersive galleries, fluid navigation, and a 120% increase in lead generation.',
-    client: 'Lumina Group',
-    role: 'Lead Designer & Developer',
-    duration: '2 Weeks',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?fm=webp&auto=format&fit=crop&q=80&w=2000',
-    overview: 'Lumina Real Estate needed a platform that could show off multi-million dollar listings without the site getting in the way. Large photo galleries, clean navigation, and typography that feels as considered as the properties themselves.',
-    challenge: 'The catalog covers high-end properties with a lot of detail per listing: floor plans, neighborhood data, high-resolution photography. Fitting all of that into something that still loads fast and filters well, without the interface turning cluttered or hurting SEO, was the real problem.',
-    solution: 'Built the frontend in React with lazy-loaded images and a custom design system, on a headless setup with Contentful so the marketing team can publish new listings without touching code. Vite and Framer Motion keep the site fast and the transitions smooth.',
-    results: ['120% Increase in Lead Generation', 'Optimized Mobile Experience', 'Elevated Brand Trust'],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite', 'Contentful CMS'],
+    slug: 'nicholas-brooklyn',
+    title: 'Nicholas Brooklyn',
+    metaDescription:
+      'How Canvex Studio rebuilt Nicholas Brooklyn — a Black-owned wellness apothecary operating in Brooklyn since 1974 — as a hybrid static/SSR storefront on Astro and the Shopify Storefront API, serving roughly 1,100 server-rendered product pages from Cloudflare Workers.',
+    client: 'Nicholas Brooklyn',
+    role: 'Design & Development',
+    duration: 'Ongoing',
+    image: '/case-nicholas-brooklyn.webp',
+    overview:
+      'Nicholas Brooklyn is a Black-owned wellness apothecary that has operated in Brooklyn since 1974, now run by the founder’s daughter. The catalogue runs to hundreds of products across oils, botanicals, and body care, and the previous site could not keep up. It needed a storefront that could carry a 50-year-old brand’s history and still handle a catalogue that size without a punishing build.',
+    challenge:
+      'Hundreds of Shopify products, most with multiple variants and sizes, is a lot to pre-build as static pages, and the catalogue changes often. The site also had to load fast for shoppers on phones, hold up the story of a family business now in its second generation, and move off a fragile hosting setup with no version control onto something reproducible.',
+    solution:
+      'Astro with a static core for the marketing and editorial pages, and server-rendered product and collection pages running live on Cloudflare Workers through the Shopify Storefront API, so roughly 1,100 product pages are generated on demand instead of at build time. The Shopify Admin API handles catalogue writes. GSAP and Lenis give the editorial pages restrained motion. The whole site deploys from GitHub through a gated CI pipeline.',
+    results: [
+      '~1,100 Server-Rendered Product Pages',
+      'Reproducible Git-Based Deploys',
+      'Catalogue-Scale Without Build Bloat',
+    ],
+    techStack: ['Astro', 'TypeScript', 'Shopify Storefront API', 'GraphQL', 'Cloudflare Workers', 'GSAP'],
     mockups: [
       'https://images.unsplash.com/photo-1498050108023-c5249f4df085?fm=webp&auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fm=webp&auto=format&fit=crop&q=80&w=1200'
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fm=webp&auto=format&fit=crop&q=80&w=1200',
     ],
-    link: 'https://luxury-cobbler-beccc8.netlify.app/'
+    link: 'https://www.nicholasbrooklyn.com/',
   },
   '2': {
-    slug: 'volt-fitness',
-    title: 'Volt Fitness',
-    metaDescription: 'A high-contrast fitness app UI built for Volt Athletics, personalized workout tracking, real-time performance data, and a seamless onboarding experience for modern athletes.',
-    client: 'Volt Athletics',
-    role: 'Frontend Engineer',
-    duration: '2 Weeks',
-    image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?fm=webp&auto=format&fit=crop&q=80&w=2000',
-    overview: 'Volt Fitness gives people personalized workout plans and tracks their performance in real time, aiming at the middle ground between hiring a coach and training alone with no feedback at all. Users log progress, adjust goals, and the interface is built around gamification to keep them coming back.',
-    challenge: 'The interface had to show a lot of workout data without overwhelming someone mid-set. Athletes need feedback and quick data entry while they\'re actually working out, so the UI had to stay legible in bad gym lighting, respond well to touch, and never slow down the workout itself.',
-    solution: 'Built a high-contrast UI meant for gym use, with quick-access logging and video demonstrations. React Native gets it running at native speed on iOS and Android, and Redux handles offline state so the app keeps working without signal and syncs to AWS once the connection comes back.',
-    results: ['Increased Daily Active Users', 'Seamless User Onboarding', 'High App Store Rating'],
-    techStack: ['React Native', 'TypeScript', 'Redux', 'Node.js', 'PostgreSQL', 'AWS'],
+    slug: 'life-architect-advisors-360',
+    title: 'Life Architect Advisors 360',
+    metaDescription:
+      'How Canvex Studio designed and built a fast, compliance-minded website for Life Architect Advisors 360, a fiduciary retirement-planning firm in Cherry Hill, NJ — per-page SEO, structured data, an interactive retirement calculator, and a contact pipeline with no backend to maintain.',
+    client: 'Life Architect Advisors 360',
+    role: 'Design & Development',
+    duration: '3 Weeks',
+    image: '/case-life-architect.webp',
+    overview:
+      'Life Architect Advisors 360 is a fiduciary retirement-planning firm in Cherry Hill, New Jersey. They needed a site that reads as trustworthy to a pre-retiree audience, holds up to compliance scrutiny, and ranks in local search, without a backend to babysit.',
+    challenge:
+      'Financial advisory is regulated: claims have to be defensible, disclosures have to be present and easy to find, and there can be no implied performance promises. The audience skews 55-plus and less technical, so the interface had to feel current without getting in the way. And it had to compete for local search around retirement planning in the Cherry Hill area.',
+    solution:
+      'A React and TypeScript site built with Vite and Tailwind, with restrained GSAP and Lenis motion so it feels considered rather than flashy. Per-page SEO and JSON-LD structured data, machine-readable location metadata for local SEO, and a disclosures page built into the information architecture from the start. An interactive Roth IRA and retirement calculator gives visitors a reason to engage. The contact form runs on Web3Forms, so there is no server to patch. A Content-Security-Policy and the full security-header set ship with the build.',
+    results: [
+      'Disclosure-Ready Architecture',
+      'Structured For Local Search',
+      'No Backend To Maintain',
+    ],
+    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GSAP', 'Framer Motion'],
     mockups: [
       'https://images.unsplash.com/photo-1498050108023-c5249f4df085?fm=webp&auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fm=webp&auto=format&fit=crop&q=80&w=1200'
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fm=webp&auto=format&fit=crop&q=80&w=1200',
     ],
-    link: 'https://resplendent-bonbon-288501.netlify.app/#home'
+    link: 'https://www.lifearchitect360.com/',
   },
   '3': {
-    slug: 'osteria-roasters',
-    title: 'Osteria Roasters',
-    metaDescription: 'A narrative-driven Shopify storefront for Osteria Coffee Co., editorial product pages, direct-trade origin stories, and a frictionless subscription checkout experience.',
-    client: 'Osteria Coffee Co.',
-    role: 'Creative Developer',
-    duration: '2 Weeks',
-    image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?fm=webp&auto=format&fit=crop&q=80&w=2000',
-    overview: 'Osteria Roasters sources its beans through direct trade and wanted a site that actually reflected that, not just an online store bolted onto a coffee brand. That meant real storytelling about where the coffee comes from, alongside straightforward ordering and subscriptions.',
-    challenge: 'The site had to work as a real store while still making room for editorial content: tasting notes, roast profiles, where each bean is actually from. Getting that balance right, without the store feeling like an afterthought or the content burying the checkout, was the challenge.',
-    solution: 'Built on Shopify with custom React components, with most of the design attention going to the product pages, the origin stories, and a checkout that stays out of the way. Going headless meant building real editorial product pages instead of settling for Shopify\'s stock templates, with the subscription sign-up following on naturally from there.',
-    results: ['Boosted Monthly Subscriptions', 'Reduced Cart Abandonment', 'Rich Brand Storytelling'],
-    techStack: ['Shopify', 'Liquid', 'React', 'Tailwind CSS', 'Framer Motion'],
-    mockups: [
-      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?fm=webp&auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fm=webp&auto=format&fit=crop&q=80&w=1200'
-    ],
-    link: 'https://serene-bombolone-4f49d1.netlify.app/brew'
-  },
-  '4': {
     slug: 'game-changers-gear',
     title: 'Game Changers Gear',
-    metaDescription: 'A custom uniform e-commerce platform for Game Changers Gear, visual configurator, bulk order management, and Stripe-powered checkout built on Next.js and Supabase.',
-    client: 'Game Changers',
-    role: 'Lead Designer & Developer',
+    metaDescription:
+      'How Canvex Studio built Game Changers Gear, a custom baseball and softball uniform store, as a fast dependency-free static site with a Google Apps Script order pipeline and PayPal deposits — no framework and no monthly platform fee.',
+    client: 'Game Changers Gear',
+    role: 'Design & Development',
     duration: '2 Weeks',
-    image: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?fm=webp&auto=format&fit=crop&q=80&w=2000',
-    overview: 'Game Changers Gear sells custom baseball and softball uniforms to teams at every level, pro, college, and rec league, and needed a platform that could handle bulk orders, team colors, rosters, and custom configurations without turning into ten different forms.',
-    challenge: 'Teams needed an easy way to see what a custom uniform would actually look like before ordering, and to place bulk orders without back-and-forth emails. The old process was mostly manual and error-prone. The new platform needed a visual configurator, pricing that scales with bulk tiers, and a direct line into the manufacturer\'s production pipeline.',
-    solution: 'Built the storefront on Next.js and Tailwind CSS, with a serverless backend on Supabase and Stripe. It includes a product gallery, custom order forms, and a sizing guide, and covers the whole funnel: designing the uniform, paying for it, and getting it into production.',
-    results: ['Increased Bulk Order Efficiency', 'Enhanced Visual Product Presentation', 'Optimized User Journey'],
-    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Stripe', 'Supabase', 'Vercel'],
+    image: '/case-game-changers-gear.webp',
+    overview:
+      'Game Changers Gear sells custom baseball and softball uniforms to teams at every level, from pro and college down to rec league. They needed an online presence that could present the product range, take detailed team orders, and collect a deposit, without a hosted commerce subscription or a framework build to maintain.',
+    challenge:
+      'Custom uniform orders carry a lot of detail: team colors, rosters, sizing, sport-specific cuts, and the old process ran on back-and-forth email. The site needed to show the range clearly, walk a team through a structured order, and take a production deposit, on a budget that ruled out a hosted commerce platform.',
+    solution:
+      'A hand-built static site: plain HTML, CSS, and JavaScript, no framework and no bundler, so it loads instantly and costs almost nothing to run. Order and quote forms post to a Google Apps Script endpoint that logs each submission to a Google Sheet and emails the shop, which becomes their order queue. A PayPal link collects the production deposit. Deployed on Netlify.',
+    results: [
+      'Structured Team Ordering',
+      'No Platform Fees',
+      'Instant Static Loads',
+    ],
+    techStack: ['HTML', 'CSS', 'Vanilla JavaScript', 'Google Apps Script', 'Netlify'],
     mockups: [
       'https://images.unsplash.com/photo-1498050108023-c5249f4df085?fm=webp&auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fm=webp&auto=format&fit=crop&q=80&w=1200'
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fm=webp&auto=format&fit=crop&q=80&w=1200',
     ],
-    link: 'https://www.gamechangersgear.com/'
-  }
+    link: 'https://www.gamechangersgear.com/',
+  },
 };

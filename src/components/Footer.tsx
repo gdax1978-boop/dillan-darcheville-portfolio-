@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { Link } from 'react-router-dom';
+import { projectsData } from '../data/caseStudies';
 
 
 
@@ -51,10 +52,18 @@ export default function Footer() {
               <div className="space-y-4">
                 <h3 className="font-bold uppercase tracking-widest text-[10px] text-white/50">Work</h3>
                 <div className="flex flex-col gap-2 text-white/80 text-xs font-light">
-                  <Link to="/case-study/lumina-real-estate" className="hover:text-[#00F0FF] transition-colors">Lumina Real Estate</Link>
-                  <Link to="/case-study/volt-fitness" className="hover:text-[#00F0FF] transition-colors">Volt Fitness</Link>
-                  <Link to="/case-study/osteria-roasters" className="hover:text-[#00F0FF] transition-colors">Osteria Roasters</Link>
-                  <Link to="/case-study/game-changers-gear" className="hover:text-[#00F0FF] transition-colors">Game Changers Gear</Link>
+                  {Object.values(projectsData).map((project) => (
+                    <a
+                      key={project.slug}
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} (opens the live site in a new tab)`}
+                      className="hover:text-[#00F0FF] transition-colors py-1"
+                    >
+                      {project.title}
+                    </a>
+                  ))}
                 </div>
               </div>
             </nav>

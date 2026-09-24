@@ -31,8 +31,8 @@ export const STATIC_PAGES: StaticPage[] = [
     heading: 'Dillan Darcheville, Web Designer & Developer, New York',
     body: [
       'Canvex Studio is a New York-based independent creative and engineering studio delivering cinematic digital experiences, high-end web design, and production-grade development for brands globally. Founded by Dillan Darcheville, the studio specializes in Creative Direction, Interface Design, Web Development, and Experience Design.',
-      'Services: Creative Direction covering brand strategy, mood direction, and narrative design. Interface Design covering high-fidelity UI systems and component libraries. Web Development in React, TypeScript, Next.js, Tailwind CSS, and Vite. Experience Design covering user journey mapping, UX audits, and conversion rate optimization.',
-      'Selected work includes Lumina Real Estate, a cinematic property platform; Volt Fitness, a high-contrast fitness app UI; Osteria Roasters, a narrative-driven Shopify storefront; and Game Changers Gear, a custom uniform e-commerce platform.',
+      'Services: Creative Direction covering brand strategy, mood direction, and narrative design. Interface Design covering high-fidelity UI systems and component libraries. Web Development in React, TypeScript, Astro, Tailwind CSS, and Vite. Experience Design covering user journey mapping, UX audits, and conversion rate optimization.',
+      'Selected work includes Nicholas Brooklyn, a hybrid static/SSR Shopify storefront for a Brooklyn wellness apothecary; Life Architect Advisors 360, a compliance-minded site for a fiduciary retirement-planning firm in Cherry Hill, NJ; and Game Changers Gear, a dependency-free custom sports uniform store.',
       'Landing pages and portfolio sites start at $1,500. Full brand and web builds range from $3,500 to $10,000 and up. Most projects are delivered within 2 weeks of kickoff.',
       'Based in New York, NY 10001. Serving clients globally. Email: canvexstudio@gmail.com. Book a free 30-minute discovery call: calendly.com/canvexstudio/30min',
     ],

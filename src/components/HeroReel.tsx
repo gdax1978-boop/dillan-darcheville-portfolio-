@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * HeroReel: a cinematic, letterboxed (2.39:1) showreel of the four case studies.
+ * HeroReel: a cinematic, letterboxed (2.39:1) showreel of the case studies.
  * Hard-cuts between shots every ~2.5s with a slow push-in, film grain, and a small
  * project-name label. On scroll it scales down and docks into a glass card that
  * lands in the Work section (#reel-dock), so the hero literally becomes the portfolio.
@@ -10,14 +10,12 @@ import { useEffect, useRef, useState } from 'react';
  */
 
 const SHOTS = [
-  { id: 1, title: 'Lumina Real Estate', category: 'Real Estate · Luxury',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?fm=webp&auto=format&fit=crop&q=80&w=1600' },
-  { id: 2, title: 'Volt Fitness', category: 'Fitness · Lifestyle',
-    image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?fm=webp&auto=format&fit=crop&q=80&w=1600' },
-  { id: 3, title: 'Osteria Roasters', category: 'E-Commerce · Coffee',
-    image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?fm=webp&auto=format&fit=crop&q=80&w=1600' },
-  { id: 4, title: 'Game Changers Gear', category: 'E-Commerce · Sports',
-    image: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?fm=webp&auto=format&fit=crop&q=80&w=1600' },
+  { id: 1, title: 'Nicholas Brooklyn', category: 'E-Commerce · Wellness',
+    image: '/case-nicholas-brooklyn.webp' },
+  { id: 2, title: 'Life Architect Advisors 360', category: 'Financial Services · Retirement',
+    image: '/case-life-architect.webp' },
+  { id: 3, title: 'Game Changers Gear', category: 'E-Commerce · Sports',
+    image: '/case-game-changers-gear.webp' },
 ];
 
 const SHOT_MS = 2500;

@@ -1,4 +1,5 @@
 ﻿import { useEffect } from 'react';
+import { scrollToTopInstant } from '../lib/lenisInstance';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -65,7 +66,7 @@ export default function BlogIndex() {
     schemas
   );
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToTopInstant();
     const preload = document.createElement('link');
     preload.rel = 'preload';
     preload.as = 'image';

@@ -202,12 +202,12 @@ export const homeSchemas = [
       {
         '@type': 'Question',
         name: 'What industries do you design for?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Canvex Studio designs for brands across real estate, fitness, food and beverage, e-commerce, and sports — with recent work spanning luxury real estate (Lumina), fitness apps (Volt), artisanal coffee (Osteria Roasters), and custom sports gear (Game Changers Gear).' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Canvex Studio designs across e-commerce, wellness, financial services, and sports — with recent work spanning a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm (Life Architect Advisors 360), and a custom sports uniform store (Game Changers Gear).' },
       },
       {
         '@type': 'Question',
         name: 'What technologies does Canvex Studio use?',
-        acceptedAnswer: { '@type': 'Answer', text: 'We build with React, TypeScript, Next.js, Tailwind CSS, Framer Motion, and Vite. For e-commerce we use Shopify and headless stacks. CMS options include Contentful and Sanity.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'We build with React, TypeScript, Astro, Tailwind CSS, Framer Motion, GSAP, and Vite. For e-commerce we use Shopify’s Storefront API and headless stacks, deployed on Cloudflare Workers, Vercel, or Netlify.' },
       },
       {
         '@type': 'Question',

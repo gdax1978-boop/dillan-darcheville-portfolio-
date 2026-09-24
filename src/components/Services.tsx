@@ -16,7 +16,7 @@ const SERVICES = [
   },
   {
     title: 'Web Development',
-    description: 'Fast, responsive, secure builds with React, TypeScript, Next.js, and Tailwind CSS. Hardened with secure headers, dependency auditing, and OWASP best practices, and built to actually rank in search, not just look good.',
+    description: 'Fast, responsive, secure builds with React, TypeScript, Astro, and Tailwind CSS. Hardened with secure headers, dependency auditing, and OWASP best practices, and built to actually rank in search, not just look good.',
     icon: Zap
   },
   {
@@ -45,11 +45,11 @@ const FAQS = [
   },
   {
     q: 'What industries do you design for?',
-    a: 'Canvex Studio designs for brands across real estate, fitness, food and beverage, e-commerce, and sports, including luxury real estate (Lumina), fitness apps (Volt), artisanal coffee (Osteria Roasters), and custom sports gear (Game Changers Gear).'
+    a: 'Canvex Studio designs across e-commerce, wellness, financial services, and sports, including a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm (Life Architect Advisors 360), and a custom sports uniform store (Game Changers Gear).'
   },
   {
     q: 'What technologies do you use to build websites?',
-    a: 'We build primarily with React, TypeScript, Next.js, Tailwind CSS, Framer Motion, and Vite. For e-commerce, we use Shopify and headless commerce stacks. CMS options include Contentful, Sanity, and Notion-based systems.'
+    a: 'We build primarily with React, TypeScript, Astro, Tailwind CSS, Framer Motion, GSAP, and Vite. For e-commerce we use Shopify’s Storefront API and headless commerce stacks, deployed on Cloudflare Workers, Vercel, or Netlify.'
   },
   {
     q: 'Can you redesign an existing website?',

@@ -6,3 +6,11 @@ export const lenis = new Lenis({
   smoothWheel: true,
   touchMultiplier: 2,
 });
+
+// Route changes must jump to the top instantly. A bare window.scrollTo(0, 0)
+// leaves Lenis holding its old target, so it glides back through the whole
+// page (footer -> top) and the navigation looks like it did nothing.
+export function scrollToTopInstant() {
+  lenis.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo(0, 0);
+}
