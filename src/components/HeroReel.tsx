@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { HERO_SHOTS } from '../data/heroReel';
 
 /**
  * HeroReel: a cinematic, letterboxed (2.39:1) showreel of the case studies.
@@ -9,14 +10,7 @@ import { useEffect, useRef, useState } from 'react';
  * The dock morph is desktop-only; mobile / reduced-motion get a static reel.
  */
 
-const SHOTS = [
-  { id: 1, title: 'Nicholas Brooklyn', category: 'E-Commerce · Wellness',
-    image: '/case-nicholas-brooklyn.webp' },
-  { id: 2, title: 'Life Architect Advisors 360', category: 'Financial Services · Retirement',
-    image: '/case-life-architect.webp' },
-  { id: 3, title: 'Game Changers Gear', category: 'E-Commerce · Sports',
-    image: '/case-game-changers-gear.webp' },
-];
+const SHOTS = HERO_SHOTS;
 
 const SHOT_MS = 2500;
 
@@ -48,6 +42,22 @@ export default function HeroReel() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  // The prerendered homepage paints a static copy of the first frame (.hero-shell,
+  // see scripts/prerender.ts) so the hero is visible before JS runs. Once our own
+  // first frame has decoded and painted, drop it.
+  useEffect(() => {
+    const shell = document.querySelector('.hero-shell');
+    if (!shell) return;
+    const img = wrapRef.current?.querySelector('img');
+    let raf = 0;
+    let cancelled = false;
+    const remove = () => {
+      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { if (!cancelled) shell.remove(); }); });
+    };
+    if (img && 'decode' in img) img.decode().then(remove, remove); else remove();
+    return () => { cancelled = true; cancelAnimationFrame(raf); };
+  }, []);
+
   // Advance shots (hard cut).
   useEffect(() => {
     const id = setInterval(() => setShot(s => (s + 1) % SHOTS.length), SHOT_MS);
@@ -68,6 +78,10 @@ export default function HeroReel() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
+    // Only touch the DOM when the computed geometry actually changed. Writing the
+    // same inline styles 60x/second forced style + layout work every frame even
+    // while nothing was moving.
+    let last = '';
 
     const frame = () => {
       const vw = window.innerWidth;
@@ -79,29 +93,36 @@ export default function HeroReel() {
         // Mobile / reduced motion: an immersive full-bleed reel scoped to the hero
         // (absolute so it scrolls away). No thin 2.39:1 letterbox strip on tall
         // phones: the image fills the screen for a premium, edge-to-edge feel.
-        Object.assign(wrap.style, { position: 'absolute', top: '0px', left: '0px', width: '100%', height: '100%', borderRadius: '0px', boxShadow: 'none', borderColor: 'transparent' });
-        if (topBarRef.current) topBarRef.current.style.height = '0px';
-        if (botBarRef.current) botBarRef.current.style.height = '0px';
-        if (hudRef.current) hudRef.current.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + 20px)';
+        if (last !== 'static') {
+          last = 'static';
+          Object.assign(wrap.style, { position: 'absolute', top: '0px', left: '0px', width: '100%', height: '100%', borderRadius: '0px', boxShadow: 'none', borderColor: 'transparent' });
+          if (topBarRef.current) topBarRef.current.style.height = '0px';
+          if (botBarRef.current) botBarRef.current.style.height = '0px';
+          if (hudRef.current) hudRef.current.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + 20px)';
+        }
       } else {
         // Morph from full-bleed toward the dock's live viewport rect.
-        wrap.style.position = 'fixed';
         const D = dock.getBoundingClientRect();
         const p = easeInOut(clamp01((vh - D.top) / (vh * 0.65)));
         const top = D.top * p;
         const left = D.left * p;
         const width = vw + (D.width - vw) * p;
         const height = vh + (D.height - vh) * p;
-        Object.assign(wrap.style, {
-          top: `${top}px`, left: `${left}px`, width: `${width}px`, height: `${height}px`,
-          borderRadius: `${24 * p}px`,
-          boxShadow: p > 0.02 ? `0 40px 120px -20px rgba(0,0,0,${0.7 * p})` : 'none',
-          borderColor: `rgba(255,255,255,${0.12 * p})`,
-        });
-        const bar = Math.max(0, (vh - vw / 2.39) / 2) * (1 - p);
-        if (topBarRef.current) topBarRef.current.style.height = `${bar}px`;
-        if (botBarRef.current) botBarRef.current.style.height = `${bar}px`;
-        if (hudRef.current) hudRef.current.style.bottom = p > 0.6 ? '14px' : 'clamp(80px, 14vh, 160px)';
+        const key = `${top}|${left}|${width}|${height}|${p}`;
+        if (key !== last) {
+          last = key;
+          wrap.style.position = 'fixed';
+          Object.assign(wrap.style, {
+            top: `${top}px`, left: `${left}px`, width: `${width}px`, height: `${height}px`,
+            borderRadius: `${24 * p}px`,
+            boxShadow: p > 0.02 ? `0 40px 120px -20px rgba(0,0,0,${0.7 * p})` : 'none',
+            borderColor: `rgba(255,255,255,${0.12 * p})`,
+          });
+          const bar = Math.max(0, (vh - vw / 2.39) / 2) * (1 - p);
+          if (topBarRef.current) topBarRef.current.style.height = `${bar}px`;
+          if (botBarRef.current) botBarRef.current.style.height = `${bar}px`;
+          if (hudRef.current) hudRef.current.style.bottom = p > 0.6 ? '14px' : 'clamp(80px, 14vh, 160px)';
+        }
       }
 
       raf = requestAnimationFrame(frame);

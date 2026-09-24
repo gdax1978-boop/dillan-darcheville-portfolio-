@@ -713,7 +713,7 @@ export default function FreeAudit() {
                   placeholder="yourwebsite.com"
                   required
                   aria-label="Your website address"
-                  className="flex-1 px-6 py-4 rounded-full border border-white/10 bg-white/[0.03] text-white placeholder:text-white/30 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/30 transition-all text-base font-light backdrop-blur-sm"
+                  className="flex-1 px-6 py-4 rounded-full border border-white/10 bg-white/[0.03] text-white placeholder:text-white/50 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/30 transition-all text-base font-light backdrop-blur-sm"
                 />
                 <button type="submit" className="group flex items-center justify-center gap-2 px-8 py-4 bg-[#00F0FF] text-black rounded-full font-semibold text-sm hover:shadow-[0_0_40px_rgba(0,240,255,0.5)] hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
                   Run Live Audit
@@ -752,7 +752,7 @@ export default function FreeAudit() {
                   {LOADING_STEPS[step]}
                 </motion.p>
               </AnimatePresence>
-              <p className="text-white/25 text-xs font-light mt-6 max-w-xs">A real Lighthouse run takes 20–40 seconds. Worth the wait. These are real numbers, not estimates.</p>
+              <p className="text-white/60 text-xs font-light mt-6 max-w-xs">A real Lighthouse run takes 20–40 seconds. Worth the wait. These are real numbers, not estimates.</p>
             </motion.div>
           )}
 
@@ -848,7 +848,7 @@ export default function FreeAudit() {
                       </div>
                       <div className="text-right">
                         <span className="font-display font-bold text-xl" style={{ color: SCORE_COLORS[cat.level] }}>{cat.score}</span>
-                        <span className="text-white/30 text-xs ml-1">/100</span>
+                        <span className="text-white/60 text-xs ml-1">/100</span>
                       </div>
                     </div>
                     <div className="h-1 w-full bg-white/10 rounded-full mb-4 overflow-hidden">
@@ -892,7 +892,7 @@ export default function FreeAudit() {
                       <div key={v.key} className="text-center">
                         <div className="font-display font-bold text-2xl mb-1" style={{ color: VITAL_COLORS[v.rating] }}>{v.value}</div>
                         <div className="text-[10px] uppercase tracking-wider text-white/50 font-medium leading-tight mb-1">{v.label}</div>
-                        <div className="text-[10px] text-white/30 font-light">{v.threshold}</div>
+                        <div className="text-[10px] text-white/60 font-light">{v.threshold}</div>
                       </div>
                     ))}
                   </div>
@@ -940,7 +940,7 @@ export default function FreeAudit() {
                     ))}
                   </div>
 
-                  <p className="text-white/30 text-[11px] font-light leading-relaxed mt-6 pt-5 border-t border-white/10">
+                  <p className="text-white/60 text-[11px] font-light leading-relaxed mt-6 pt-5 border-t border-white/10">
                     Scored live against your real HTTP response using the Mozilla HTTP Observatory methodology, starting at 100 and applying each modifier above. Checks cover HTTPS enforcement, HSTS, Content Security Policy, clickjacking, cookie flags, CORS, Subresource Integrity, mixed content and version disclosure.
                   </p>
                 </motion.div>
@@ -1016,7 +1016,7 @@ export default function FreeAudit() {
                 </div>
               </motion.div>
 
-              <p className="text-center text-white/30 text-xs font-light mt-8">
+              <p className="text-center text-white/60 text-xs font-light mt-8">
                 {!result.measured
                   ? 'Preliminary AI review · Full measured audit by '
                   : result.psiUnavailable

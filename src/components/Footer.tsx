@@ -12,7 +12,10 @@ export default function Footer() {
         <div className="flex items-center gap-6 mb-16">
           <div className="relative h-20 w-20 md:h-32 md:w-32 flex-shrink-0">
             <img
-              src="/canvex-logo.png"
+              src="/canvex-logo.webp"
+                  width={512}
+                  height={459}
+                  decoding="async"
               alt="CANVEX Studio"
               className="h-full w-full object-contain"
               style={{
@@ -73,7 +76,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-xs text-white/50 font-medium uppercase tracking-widest">
           <div className="flex flex-col gap-1">
             <div>© {new Date().getFullYear()} DILLAN DARCHEVILLE. ALL RIGHTS RESERVED.</div>
-            <address className="not-italic text-white/30 normal-case tracking-normal" itemScope itemType="https://schema.org/LocalBusiness">
+            <address className="not-italic text-white/60 normal-case tracking-normal" itemScope itemType="https://schema.org/LocalBusiness">
               <meta itemProp="name" content="Canvex Studio" />
               <span itemProp="addressLocality">New York</span>, <span itemProp="addressRegion">NY</span> · <a href="mailto:canvexstudio@gmail.com" itemProp="email" className="hover:text-[#00F0FF] transition-colors">canvexstudio@gmail.com</a>
             </address>

@@ -3,15 +3,15 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import { reportWebVitals } from './lib/webVitals';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { lenis } from './lib/lenisInstance';
 
-gsap.registerPlugin(ScrollTrigger);
-
-lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add((time) => lenis.raf(time * 1000));
-gsap.ticker.lagSmoothing(0);
+// Lenis drives its own frame loop. (It used to be slaved to GSAP's ticker, which
+// pulled ~110 KB of GSAP + ScrollTrigger into the entry bundle for two effects.)
+function raf(time: number) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

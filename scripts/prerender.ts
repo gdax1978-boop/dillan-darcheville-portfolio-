@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 import { POSTS } from '../src/data/posts';
 import { projectsData } from '../src/data/caseStudies';
+import { HERO_SHOTS } from '../src/data/heroReel';
 import { STATIC_PAGES } from '../src/data/staticPages';
 import { blogPostSchemas, caseStudySchemas, homeSchemas, SITE } from '../src/data/schemas';
 
@@ -204,9 +205,33 @@ function renderRoute(template: string, route: Route): string {
     ...route.body.map((p) => `<p>${esc(p)}</p>`),
   ].join('\n        ');
 
+  // Homepage only: paint the hero's first frame straight from the HTML, and
+  // start fetching its image right away. Without this nothing is visible until
+  // the JS bundle has downloaded, parsed and mounted React (seconds on a phone),
+  // and the browser can't even discover the LCP image until then.
+  let shell = '';
+  if (route.path === '/') {
+    const first = HERO_SHOTS[0].image;
+    html = html.replace(
+      '</head>',
+      `  <link rel="preload" as="image" href="${first}" type="image/webp" fetchpriority="high" />\n` +
+        // Without JS nothing ever removes the shell, and it would sit over the
+        // <noscript> content — so hide it there.
+        `  <noscript><style>.hero-shell{display:none}</style></noscript>\n  </head>`
+    );
+    // Lives OUTSIDE #root on purpose: React's createRoot() clears #root on mount,
+    // which would drop this image and make the live reel image a brand-new LCP
+    // candidate seconds later. HeroReel removes the shell once its own first
+    // frame has painted, so the same visual carries the LCP end to end.
+    shell =
+      `<div class="hero-shell" aria-hidden="true">` +
+      `<img src="${first}" alt="" width="1600" height="1000" fetchpriority="high" decoding="async" />` +
+      `<div class="shade"></div><div class="bar top"></div><div class="bar bot"></div></div>\n    `;
+  }
+
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root">\n      <div style="${srOnly}">\n        ${fallback}\n      </div>\n    </div>`
+    `${shell}<div id="root">\n      <div style="${srOnly}">\n        ${fallback}\n      </div>\n    </div>`
   );
 
   return html;

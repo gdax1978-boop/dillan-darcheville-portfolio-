@@ -1,7 +1,6 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { ArrowUpRight, CalendarDays, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
 import { Spotlight } from '@/src/components/ui/spotlight';
 import { ShimmerButton } from '@/src/components/ui/shimmer-button';
 import HeroReel from './HeroReel';
@@ -70,21 +69,8 @@ function MagneticButton({ href, children, primary }: {
 }
 
 export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('.hero-title', { y: 60, opacity: 0, duration: 1, skewY: 3 })
-        .from('.hero-sub', { y: 30, opacity: 0, duration: 0.8 }, '-=0.5')
-        .from('.hero-cta', { y: 20, opacity: 0, duration: 0.7 }, '-=0.4')
-        .from('.hero-stats > *', { y: 20, opacity: 0, duration: 0.6, stagger: 0.1 }, '-=0.3');
-    }, heroRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={heroRef} aria-label="Hero" className="relative min-h-screen flex flex-col items-center px-6 overflow-hidden bg-[#030303]">
+    <section aria-label="Hero" className="relative min-h-screen flex flex-col items-center px-6 overflow-hidden bg-[#030303]">
       {/* Cinematic case-study reel, docks into the Work section on scroll */}
       <HeroReel />
 

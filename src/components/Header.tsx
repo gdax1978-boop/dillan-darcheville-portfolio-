@@ -112,7 +112,10 @@ export default function Header() {
             >
               <div className="relative h-12 w-12 md:h-16 md:w-16 flex-shrink-0">
                 <img
-                  src="/canvex-logo.png"
+                  src="/canvex-logo.webp"
+                  width={512}
+                  height={459}
+                  decoding="async"
                   alt="CANVEX Studio"
                   className="h-full w-full object-contain cursor-pointer"
                   style={{

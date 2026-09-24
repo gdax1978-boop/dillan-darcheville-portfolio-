@@ -143,7 +143,7 @@ export default function Contact() {
                         name="from_name"
                         required
                         placeholder="Jane Doe"
-                        className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md text-white placeholder:text-white/30 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/50 transition-all font-light"
+                        className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md text-white placeholder:text-white/50 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/50 transition-all font-light"
                       />
                     </div>
                     <div className="flex flex-col gap-2">
@@ -154,7 +154,7 @@ export default function Contact() {
                         name="from_email"
                         required
                         placeholder="jane@example.com"
-                        className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md text-white placeholder:text-white/30 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/50 transition-all font-light"
+                        className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md text-white placeholder:text-white/50 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/50 transition-all font-light"
                       />
                     </div>
                     <div className="flex flex-col gap-2">
@@ -165,7 +165,7 @@ export default function Contact() {
                         required
                         rows={5}
                         placeholder="Tell me about your project..."
-                        className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md text-white placeholder:text-white/30 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/50 transition-all font-light resize-none"
+                        className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md text-white placeholder:text-white/50 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/50 transition-all font-light resize-none"
                       />
                     </div>
 

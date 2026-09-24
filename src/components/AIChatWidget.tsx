@@ -210,7 +210,7 @@ export default function AIChatWidget() {
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 placeholder="Ask me anything..."
-                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/30 outline-none"
+                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/50 outline-none"
                 aria-label="Type your message"
                 disabled={loading}
                 maxLength={500}
