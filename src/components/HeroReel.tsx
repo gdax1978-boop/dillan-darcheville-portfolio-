@@ -42,32 +42,26 @@ export default function HeroReel() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // The prerendered homepage paints a static copy of the first frame (.hero-shell,
-  // see scripts/prerender.ts) so the hero is visible before JS runs. Once our own
-  // first frame has decoded and painted, drop it.
+  // Only the first frame ships in the prerendered HTML (it is the LCP image). The other
+  // frames are added once the page has finished loading, so they never compete with it
+  // for bandwidth on a slow connection.
+  const [extra, setExtra] = useState(false);
   useEffect(() => {
-    const shell = document.querySelector('.hero-shell');
-    if (!shell) return;
-    const img = wrapRef.current?.querySelector('img');
-    let raf = 0;
-    let cancelled = false;
-    const remove = () => {
-      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { if (!cancelled) shell.remove(); }); });
-    };
-    if (img && 'decode' in img) img.decode().then(remove, remove); else remove();
-    return () => { cancelled = true; cancelAnimationFrame(raf); };
+    if (document.readyState === 'complete') {
+      const t = setTimeout(() => setExtra(true), 300);
+      return () => clearTimeout(t);
+    }
+    const onLoad = () => setExtra(true);
+    window.addEventListener('load', onLoad, { once: true });
+    return () => window.removeEventListener('load', onLoad);
   }, []);
 
-  // Advance shots (hard cut).
+  // Advance shots (hard cut), once the other frames exist.
   useEffect(() => {
+    if (!extra) return;
     const id = setInterval(() => setShot(s => (s + 1) % SHOTS.length), SHOT_MS);
     return () => clearInterval(id);
-  }, []);
-
-  // Preload all shot images so cuts are instant.
-  useEffect(() => {
-    SHOTS.forEach(s => { const img = new Image(); img.src = s.image; });
-  }, []);
+  }, [extra]);
 
   // Single rAF loop drives the scroll-dock morph. Running every frame keeps the reel
   // glued to the dock's live position, which is robust under smooth-scroll libraries
@@ -142,11 +136,14 @@ export default function HeroReel() {
       style={{ width: '100vw', height: '100vh', willChange: 'width,height,top,left' }}
     >
       {/* Shots, hard cut, slow push-in */}
-      {SHOTS.map((s, i) => (
+      {SHOTS.map((s, i) => (i === 0 || extra) && (
         <img
           key={s.id}
           src={s.image}
           alt=""
+          width={1600}
+          height={1000}
+          fetchPriority={i === 0 ? 'high' : undefined}
           className="absolute inset-0 w-full h-full object-cover"
           style={{
             opacity: i === shot ? 1 : 0,
@@ -171,15 +168,15 @@ export default function HeroReel() {
         style={{ backgroundImage: `url("${GRAIN}")`, backgroundSize: '140px 140px' }} />
 
       {/* Letterbox bars */}
-      <div ref={topBarRef} className="absolute top-0 left-0 w-full bg-black z-20" style={{ height: 0 }} />
-      <div ref={botBarRef} className="absolute bottom-0 left-0 w-full bg-black z-20" style={{ height: 0 }} />
+      <div ref={topBarRef} className="reel-bar absolute top-0 left-0 w-full bg-black z-20" />
+      <div ref={botBarRef} className="reel-bar absolute bottom-0 left-0 w-full bg-black z-20" />
 
       {/* HUD, mono, inside the frame */}
       <div ref={hudRef} className="absolute z-30 flex items-center justify-between font-mono uppercase tracking-widest text-[10px] md:text-xs text-white/85"
         style={{ left: 'clamp(16px, 4vw, 48px)', right: 'clamp(16px, 4vw, 48px)', bottom: 'clamp(80px, 14vh, 160px)' }}>
         <span className="flex items-center gap-2">
           <span className="hidden sm:inline text-white/70">{current.title}</span>
-          <span className="hidden md:inline text-white/40">· {current.category}</span>
+          <span className="hidden md:inline text-white/60">· {current.category}</span>
         </span>
       </div>
     </div>

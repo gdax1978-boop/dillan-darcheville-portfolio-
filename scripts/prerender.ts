@@ -1,23 +1,22 @@
 /**
- * Build-time prerenderer.
+ * Build-time prerenderer (static site generation).
  *
- * Runs after `vite build`. Vite emits a single dist/index.html whose <head> is
- * the homepage's, so every route used to serve homepage metadata plus a
- * canonical pointing at "/" until React hydrated and rewrote it. Crawlers that
- * do not execute JS (most AI crawlers, and Google on its first pass) never saw
- * the corrected values.
+ * Runs after `vite build` (client) and `vite build --ssr` (server entry). For every
+ * route it renders the real React tree to HTML with react-dom/static, wraps it in the
+ * client build's index.html, and writes one file per route with that route's own
+ * title, description, canonical, Open Graph/Twitter tags and JSON-LD. Every page
+ * therefore ships its complete visible content in the initial HTML; the client bundle
+ * hydrates it (src/main.tsx) instead of replacing it.
  *
- * This script writes one real HTML file per route, each with its own title,
- * description, canonical, Open Graph/Twitter tags, JSON-LD, and a crawlable
- * text block. The React bundle still boots and takes over exactly as before;
- * this only changes what is in the file before JS runs.
+ * It also writes dist/404.html (served with a 404 status for unknown URLs), and
+ * sitemap.xml / sitemap-index.xml generated from the same route list.
  *
- * Run: npx tsx scripts/prerender.ts   (wired into `pnpm build`)
+ * Run: pnpm build   (vite build && vite build --ssr ... && tsx scripts/prerender.ts)
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { POSTS } from '../src/data/posts';
 import { projectsData } from '../src/data/caseStudies';
@@ -27,6 +26,7 @@ import { blogPostSchemas, caseStudySchemas, homeSchemas, SITE } from '../src/dat
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
+const SSR_ENTRY = path.join(ROOT, 'dist-ssr', 'entry-server.js');
 
 interface Route {
   path: string;
@@ -35,8 +35,6 @@ interface Route {
   ogType: string;
   image?: string;
   jsonLd?: object[];
-  heading: string;
-  body: string[];
   priority: number;
   changefreq: string;
   lastmod: string;
@@ -48,7 +46,7 @@ interface Route {
  * Case studies carry no per-project date, so they share one. Bump this when a
  * case study's copy is revised so Google sees the page as genuinely updated.
  */
-const CASE_STUDY_LASTMOD = '2026-07-31';
+const CASE_STUDY_LASTMOD = '2026-09-24';
 
 /** Escape for use inside an HTML attribute value or text node. */
 function esc(s: string): string {
@@ -59,22 +57,9 @@ function esc(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/**
- * Turn a post's markdown-ish `content` field into flat paragraphs. Headings
- * keep their text but drop the "##" markers; list markers and bold markers are
- * stripped. The result is read by crawlers, not styled, so plain text is right.
- */
-function contentToParagraphs(content: string): string[] {
-  return content
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) =>
-      line
-        .replace(/^#{1,6}\s*/, '')
-        .replace(/^\d+\.\s*/, '')
-        .replace(/\*\*/g, '')
-    );
+/** og:image, twitter:image and sitemap image URLs must be absolute. */
+function abs(url: string): string {
+  return /^https?:\/\//.test(url) ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`;
 }
 
 function buildRoutes(): Route[] {
@@ -86,8 +71,6 @@ function buildRoutes(): Route[] {
     // ContactPage, service ItemList, and FAQPage belong to the homepage only.
     // They used to be hardcoded in index.html, which put them on every route.
     jsonLd: p.path === '/' ? homeSchemas : undefined,
-    heading: p.heading,
-    body: p.body,
     priority: p.priority,
     changefreq: p.changefreq,
     lastmod: p.lastmod,
@@ -108,11 +91,6 @@ function buildRoutes(): Route[] {
       ogType: 'article',
       image: post.image,
       jsonLd: blogPostSchemas(post),
-      heading: post.title,
-      body: [
-        `${post.category}. ${post.date}. ${post.readTime}.`,
-        ...contentToParagraphs(post.content),
-      ],
       priority: 0.8,
       changefreq: 'monthly',
       lastmod: post.isoDate,
@@ -126,17 +104,8 @@ function buildRoutes(): Route[] {
       title: `${cs.title} Case Study | Canvex Studio`,
       description: cs.metaDescription,
       ogType: 'article',
-      image: cs.image,
+      image: abs(cs.image),
       jsonLd: caseStudySchemas(cs),
-      heading: `${cs.title} Case Study`,
-      body: [
-        `Client: ${cs.client}. Role: ${cs.role}. Duration: ${cs.duration}.`,
-        `Overview. ${cs.overview}`,
-        `Challenge. ${cs.challenge}`,
-        `Solution. ${cs.solution}`,
-        `Results: ${cs.results.join('. ')}.`,
-        `Built with: ${cs.techStack.join(', ')}.`,
-      ],
       priority: 0.9,
       changefreq: 'monthly',
       lastmod: CASE_STUDY_LASTMOD,
@@ -157,7 +126,7 @@ function setMeta(html: string, attr: 'name' | 'property', key: string, value: st
   return html.replace(re, `$1${esc(value)}$2`);
 }
 
-function renderRoute(template: string, route: Route): string {
+function renderRoute(template: string, route: Route, appHtml: string): string {
   const url = route.path === '/' ? `${SITE}/` : `${SITE}${route.path}`;
   let html = template;
 
@@ -191,48 +160,16 @@ function renderRoute(template: string, route: Route): string {
     html = html.replace('</head>', `  ${script}\n  </head>`);
   }
 
-  // Crawlable content. Sits inside #root so React's createRoot().render()
-  // clears it on hydration; a crawler without JS gets the page's real text
-  // instead of the homepage boilerplate. It's visually hidden inline (not
-  // display:none, so screen readers still announce it) because the gap
-  // between first paint and JS finishing hydration is real on a hard
-  // refresh — without this, sighted visitors briefly see this raw text
-  // flash before the styled hero/video takes over.
-  const srOnly =
-    'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0';
-  const fallback = [
-    `<h1>${esc(route.heading)}</h1>`,
-    ...route.body.map((p) => `<p>${esc(p)}</p>`),
-  ].join('\n        ');
-
-  // Homepage only: paint the hero's first frame straight from the HTML, and
-  // start fetching its image right away. Without this nothing is visible until
-  // the JS bundle has downloaded, parsed and mounted React (seconds on a phone),
-  // and the browser can't even discover the LCP image until then.
-  let shell = '';
+  // Homepage only: start fetching the LCP image (the reel's first frame) straight
+  // away instead of waiting for the parser to reach it.
   if (route.path === '/') {
-    const first = HERO_SHOTS[0].image;
     html = html.replace(
       '</head>',
-      `  <link rel="preload" as="image" href="${first}" type="image/webp" fetchpriority="high" />\n` +
-        // Without JS nothing ever removes the shell, and it would sit over the
-        // <noscript> content — so hide it there.
-        `  <noscript><style>.hero-shell{display:none}</style></noscript>\n  </head>`
+      `  <link rel="preload" as="image" href="${HERO_SHOTS[0].image}" type="image/webp" fetchpriority="high" />\n  </head>`
     );
-    // Lives OUTSIDE #root on purpose: React's createRoot() clears #root on mount,
-    // which would drop this image and make the live reel image a brand-new LCP
-    // candidate seconds later. HeroReel removes the shell once its own first
-    // frame has painted, so the same visual carries the LCP end to end.
-    shell =
-      `<div class="hero-shell" aria-hidden="true">` +
-      `<img src="${first}" alt="" width="1600" height="1000" fetchpriority="high" decoding="async" />` +
-      `<div class="shade"></div><div class="bar top"></div><div class="bar bot"></div></div>\n    `;
   }
 
-  html = html.replace(
-    '<div id="root"></div>',
-    `${shell}<div id="root">\n      <div style="${srOnly}">\n        ${fallback}\n      </div>\n    </div>`
-  );
+  html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
   return html;
 }
@@ -274,28 +211,75 @@ function renderSitemap(routes: Route[]): string {
   );
 }
 
-function main(): void {
+/**
+ * The 404 page. Vercel serves dist/404.html, with a 404 status, for any URL that
+ * has no file of its own (there is deliberately no catch-all rewrite). It must not
+ * claim a canonical or be indexable, and main.tsx renders it fresh (data-404) rather
+ * than hydrating, because it can be served for any unknown path.
+ */
+function render404(template: string, appHtml: string): string {
+  let html = template;
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>Page not found | Canvex Studio</title>`);
+  html = setMeta(html, 'name', 'description', 'This page could not be found. Browse selected work or the journal from Canvex Studio, New York.');
+  html = html.replace(/\s*<link rel="canonical"[^>]*>/i, '');
+  html = html.replace(/(<meta name="robots" content=")[^"]*(")/i, '$1noindex, follow$2');
+  html = html.replace('<html lang="en">', '<html lang="en" data-404>');
+  html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+  return html;
+}
+
+/** sitemap-index.xml: the conventional entry point, pointing at sitemap.xml. */
+function renderSitemapIndex(routes: Route[]): string {
+  const lastmod = routes.map((r) => r.lastmod).sort().pop();
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `  <sitemap>\n` +
+    `    <loc>${SITE}/sitemap.xml</loc>\n` +
+    `    <lastmod>${lastmod}</lastmod>\n` +
+    `  </sitemap>\n` +
+    `</sitemapindex>\n`
+  );
+}
+
+async function main(): Promise<void> {
   const templatePath = path.join(DIST, 'index.html');
   if (!fs.existsSync(templatePath)) {
     console.error('prerender: dist/index.html not found. Run `vite build` first.');
     process.exit(1);
   }
+  if (!fs.existsSync(SSR_ENTRY)) {
+    console.error('prerender: dist-ssr/entry-server.js not found. Run `vite build --ssr src/entry-server.tsx --outDir dist-ssr` first.');
+    process.exit(1);
+  }
+
+  const { render } = (await import(pathToFileURL(SSR_ENTRY).href)) as {
+    render: (url: string) => Promise<string>;
+  };
 
   const template = fs.readFileSync(templatePath, 'utf-8');
   const routes = buildRoutes();
 
   for (const route of routes) {
-    const html = renderRoute(template, route);
+    const appHtml = await render(route.path);
+    const html = renderRoute(template, route, appHtml);
     const outDir = route.path === '/' ? DIST : path.join(DIST, route.path);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
-    console.log(`  prerendered ${route.path.padEnd(22)} ${route.title}`);
+    console.log(`  prerendered ${route.path.padEnd(42)} ${appHtml.length.toString().padStart(7)} B  ${route.title}`);
   }
 
-  fs.writeFileSync(path.join(DIST, 'sitemap.xml'), renderSitemap(routes), 'utf-8');
-  console.log(`  generated sitemap.xml    ${routes.length} URLs`);
+  fs.writeFileSync(path.join(DIST, '404.html'), render404(template, await render('/404')), 'utf-8');
+  console.log('  prerendered 404.html');
 
-  console.log(`\nprerender: wrote ${routes.length} routes`);
+  fs.writeFileSync(path.join(DIST, 'sitemap.xml'), renderSitemap(routes), 'utf-8');
+  fs.writeFileSync(path.join(DIST, 'sitemap-index.xml'), renderSitemapIndex(routes), 'utf-8');
+  console.log(`  generated sitemap.xml + sitemap-index.xml   ${routes.length} URLs`);
+
+  console.log(`\nprerender: wrote ${routes.length} routes + 404`);
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -15,14 +15,14 @@ export default function TermsOfService() {
   return (
     <main className="min-h-screen bg-[#030303] text-white pt-36 pb-24 px-6 md:px-12">
       <div className="max-w-3xl mx-auto">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/40 mb-12 font-medium uppercase tracking-widest">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/60 mb-12 font-medium uppercase tracking-widest">
           <Link to="/" className="hover:text-[#00F0FF] transition-colors">Home</Link>
           <span>/</span>
           <span className="text-white/60">Terms of Service</span>
         </nav>
 
         <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tighter uppercase mb-4">Terms of Service</h1>
-        <p className="text-white/40 text-sm mb-16">Last updated: July 14, 2026</p>
+        <p className="text-white/60 text-sm mb-16">Last updated: July 14, 2026</p>
 
         <div className="prose prose-invert prose-sm max-w-none space-y-10 text-white/70 font-light leading-relaxed">
 
@@ -78,12 +78,12 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-white font-bold text-xl uppercase tracking-wide mb-4">10. Contact</h2>
-            <p>Questions about these Terms? Reach us at <a href="mailto:canvexstudio@gmail.com" className="text-[#00F0FF] hover:underline">canvexstudio@gmail.com</a>.</p>
+            <p>Questions about these Terms? Reach us at <a href="mailto:canvexstudio@gmail.com" className="text-[#00F0FF] underline underline-offset-2 hover:decoration-2">canvexstudio@gmail.com</a>.</p>
           </section>
 
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 text-sm text-white/40">
+        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 text-sm text-white/60">
           <Link to="/privacy" className="hover:text-[#00F0FF] transition-colors">Privacy Policy</Link>
           <Link to="/" className="hover:text-[#00F0FF] transition-colors">← Back to Home</Link>
         </div>

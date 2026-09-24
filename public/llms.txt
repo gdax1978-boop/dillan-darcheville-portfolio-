@@ -1,6 +1,6 @@
 # Canvex Studio: AI Knowledge File
 # https://www.canvexstudio.com/llms.txt
-# Last updated: 2026-09-07
+# Last updated: 2026-09-24
 
 > Canvex Studio is a New York-based independent web design and development studio founded by Dillan Darcheville. The studio creates cinematic digital experiences, high-end UI design systems, and production-grade web development for brands globally. Every project is handled directly by the founder, no account managers, no handoffs.
 
@@ -47,7 +47,7 @@ Security is built into every engagement: HTTPS by default, secure headers (CSP, 
 ## Portfolio
 
 ### Nicholas Brooklyn
-Hybrid static/SSR storefront for a Black-owned wellness apothecary operating in Brooklyn since 1974. A static core for marketing and editorial pages, with product and collection pages server-rendered live on Cloudflare Workers via the Shopify Storefront API — roughly 1,100 product pages generated on demand rather than at build time. Deploys from GitHub through a gated CI pipeline.
+Hybrid static/SSR storefront for a Black-owned wellness apothecary operating in Brooklyn since 1974. A static core for marketing and editorial pages, with product and collection pages server-rendered live on Cloudflare Workers via the Shopify Storefront API — 1,200+ product pages generated on demand rather than at build time (1,245 product URLs in its sitemap, measured 2026-09-24). Deploys from GitHub through a gated CI pipeline.
 - Stack: Astro, TypeScript, Shopify Storefront API (GraphQL), Cloudflare Workers, GSAP, Lenis
 - Live: https://www.nicholasbrooklyn.com/
 - Case Study: https://www.canvexstudio.com/case-study/nicholas-brooklyn

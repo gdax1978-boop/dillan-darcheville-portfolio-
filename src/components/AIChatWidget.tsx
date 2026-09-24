@@ -147,7 +147,7 @@ export default function AIChatWidget() {
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="text-white/40 hover:text-white transition-colors p-1 rounded focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+              className="text-white/60 hover:text-white transition-colors p-1 rounded focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
               aria-label="Close chat"
             >
               <X className="w-4 h-4" />

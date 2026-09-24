@@ -549,7 +549,7 @@ function ScoreRing({ score, size = 160 }: { score: number; size?: number }) {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
           {score}
         </motion.span>
-        <span className="text-white/40 font-light" style={{ fontSize: size * 0.09 }}>out of 100</span>
+        <span className="text-white/60 font-light" style={{ fontSize: size * 0.09 }}>out of 100</span>
       </div>
     </div>
   );
@@ -574,8 +574,8 @@ export default function FreeAudit() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useSEO(
-    'Free Website Audit | Canvex Studio: Real Google Lighthouse Report',
-    'Get a free instant website audit powered by real Google Lighthouse data: Core Web Vitals, SEO, performance, and accessibility scored live. Built by Canvex Studio, New York.',
+    'Free Website Audit, Real Lighthouse Data | Canvex Studio',
+    'Free instant website audit using real Google Lighthouse data: Core Web Vitals, SEO, performance and accessibility scored live. By Canvex Studio, New York.',
     '/free-audit',
     {
       '@context': 'https://schema.org',
@@ -671,13 +671,13 @@ export default function FreeAudit() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 pt-36 pb-24">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/40 mb-12 font-medium uppercase tracking-widest">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/60 mb-12 font-medium uppercase tracking-widest">
           <Link to="/" className="hover:text-[#00F0FF] transition-colors">Home</Link>
           <span>/</span>
           <span className="text-white/60">Free Audit</span>
         </nav>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
 
           {/* ── IDLE ── */}
           {state === 'idle' && (
@@ -696,7 +696,7 @@ export default function FreeAudit() {
               <p className="text-white/60 text-xl font-light leading-relaxed max-w-2xl mb-6">
                 This isn't an AI guess. We run a live <span className="text-white">Google Lighthouse</span> scan on your site, the same engine Google uses to rank you, then translate the real Core Web Vitals, SEO, and accessibility scores into a plain-English action plan.
               </p>
-              <p className="text-white/40 text-sm font-light max-w-2xl mb-12">
+              <p className="text-white/60 text-sm font-light max-w-2xl mb-12">
                 Real measured data · Core Web Vitals · Revenue-leak analysis · Takes ~30 seconds.
               </p>
 
@@ -795,7 +795,7 @@ export default function FreeAudit() {
               {/* Header */}
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 mb-14">
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 text-xs text-white/40 font-medium uppercase tracking-widest mb-4">
+                  <div className="flex items-center gap-2 text-xs text-white/60 font-medium uppercase tracking-widest mb-4">
                     <span>
                       {!result.measured ? 'Preliminary Review'
                         : result.psiUnavailable ? 'Live Security Report'
@@ -814,7 +814,7 @@ export default function FreeAudit() {
                       <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tighter uppercase leading-none">
                         Overall Grade
                       </h1>
-                      <p className="text-white/40 text-sm mt-1">
+                      <p className="text-white/60 text-sm mt-1">
                         {result.psiUnavailable
                           ? 'Measured security grade, Mozilla Observatory scale.'
                           : 'Weighted across all five categories, measured on mobile.'}
@@ -867,7 +867,7 @@ export default function FreeAudit() {
                         </div>
                       ))}
                       {cat.issues.length === 0 && cat.wins.length === 0 && (
-                        <div className="text-xs text-white/40 font-light">No blocking issues flagged.</div>
+                        <div className="text-xs text-white/60 font-light">No blocking issues flagged.</div>
                       )}
                     </div>
                   </motion.div>
@@ -1022,7 +1022,7 @@ export default function FreeAudit() {
                   : result.psiUnavailable
                     ? 'Measured live against the Mozilla Observatory scale · Interpreted by '
                     : 'Measured live with Google Lighthouse · Interpreted by '}
-                <Link to="/" className="text-[#00F0FF] hover:underline">Canvex Studio</Link>, New York
+                <Link to="/" className="text-[#00F0FF] underline underline-offset-2 hover:decoration-2">Canvex Studio</Link>, New York
               </p>
             </motion.div>
           )}

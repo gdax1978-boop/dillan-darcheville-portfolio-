@@ -27,7 +27,7 @@ export const projectsData: Record<string, ProjectData> = {
     slug: 'nicholas-brooklyn',
     title: 'Nicholas Brooklyn',
     metaDescription:
-      'How Canvex Studio rebuilt Nicholas Brooklyn — a Black-owned wellness apothecary operating in Brooklyn since 1974 — as a hybrid static/SSR storefront on Astro and the Shopify Storefront API, serving roughly 1,100 server-rendered product pages from Cloudflare Workers.',
+      'How Canvex Studio built the Nicholas Brooklyn storefront: Astro on Cloudflare Workers with the Shopify Storefront API, serving the full catalogue.',
     client: 'Nicholas Brooklyn',
     role: 'Design & Development',
     duration: 'Ongoing',
@@ -37,9 +37,9 @@ export const projectsData: Record<string, ProjectData> = {
     challenge:
       'Hundreds of Shopify products, most with multiple variants and sizes, is a lot to pre-build as static pages, and the catalogue changes often. The site also had to load fast for shoppers on phones, hold up the story of a family business now in its second generation, and move off a fragile hosting setup with no version control onto something reproducible.',
     solution:
-      'Astro with a static core for the marketing and editorial pages, and server-rendered product and collection pages running live on Cloudflare Workers through the Shopify Storefront API, so roughly 1,100 product pages are generated on demand instead of at build time. The Shopify Admin API handles catalogue writes. GSAP and Lenis give the editorial pages restrained motion. The whole site deploys from GitHub through a gated CI pipeline.',
+      'Astro with a static core for the marketing and editorial pages, and server-rendered product and collection pages running live on Cloudflare Workers through the Shopify Storefront API, so the 1,200+ product pages are generated on demand instead of at build time. The Shopify Admin API handles catalogue writes. GSAP and Lenis give the editorial pages restrained motion. The whole site deploys from GitHub through a gated CI pipeline.',
     results: [
-      '~1,100 Server-Rendered Product Pages',
+      '1,200+ Server-Rendered Product Pages',
       'Reproducible Git-Based Deploys',
       'Catalogue-Scale Without Build Bloat',
     ],
@@ -54,7 +54,7 @@ export const projectsData: Record<string, ProjectData> = {
     slug: 'life-architect-advisors-360',
     title: 'Life Architect Advisors 360',
     metaDescription:
-      'How Canvex Studio designed and built a fast, compliance-minded website for Life Architect Advisors 360, a fiduciary retirement-planning firm in Cherry Hill, NJ — per-page SEO, structured data, an interactive retirement calculator, and a contact pipeline with no backend to maintain.',
+      'A fast, compliance-minded website for Life Architect Advisors 360, a fiduciary retirement firm in Cherry Hill, NJ: local SEO, calculator, no backend.',
     client: 'Life Architect Advisors 360',
     role: 'Design & Development',
     duration: '3 Weeks',
@@ -81,7 +81,7 @@ export const projectsData: Record<string, ProjectData> = {
     slug: 'game-changers-gear',
     title: 'Game Changers Gear',
     metaDescription:
-      'How Canvex Studio built Game Changers Gear, a custom baseball and softball uniform store, as a fast dependency-free static site with a Google Apps Script order pipeline and PayPal deposits — no framework and no monthly platform fee.',
+      'How Canvex Studio built the Game Changers Gear custom uniform store as a fast static site with a Google Apps Script order pipeline and PayPal deposits.',
     client: 'Game Changers Gear',
     role: 'Design & Development',
     duration: '2 Weeks',

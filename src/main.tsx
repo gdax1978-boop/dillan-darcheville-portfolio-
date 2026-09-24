@@ -1,5 +1,6 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import './index.css';
 import { reportWebVitals } from './lib/webVitals';
@@ -13,10 +14,24 @@ function raf(time: number) {
 }
 requestAnimationFrame(raf);
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
 );
+
+// Prerendered pages ship their real content in the HTML, so hydrate it. The 404 page
+// (dist/404.html) is served for URLs that have no file of their own, so its markup
+// is the generic 404 and may not match the route the browser is actually on; render
+// that one fresh. Dev server pages are empty and also render fresh.
+const prerendered = container.hasChildNodes() && !document.documentElement.hasAttribute('data-404');
+if (prerendered) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}
 
 reportWebVitals();

@@ -142,6 +142,12 @@
             "availableLanguage": "English",
             "areaServed": "Worldwide"
           },
+          "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@id": "https://www.canvexstudio.com/#service-creative-direction" } },
+            { "@type": "Offer", "itemOffered": { "@id": "https://www.canvexstudio.com/#service-interface-design" } },
+            { "@type": "Offer", "itemOffered": { "@id": "https://www.canvexstudio.com/#service-web-development" } },
+            { "@type": "Offer", "itemOffered": { "@id": "https://www.canvexstudio.com/#service-experience-design" } }
+          ],
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Web Design & Development Services",
@@ -186,6 +192,46 @@
           }
         },
         {
+          "@type": "Service",
+          "@id": "https://www.canvexstudio.com/#service-creative-direction",
+          "name": "Creative Direction",
+          "serviceType": "Creative Direction",
+          "description": "Brand strategy, mood direction, and narrative design for digital products.",
+          "url": "https://www.canvexstudio.com/#services",
+          "areaServed": "Worldwide",
+          "provider": { "@id": "https://www.canvexstudio.com/#business" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.canvexstudio.com/#service-interface-design",
+          "name": "Interface Design",
+          "serviceType": "Interface Design",
+          "description": "High-fidelity UI systems, component libraries, and interaction design built for production.",
+          "url": "https://www.canvexstudio.com/#services",
+          "areaServed": "Worldwide",
+          "provider": { "@id": "https://www.canvexstudio.com/#business" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.canvexstudio.com/#service-web-development",
+          "name": "Web Development",
+          "serviceType": "Web Development",
+          "description": "Full-stack web development with React, TypeScript, Astro, Tailwind CSS, and Vite: fast, accessible, and SEO-optimized.",
+          "url": "https://www.canvexstudio.com/#services",
+          "areaServed": "Worldwide",
+          "provider": { "@id": "https://www.canvexstudio.com/#business" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.canvexstudio.com/#service-experience-design",
+          "name": "Experience Design",
+          "serviceType": "Experience Design",
+          "description": "User journey mapping, conversion rate optimization, and UX audits that reduce friction.",
+          "url": "https://www.canvexstudio.com/#services",
+          "areaServed": "Worldwide",
+          "provider": { "@id": "https://www.canvexstudio.com/#business" }
+        },
+        {
           "@type": "WebSite",
           "@id": "https://www.canvexstudio.com/#website",
           "url": "https://www.canvexstudio.com/",
@@ -228,33 +274,6 @@
           </head>
   <body>
     <div id="root"></div>
-    <!-- Static fallback for non-JS crawlers -->
-    <noscript>
-      <h1>Dillan Darcheville, Web Designer &amp; Developer, New York</h1>
-      <p>Canvex Studio is a New York-based independent creative and engineering studio delivering cinematic digital experiences, high-end web design, and production-grade development for brands globally. Founded by Dillan Darcheville, the studio specializes in Creative Direction, Interface Design, Web Development, and Experience Design.</p>
-      <p>Based in New York, NY 10001. Serving clients globally. Email: canvexstudio@gmail.com. Book a free 30-minute discovery call: calendly.com/canvexstudio/30min</p>
-      <address itemscope itemtype="https://schema.org/LocalBusiness">
-        <span itemprop="name">Canvex Studio</span><br />
-        <span itemprop="addressLocality">New York</span>, <span itemprop="addressRegion">NY</span> <span itemprop="postalCode">10001</span><br />
-        <a href="mailto:canvexstudio@gmail.com" itemprop="email">canvexstudio@gmail.com</a>
-      </address>
-      <nav>
-        <a href="/">Home</a>
-        <a href="/#work">Work</a>
-        <a href="/#services">Services</a>
-        <a href="/#about">About</a>
-        <a href="/#contact">Contact</a>
-        <a href="/blog">Journal</a>
-        <a href="/blog/glassmorphism-in-ui-design">The Future of Glassmorphism in UI Design</a>
-        <a href="/blog/micro-interactions-with-framer-motion">Engineering Micro-Interactions with Framer Motion</a>
-        <a href="/blog/typography-in-minimalist-portfolios">Typography in Minimalist Portfolios</a>
-        <a href="/blog/webgl-experiences-in-react">Building Performant WebGL Experiences in React</a>
-        <a href="/blog/color-psychology-in-luxury-branding">Color Psychology in Luxury Branding</a>
-        <a href="/case-study/nicholas-brooklyn">Nicholas Brooklyn Case Study</a>
-        <a href="/case-study/life-architect-advisors-360">Life Architect Advisors 360 Case Study</a>
-        <a href="/case-study/game-changers-gear">Game Changers Gear Case Study</a>
-      </nav>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

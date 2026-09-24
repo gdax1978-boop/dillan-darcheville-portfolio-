@@ -60,7 +60,7 @@ export default function BlogIndex() {
   ];
 
   useSEO(
-    'The Journal | Canvex Studio: Design & Development Insights',
+    'The Journal | Design & Development Insights, Canvex Studio',
     'Web design and development insights by Dillan Darcheville of Canvex Studio, New York. Deep dives on UI design, React engineering, and creative direction.',
     '/blog',
     schemas
@@ -81,28 +81,23 @@ export default function BlogIndex() {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#00F0FF]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full relative z-10">
 
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/40 mb-8 font-medium uppercase tracking-widest">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/60 mb-8 font-medium uppercase tracking-widest">
           <Link to="/" className="hover:text-[#00F0FF] transition-colors">Home</Link>
           <span>/</span>
           <span className="text-white/60">Journal</span>
         </nav>
 
         <div className="max-w-3xl mb-20">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-8xl font-display font-bold tracking-tighter mb-8 uppercase text-white"
+          <h1
+            className="enter text-5xl md:text-8xl font-display font-bold tracking-tighter mb-8 uppercase text-white"
           >
             THE <br /> JOURNAL.
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="text-white/70 font-light text-xl leading-relaxed"
+          </h1>
+          <p
+            className="enter enter-2 text-white/70 font-light text-xl leading-relaxed"
           >
             Thoughts, technical deep dives, and reflections on design, engineering, and the digital landscape.
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

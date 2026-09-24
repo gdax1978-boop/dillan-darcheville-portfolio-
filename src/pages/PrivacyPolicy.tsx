@@ -15,14 +15,14 @@ export default function PrivacyPolicy() {
   return (
     <main className="min-h-screen bg-[#030303] text-white pt-36 pb-24 px-6 md:px-12">
       <div className="max-w-3xl mx-auto">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/40 mb-12 font-medium uppercase tracking-widest">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/60 mb-12 font-medium uppercase tracking-widest">
           <Link to="/" className="hover:text-[#00F0FF] transition-colors">Home</Link>
           <span>/</span>
           <span className="text-white/60">Privacy Policy</span>
         </nav>
 
         <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tighter uppercase mb-4">Privacy Policy</h1>
-        <p className="text-white/40 text-sm mb-16">Last updated: July 14, 2026</p>
+        <p className="text-white/60 text-sm mb-16">Last updated: July 14, 2026</p>
 
         <div className="prose prose-invert prose-sm max-w-none space-y-10 text-white/70 font-light leading-relaxed">
 
@@ -64,9 +64,9 @@ export default function PrivacyPolicy() {
             <h2 className="text-white font-bold text-xl uppercase tracking-wide mb-4">4. Third-Party Services</h2>
             <p>We use the following third-party tools that may process your data:</p>
             <ul className="list-disc list-inside space-y-2 ml-2 mt-3">
-              <li><strong className="text-white/90">Calendly</strong>: for scheduling discovery calls. Subject to <a href="https://calendly.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#00F0FF] hover:underline">Calendly's Privacy Policy</a>.</li>
+              <li><strong className="text-white/90">Calendly</strong>: for scheduling discovery calls. Subject to <a href="https://calendly.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#00F0FF] underline underline-offset-2 hover:decoration-2">Calendly's Privacy Policy</a>.</li>
               <li><strong className="text-white/90">EmailJS</strong>: for processing contact form submissions.</li>
-              <li><strong className="text-white/90">Vercel</strong>: for hosting. May log basic request metadata. Subject to <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#00F0FF] hover:underline">Vercel's Privacy Policy</a>.</li>
+              <li><strong className="text-white/90">Vercel</strong>: for hosting. May log basic request metadata. Subject to <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#00F0FF] underline underline-offset-2 hover:decoration-2">Vercel's Privacy Policy</a>.</li>
               <li><strong className="text-white/90">Unsplash / Mux</strong>: for media assets and video streaming used on the Site.</li>
             </ul>
             <p className="mt-4">Each of these services operates under its own privacy policy. We only use services that meet reasonable data protection standards.</p>
@@ -75,7 +75,7 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-white font-bold text-xl uppercase tracking-wide mb-4">5. Data Retention</h2>
             <p>We retain personal information for as long as necessary to fulfill the purposes described in this policy, unless a longer retention period is required by law. Project-related communications are retained for a minimum of 3 years for business and tax purposes.</p>
-            <p className="mt-3">You may request deletion of your personal data at any time by contacting us at <a href="mailto:canvexstudio@gmail.com" className="text-[#00F0FF] hover:underline">canvexstudio@gmail.com</a>.</p>
+            <p className="mt-3">You may request deletion of your personal data at any time by contacting us at <a href="mailto:canvexstudio@gmail.com" className="text-[#00F0FF] underline underline-offset-2 hover:decoration-2">canvexstudio@gmail.com</a>.</p>
           </section>
 
           <section>
@@ -98,7 +98,7 @@ export default function PrivacyPolicy() {
               <li>The right to object to or restrict processing of your data</li>
               <li>The right to data portability (where applicable)</li>
             </ul>
-            <p className="mt-4">To exercise any of these rights, contact us at <a href="mailto:canvexstudio@gmail.com" className="text-[#00F0FF] hover:underline">canvexstudio@gmail.com</a>. We will respond within 30 days.</p>
+            <p className="mt-4">To exercise any of these rights, contact us at <a href="mailto:canvexstudio@gmail.com" className="text-[#00F0FF] underline underline-offset-2 hover:decoration-2">canvexstudio@gmail.com</a>. We will respond within 30 days.</p>
           </section>
 
           <section>
@@ -122,13 +122,13 @@ export default function PrivacyPolicy() {
             <address className="not-italic mt-3 space-y-1">
               <p className="text-white/80 font-medium">Canvex Studio / Dillan Darcheville</p>
               <p>New York, NY</p>
-              <p><a href="mailto:canvexstudio@gmail.com" className="text-[#00F0FF] hover:underline">canvexstudio@gmail.com</a></p>
+              <p><a href="mailto:canvexstudio@gmail.com" className="text-[#00F0FF] underline underline-offset-2 hover:decoration-2">canvexstudio@gmail.com</a></p>
             </address>
           </section>
 
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 text-sm text-white/40">
+        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 text-sm text-white/60">
           <Link to="/terms" className="hover:text-[#00F0FF] transition-colors">Terms of Service</Link>
           <Link to="/" className="hover:text-[#00F0FF] transition-colors">← Back to Home</Link>
         </div>

@@ -63,7 +63,7 @@ function vercelApiDev(env: Record<string, string>): Plugin {
   };
 }
 
-export default defineConfig(({mode}) => {
+export default defineConfig(({mode, isSsrBuild}) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [react(), tailwindcss(), vercelApiDev(env)],
@@ -78,10 +78,14 @@ export default defineConfig(({mode}) => {
     build: {
       rollupOptions: {
         output: {
-          manualChunks: {
-            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-            'motion': ['motion'],
-          },
+          // Client build only: the SSR bundle used by scripts/prerender.ts keeps
+          // react & co. external, which manualChunks can't split.
+          manualChunks: isSsrBuild
+            ? undefined
+            : {
+                'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+                'motion': ['motion'],
+              },
         },
       },
     },

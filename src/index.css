@@ -138,6 +138,16 @@
   .hero-cta    { animation: hero-rise 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) 0.9s both; }
   .hero-stats  { animation: hero-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) 1.3s both; }
 
+  /* First-screen entrance for inner pages, in CSS so the content is visible without
+     waiting for JS (Motion's initial={{opacity:0}} shipped the text and the LCP image
+     hidden in the prerendered HTML until hydration). */
+  @keyframes enter-rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .enter   { animation: enter-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+  .enter-2 { animation-delay: 0.2s; }
+
   /* Hero background orbs */
   @keyframes orb-1 {
     0%, 100% { transform: scale(1);   opacity: 0.1; }
@@ -227,20 +237,10 @@
   }
 }
 
-
-/* Static first frame for the homepage, injected by scripts/prerender.ts inside
-   #root. It paints from HTML + CSS alone so the hero image is visible (and is
-   the LCP) before any JS runs; React's createRoot().render() replaces it with
-   the live HeroReel, which starts on the identical frame. */
-/* The 1px transparent border mirrors HeroReel's wrapper so the image is inset from the
-   viewport edge: Chrome ignores an image that covers the *entire* viewport as a
-   background, and would then never count this frame as the LCP. */
-.hero-shell { position: fixed; inset: 0; z-index: 12; overflow: hidden; background: #000; pointer-events: none; border: 1px solid transparent; }
-.hero-shell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); filter: saturate(1.05) contrast(1.05); }
-.hero-shell .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(3,3,3,0.7), rgba(3,3,3,0.25), rgba(3,3,3,0.9)); }
-.hero-shell .bar { display: none; position: absolute; left: 0; width: 100%; background: #000; height: max(0px, calc((100vh - 100vw / 2.39) / 2)); }
-.hero-shell .bar.top { top: 0; }
-.hero-shell .bar.bot { bottom: 0; }
-@media (min-width: 768px) { .hero-shell .shade { background: linear-gradient(to bottom, rgba(3,3,3,0.5), rgba(3,3,3,0.1), rgba(3,3,3,0.7)); } }
-@media (min-width: 1024px) { .hero-shell .bar { display: block; } }
-@media (prefers-reduced-motion: reduce) { .hero-shell img { transform: none; } }
+/* HeroReel letterbox bars. The prerendered HTML has no JS-computed heights, so the
+   initial 2.39:1 letterbox comes from CSS; once running, HeroReel writes inline
+   heights each frame (which win over this rule). Mobile and reduced-motion get none. */
+.reel-bar { height: 0; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .reel-bar { height: max(0px, calc((100vh - 100vw / 2.39) / 2)); }
+}

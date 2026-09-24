@@ -13,9 +13,6 @@
     { "source": "/case-study/volt-fitness", "destination": "/#work", "permanent": true },
     { "source": "/case-study/osteria-roasters", "destination": "/#work", "permanent": true }
   ],
-  "rewrites": [
-    { "source": "/((?!api/)(?!.*\\.[^/]+$).*)", "destination": "/index.html" }
-  ],
   "headers": [
     {
       "source": "/(.*)",

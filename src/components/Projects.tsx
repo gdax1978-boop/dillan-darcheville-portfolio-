@@ -9,7 +9,7 @@ const PROJECTS = [
     slug: 'nicholas-brooklyn',
     title: 'Nicholas Brooklyn',
     category: 'E-Commerce / Wellness',
-    description: 'A hybrid static/SSR storefront for a Brooklyn wellness apothecary, ~1,100 server-rendered product pages on Astro and the Shopify Storefront API.',
+    description: 'A hybrid static/SSR storefront for a Brooklyn wellness apothecary, 1,200+ server-rendered product pages on Astro and the Shopify Storefront API.',
     image: '/case-nicholas-brooklyn.webp',
     link: 'https://www.nicholasbrooklyn.com/',
     span: 'col-span-1 md:col-span-2 row-span-2'
@@ -85,7 +85,7 @@ export default function Projects() {
       {/* Dock target for the cinematic hero reel (desktop only). The fixed reel
           scales down and lands exactly here, so the hero becomes the portfolio. */}
       <div className="hidden lg:block mb-12">
-        <div className="flex items-center gap-3 mb-3 text-[10px] font-mono uppercase tracking-widest text-white/40">
+        <div className="flex items-center gap-3 mb-3 text-[10px] font-mono uppercase tracking-widest text-white/60">
           <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]" />
           Showreel · 2.39:1
         </div>
@@ -137,7 +137,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
-                    aria-label={`Visit ${project.title} live site (opens in a new tab)`}
+                    aria-label={`Visit site: ${project.title} (opens in a new tab)`}
                   >
                     Visit site <ExternalLink className="w-4 h-4" />
                   </a>

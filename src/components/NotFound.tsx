@@ -20,7 +20,7 @@ export default function NotFound({ kind, backTo, backLabel }: NotFoundProps) {
   return (
     <main className="min-h-screen pt-32 pb-20 bg-[#030303] text-white">
       <div className="max-w-3xl mx-auto px-6 md:px-12">
-        <p className="text-xs text-white/40 mb-6 font-medium uppercase tracking-widest">
+        <p className="text-xs text-white/60 mb-6 font-medium uppercase tracking-widest">
           404
         </p>
         <h1 className="text-4xl md:text-6xl font-bold mb-6">
@@ -36,6 +36,12 @@ export default function NotFound({ kind, backTo, backLabel }: NotFoundProps) {
           <ArrowLeft size={18} />
           {backLabel}
         </Link>
+        <p className="mt-10 text-sm text-white/50">
+          Or browse{' '}
+          <Link to="/#work" className="text-white/80 underline underline-offset-4 hover:text-[#00F0FF]">selected work</Link>
+          {' '}or the{' '}
+          <Link to="/blog" className="text-white/80 underline underline-offset-4 hover:text-[#00F0FF]">journal</Link>.
+        </p>
       </div>
     </main>
   );

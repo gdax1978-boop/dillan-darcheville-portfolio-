@@ -1,7 +1,6 @@
 import { scrollToTopInstant } from '../lib/lenisInstance';
 import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { useSEO } from '../lib/useSEO';
 import { projectsData } from '../data/caseStudies';
@@ -43,7 +42,7 @@ export default function CaseStudy() {
   return (
     <main className="min-h-screen pt-32 pb-20 bg-[#030303] text-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/40 mb-6 font-medium uppercase tracking-widest">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/60 mb-6 font-medium uppercase tracking-widest">
           <Link to="/" className="hover:text-[#00F0FF] transition-colors">Home</Link>
           <span>/</span>
           <Link to="/#work" className="hover:text-[#00F0FF] transition-colors">Work</Link>
@@ -55,10 +54,7 @@ export default function CaseStudy() {
           <ArrowLeft className="w-4 h-4" /> Back to Projects
         </Link>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
+        <div className="enter">
           <h1 className="text-5xl md:text-8xl font-display font-bold tracking-tighter mb-8 uppercase text-white">
             {caseStudy.title}
           </h1>
@@ -83,17 +79,14 @@ export default function CaseStudy() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="w-full h-[60vh] md:h-[80vh] mb-20"
+      <div
+        className="enter enter-2 w-full h-[60vh] md:h-[80vh] mb-20"
       >
         <img src={caseStudy.image} alt={`${caseStudy.title}, Canvex Studio project`} className="w-full h-full object-cover" loading="eager" decoding="async" />
-      </motion.div>
+      </div>
 
       <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-20 relative z-10">
         <section>

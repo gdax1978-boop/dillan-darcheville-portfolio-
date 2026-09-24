@@ -87,11 +87,12 @@ export function caseStudySchemas(caseStudy: ProjectData) {
     name: `${caseStudy.title} Case Study, Canvex Studio`,
     description: caseStudy.metaDescription,
     url: `${SITE}/case-study/${caseStudyId}`,
-    image: { '@type': 'ImageObject', url: caseStudy.image },
+    image: { '@type': 'ImageObject', url: /^https?:\/\//.test(caseStudy.image) ? caseStudy.image : `${SITE}${caseStudy.image}` },
     author: { '@type': 'Organization', name: 'Canvex Studio', url: SITE },
     about: {
       '@type': 'CreativeWork',
       name: caseStudy.title,
+      sourceOrganization: { '@type': 'Organization', name: caseStudy.client, url: caseStudy.link },
       description: caseStudy.overview,
       creator: { '@type': 'Organization', name: 'Canvex Studio', url: SITE },
       contributor: { '@type': 'Person', name: 'Dillan Darcheville', jobTitle: caseStudy.role },
