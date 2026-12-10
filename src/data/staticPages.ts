@@ -21,9 +21,9 @@ export interface StaticPage {
 export const STATIC_PAGES: StaticPage[] = [
   {
     path: '/',
-    title: 'Canvex Studio | Web Design & Development in New York',
+    title: 'Canvex Studio | Web Design, SEO, AEO & GEO in New York',
     description:
-      'Canvex Studio is a New York web design and development studio founded by Dillan Darcheville. Founder-led creative direction, UI design and web builds.',
+      'Websites built to be found by people, Google and AI. Web design, SEO, AEO and GEO in one build, from a founder-led studio in New York.',
     ogType: 'website',
     priority: 1.0,
     changefreq: 'weekly',

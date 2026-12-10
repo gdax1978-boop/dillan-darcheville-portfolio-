@@ -24,7 +24,7 @@ export const HOME_FAQS: FAQ[] = [
   },
   {
     q: 'What services does Canvex Studio offer?',
-    a: 'Canvex Studio offers creative direction, interface design, web development and experience design. That covers the full build, from brand strategy and UI design to production code and deployment.',
+    a: 'Canvex Studio offers four services that work as one build: website design and development, SEO, AEO (answer engine optimization) and GEO (generative engine optimization). The site is designed, built and made visible to Google and to AI assistants by the same studio.',
   },
   {
     q: 'Do you work with clients outside New York?',

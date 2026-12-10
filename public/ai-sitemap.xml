@@ -8,7 +8,7 @@
     <email>canvexstudio@gmail.com</email>
     <website>https://www.canvexstudio.com</website>
     <booking>https://calendly.com/canvexstudio/30min</booking>
-    <description>Independent web design and development studio delivering cinematic digital experiences, high-end interface design, and production-grade web development for global brands.</description>
+    <description>Independent web studio in New York: website design and development, SEO, AEO and GEO in one build.</description>
   </entity>
   <pages>
     <page priority="1.0"><url>https://www.canvexstudio.com/</url><title>Dillan Darcheville, Web Designer and Developer, New York</title></page>
@@ -23,9 +23,9 @@
     <page priority="0.8"><url>https://www.canvexstudio.com/blog/color-psychology-in-luxury-branding</url><title>Color Psychology in Luxury Branding</title></page>
   </pages>
   <services>
-    <service><name>Creative Direction</name></service>
-    <service><name>Interface Design</name></service>
-    <service><name>Web Development</name></service>
-    <service><name>Experience Design</name></service>
+    <service><name>Website Design &amp; Development</name></service>
+    <service><name>Search Engine Optimization (SEO)</name></service>
+    <service><name>Answer Engine Optimization (AEO)</name></service>
+    <service><name>Generative Engine Optimization (GEO)</name></service>
   </services>
 </ai-sitemap>

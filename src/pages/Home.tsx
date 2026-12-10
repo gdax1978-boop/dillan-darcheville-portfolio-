@@ -28,8 +28,8 @@ export default function Home() {
   }, []);
 
   useSEO(
-    'Canvex Studio | Web Design & Development in New York',
-    'Canvex Studio is a New York web design and development studio founded by Dillan Darcheville. Founder-led creative direction, UI design and web builds.',
+    'Canvex Studio | Web Design, SEO, AEO & GEO in New York',
+    'Websites built to be found by people, Google and AI. Web design, SEO, AEO and GEO in one build, from a founder-led studio in New York.',
     '/',
     homeSchemas
   );

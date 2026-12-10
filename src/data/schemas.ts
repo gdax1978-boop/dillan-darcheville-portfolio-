@@ -6,6 +6,7 @@
 import type { Post } from './posts';
 import type { ProjectData } from './caseStudies';
 import { HOME_FAQS } from './faqs';
+import { SERVICES } from './services';
 
 export const SITE = 'https://www.canvexstudio.com';
 
@@ -124,58 +125,14 @@ export const homeSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Web Design & Development Services, Canvex Studio',
-    description: 'Full-service digital studio offering Creative Direction, Interface Design, Web Development, and Experience Design.',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        item: {
-          '@type': 'Service',
-          name: 'Creative Direction',
-          description: 'Defining the visual soul of your brand through cinematic design and storytelling.',
-          provider: { '@type': 'Organization', name: 'Canvex Studio', url: 'https://www.canvexstudio.com' },
-          areaServed: 'Worldwide',
-          serviceType: 'Creative Direction',
-        },
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        item: {
-          '@type': 'Service',
-          name: 'Interface Design',
-          description: 'High-fidelity UI systems that bridge the gap between aesthetics and functionality.',
-          provider: { '@type': 'Organization', name: 'Canvex Studio', url: 'https://www.canvexstudio.com' },
-          areaServed: 'Worldwide',
-          serviceType: 'UI/UX Design',
-        },
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        item: {
-          '@type': 'Service',
-          name: 'Web Development',
-          description: 'Fast, responsive, secure digital products built with React, TypeScript, and modern tech stacks.',
-          provider: { '@type': 'Organization', name: 'Canvex Studio', url: 'https://www.canvexstudio.com' },
-          areaServed: 'Worldwide',
-          serviceType: 'Web Development',
-        },
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        item: {
-          '@type': 'Service',
-          name: 'Experience Design',
-          description: 'User journey mapping focused on conversion, clarity, and delight.',
-          provider: { '@type': 'Organization', name: 'Canvex Studio', url: 'https://www.canvexstudio.com' },
-          areaServed: 'Worldwide',
-          serviceType: 'UX Design',
-        },
-      },
-    ],
+    name: 'Services, Canvex Studio',
+    description: 'Website design and development, SEO, AEO and GEO, delivered as one build by Canvex Studio.',
+    // Built from the same list the homepage renders.
+    itemListElement: SERVICES.map((svc, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: { '@id': `${SITE}/#service-${svc.key === 'design' ? 'web-design' : svc.key}` },
+    })),
   },
   {
     '@context': 'https://schema.org',

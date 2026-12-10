@@ -2,7 +2,7 @@
 # https://www.canvexstudio.com/llms.txt
 # Last updated: 2026-12-10
 
-> Canvex Studio is a New York-based independent web design and development studio founded by Dillan Darcheville. The studio creates cinematic digital experiences, high-end UI design systems, and production-grade web development for brands globally. Every project is handled directly by the founder, no account managers, no handoffs.
+> Canvex Studio is an independent web studio in New York, founded by Dillan Darcheville. It designs and builds websites, then makes them visible everywhere customers search: Google, AI Overviews, ChatGPT and Perplexity. Four services in one build: website design and development, SEO, AEO (answer engine optimization) and GEO (generative engine optimization). Every project is handled directly by the founder: no account managers, no handoffs.
 
 ## Identity
 
@@ -24,10 +24,12 @@ Dillan works directly with every client from discovery call through final delive
 
 ## Services
 
-- **Creative Direction:** Visual identity, brand strategy, mood direction, and narrative design for digital products. Defining the emotional register of a brand before a single pixel is placed.
-- **Interface Design:** High-fidelity UI design systems, component libraries, and interaction design built for production. Every screen is designed with conversion, clarity, and brand cohesion as core constraints.
-- **Web Development:** Full-stack web development using React, TypeScript, Astro, Tailwind CSS, and Vite. Sites are fast, accessible, SEO-optimized, and built to rank and scale.
-- **Experience Design:** User journey mapping, conversion rate optimization, and UX audits. Designed to reduce friction and guide visitors naturally toward business goals.
+Canvex does all four in one build, so a client doesn't need a designer and a separate SEO agency.
+
+- **Website Design & Development:** strategy and creative direction, a UI design system, a custom build on React or Astro, and performance and security hardening. Goal: a site that earns trust in seconds and converts the visitors it gets.
+- **SEO (Search Engine Optimization):** technical SEO, on-page and content architecture, local SEO and Core Web Vitals. Goal: rank for the searches that bring in revenue, not vanity traffic.
+- **AEO (Answer Engine Optimization):** question-led content structure, answer-first copy, FAQ and how-to formatting, and entity-rich schema. Goal: become the answer in featured snippets, People Also Ask and Google AI Overviews.
+- **GEO (Generative Engine Optimization):** entity consistency across the web, llms.txt and AI crawler policy, quotable facts and clear authorship, and AI visibility tracking. Goal: get named and cited when buyers ask ChatGPT, Perplexity or Gemini for a recommendation.
 
 ## Technologies
 
