@@ -12,7 +12,7 @@ export interface ProjectData {
   category: string;
   /** One-sentence card summary (homepage and /work). */
   summary: string;
-  /** Shown on the homepage (three at most); every project is listed on /work. */
+  /** Shown on the homepage; every project is listed on /work. */
   featured?: boolean;
   metaDescription: string;
   client: string;
@@ -150,6 +150,7 @@ export const projectsData: Record<string, ProjectData> = {
     title: 'Yogisha',
     category: 'Holistic Wellness / Yoga',
     summary: 'A holistic wellness practice in New York, rebuilt in Astro on Cloudflare with Stripe package checkout, Calendly booking and forms that land in a Google Sheet.',
+    featured: true,
     metaDescription:
       'How Canvex Studio built the Yogisha website: an Astro site on Cloudflare with Stripe Payment Links, Calendly, Google Sheets forms and service pages.',
     client: 'Yogisha',

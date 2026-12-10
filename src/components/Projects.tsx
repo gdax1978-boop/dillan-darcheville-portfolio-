@@ -57,14 +57,14 @@ export function ProjectList({ projects, headingLevel = 3 }: { projects: ProjectD
   return (
     <>
       <ol className="flex flex-col gap-6 md:gap-8">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <li key={project.slug}>
             <article className="project-card card group relative overflow-hidden grid grid-cols-1 lg:grid-cols-12" data-inview {...handlers}>
               <div className="project-media lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-elev-2">
                 <img
                   src={project.image}
                   alt={`${project.title} website homepage hero`}
-                  loading={index === 0 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   decoding="async"
                   width={1600}
                   height={1000}

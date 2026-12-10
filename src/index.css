@@ -6,11 +6,35 @@
    generous space and a strict type scale. Full reference: docs/design-system.md
    ───────────────────────────────────────────────────────────────────────────── */
 
+/* Metric-matched fallback for Geist (Arial / Liberation Sans, scaled to Geist's
+   widths, measured in the browser; the bold face is tuned so the mobile headline
+   wraps the same at 375–430px). While the webfont loads, text sets in this
+   instead of a plain system font, so the swap doesn't rewrap the headline and push
+   the hero image down (that swap was the only layout shift on mobile). */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  font-weight: 100 500;
+  size-adjust: 102.5%;
+  ascent-override: 98.5%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 501 900;
+  size-adjust: 101.25%;
+  ascent-override: 102.3%;
+  descent-override: 30.4%;
+  line-gap-override: 0%;
+}
+
 @theme {
   /* Type. Self-hosted (OFL): Geist for display + UI, Instrument Serif for small
      italic emphasis, Geist Mono for metadata micro-labels. */
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist Variable", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
