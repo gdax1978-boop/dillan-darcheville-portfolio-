@@ -5,10 +5,13 @@ import { Spotlight } from '@/src/components/ui/spotlight';
 import { ShimmerButton } from '@/src/components/ui/shimmer-button';
 import HeroReel from './HeroReel';
 
+// Only facts a visitor can check. (Replaced "2 Wks avg. turnaround", "100% client
+// satisfaction" and "Global clientele", which nothing on the site could back up.)
+// The Lighthouse figure is this site's own score: anyone can re-run it.
 const STATS = [
-  { value: '2 Wks', label: 'Avg. Turnaround' },
-  { value: '100%', label: 'Client Satisfaction' },
-  { value: 'Global', label: 'Clientele' },
+  { value: 'Founder-led', label: 'No account managers' },
+  { value: 'New York', label: 'Remote engagements' },
+  { value: '100', label: 'Lighthouse SEO, this site' },
 ];
 
 
@@ -84,19 +87,17 @@ export default function Hero() {
       <div className="relative z-20 max-w-5xl w-full text-center mt-32 md:mt-40 mb-16 px-1">
 
 
-        {/* One H1 that says what the studio is and where. The big display line stays as
-            the visual headline inside it; the descriptive line above it is visible
-            text (not hidden), so what search engines read is what visitors see. */}
-        <h1 className="hero-title mb-6 md:mb-6">
-          <span className="block mb-3 md:mb-5 text-xs sm:text-sm font-medium uppercase tracking-[0.25em] text-[#00F0FF] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-            Cinematic web design &amp; development studio in New York
-          </span>
-          <span className="block text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-display font-bold leading-[0.95] tracking-tighter text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
-            CRAFTING <br />
-            <span className="text-shimmer italic font-serif font-light text-transparent bg-clip-text">Digital</span> <br />
-            LEGACIES.
-          </span>
+        {/* Exactly one H1, carrying one message: what the studio is and where. The big
+            display line below is a visible slogan, not part of the heading, so screen
+            readers and crawlers no longer get the two phrases run together. */}
+        <h1 className="hero-title mb-3 md:mb-5 text-xs sm:text-sm font-medium uppercase tracking-[0.25em] text-[#00F0FF] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          Cinematic web design &amp; development studio in New York
         </h1>
+        <p className="hero-title mb-6 md:mb-6 text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-display font-bold leading-[0.95] tracking-tighter text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+          CRAFTING <br />
+          <span className="text-shimmer italic font-serif font-light text-transparent bg-clip-text">Digital</span> <br />
+          LEGACIES.
+        </p>
 
         <p className="hero-sub text-base sm:text-lg md:text-xl text-white max-w-md md:max-w-2xl mx-auto font-normal leading-relaxed mb-8 md:mb-12 drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
           An independent studio building fast, striking websites for brands

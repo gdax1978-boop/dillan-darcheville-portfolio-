@@ -140,7 +140,7 @@ export default function HeroReel() {
         <img
           key={s.id}
           src={s.image}
-          alt=""
+          alt={`${s.title} website, a Canvex Studio project`}
           width={1600}
           height={1000}
           fetchPriority={i === 0 ? 'high' : undefined}

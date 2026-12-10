@@ -85,10 +85,6 @@ export default function Projects() {
       {/* Dock target for the cinematic hero reel (desktop only). The fixed reel
           scales down and lands exactly here, so the hero becomes the portfolio. */}
       <div className="hidden lg:block mb-12">
-        <div className="flex items-center gap-3 mb-3 text-[10px] font-mono uppercase tracking-widest text-white/60">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]" />
-          Showreel · 2.39:1
-        </div>
         <div
           id="reel-dock"
           aria-hidden="true"
