@@ -10,6 +10,11 @@ export const STUDIO = {
   region: 'NY',
 } as const;
 
+// TODO(dillan): one honest line about when you can start new work, e.g.
+// 'Booking projects for February'. Empty = hidden on the live site (the dev server
+// shows a dashed reminder where it will appear). Update it whenever it changes.
+export const AVAILABILITY = '';
+
 export interface SocialLink {
   label: 'LinkedIn' | 'Instagram' | 'X' | 'GitHub' | 'Dribbble';
   /** Empty until Dillan confirms the profile. Empty entries never render in production. */

@@ -27,7 +27,17 @@ export const STATIC_PAGES: StaticPage[] = [
     ogType: 'website',
     priority: 1.0,
     changefreq: 'weekly',
-    lastmod: '2026-09-24',
+    lastmod: '2026-12-10',
+  },
+  {
+    path: '/work',
+    title: 'Work | Client Websites by Canvex Studio, New York',
+    description:
+      'Client websites designed and built by Canvex Studio: e-commerce, financial services, coaching and wellness sites, each built to be found by Google and AI.',
+    ogType: 'website',
+    priority: 0.9,
+    changefreq: 'monthly',
+    lastmod: '2026-12-10',
   },
   {
     path: '/blog',

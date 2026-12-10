@@ -48,10 +48,23 @@ export default function Hero() {
             Websites built to be <span className="serif-em text-accent whitespace-nowrap">found</span> by people, by Google and by&nbsp;AI.
           </h1>
 
+          {/* Phones: the prism render sits between the headline and the copy, so the
+              first screen has a visual. (Desktop shows the full-bleed stage instead.) */}
+          <picture className="hero-poster-m block lg:hidden mb-6" aria-hidden="true">
+            <source srcSet="/prism-poster-square.avif" type="image/avif" />
+            <img src="/prism-poster-square.webp" alt="" width={1200} height={1200} decoding="async" />
+          </picture>
+
           <p className="t-lead hero-fade hero-fade-1 max-w-xl mb-9">
-            An independent New York studio that designs and builds premium websites, then makes them
-            visible everywhere your customers search: Google, AI Overviews, ChatGPT and Perplexity.
-            You work with the founder from first call to launch.
+            <span className="sm:hidden">
+              A New York studio that designs premium websites and makes them visible on Google,
+              ChatGPT and Perplexity. You work with the founder, start to finish.
+            </span>
+            <span className="hidden sm:inline">
+              An independent New York studio that designs and builds premium websites, then makes them
+              visible everywhere your customers search: Google, AI Overviews, ChatGPT and Perplexity.
+              You work with the founder from first call to launch.
+            </span>
           </p>
 
           <div className="hero-fade hero-fade-2 flex flex-col sm:flex-row gap-3 mb-5">
@@ -68,9 +81,9 @@ export default function Hero() {
           </p>
 
           {/* Trust line: only facts anyone can check. */}
-          <ul className="hero-fade hero-fade-3 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-ink-3">
-            <li>Founder-led, no handoffs</li>
-            <li>Built on React, Astro &amp; Cloudflare</li>
+          <ul className="hero-fade hero-fade-3 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-ink-3">
+            <li>Founder-led</li>
+            <li>React, Astro &amp; Cloudflare</li>
             <li>Lighthouse SEO 100 on this site</li>
           </ul>
         </div>

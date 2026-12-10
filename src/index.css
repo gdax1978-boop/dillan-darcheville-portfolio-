@@ -156,28 +156,6 @@
     text-transform: uppercase;
     color: var(--color-ink-3);
   }
-  /* Thin section index: "01 / Services". */
-  .section-index {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
-  .section-index b {
-    font-weight: 500;
-    color: var(--color-accent);
-  }
-  .section-index::after {
-    content: "";
-    width: 2.5rem;
-    height: 1px;
-    background: var(--color-line-strong);
-  }
-
   /* ── Surfaces ───────────────────────────────────────────────────────────── */
   .hairline { border: 1px solid var(--color-line); }
   .card {
@@ -298,21 +276,10 @@
 }
 
 /* ── Hero stage: the Visibility Prism ─────────────────────────────────────────
-   Mobile: a square render below the copy. Desktop: full-bleed behind the hero,
-   masked so it never sits under the headline. The poster is a real render of the
+   Desktop only: full-bleed behind the hero, masked so it never sits under the
+   headline (phones get .hero-poster-m inside the copy column instead). The poster is a real render of the
    WebGL scene; the canvas cross-fades over it once its first frames are drawn. */
-.prism-stage {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  margin-inline: -1.5rem;
-  pointer-events: none;
-}
-/* Bottom fade as a mask on the stage itself (an overlay element here moved when the
-   hero height settled after font load, which counted as layout shift). */
-.prism-stage {
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
-}
+.prism-stage { display: none; pointer-events: none; }
 .prism-poster, .prism-poster img, .prism-canvas {
   position: absolute;
   inset: 0;
@@ -326,6 +293,7 @@
 .prism-stage[data-ready] .prism-poster { opacity: 0; }
 @media (min-width: 1024px) {
   .prism-stage {
+    display: block;
     position: absolute;
     inset: 0;
     aspect-ratio: auto;
@@ -404,3 +372,108 @@ input, textarea { caret-color: var(--color-accent); }
 /* Press feedback on anything button-like; hover motion only where hover exists. */
 .btn:active { transform: scale(0.97); }
 @media (hover: none) { .btn:hover svg.nudge { transform: none; } }
+
+/* ── Services spectrum: the page's one signature motion ────────────────────────
+   The four prism beams land on the services list, one per service, in the same
+   colours. Each beam draws in from the left, staggered, then a single highlight
+   runs along it once. Without JS, or with reduced motion, the beams are simply
+   drawn. */
+.spectrum { border-top: 1px solid var(--color-line); }
+.spectrum-item::before,
+.spectrum-item::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+.spectrum-item::before {
+  background: linear-gradient(90deg, var(--beam), color-mix(in oklab, var(--beam) 18%, transparent));
+  transform-origin: left center;
+  transition: transform 1100ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+.spectrum-item::after {
+  background: linear-gradient(90deg, transparent 0 42%, rgb(255 255 255 / 0.9) 50%, transparent 58% 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  opacity: 0;
+}
+html.reveal-ready .spectrum:not(.is-visible) .spectrum-item::before { transform: scaleX(0); }
+.spectrum.is-visible .spectrum-item::after {
+  animation: beam-glint 1400ms var(--ease-in-out) both;
+  animation-delay: calc(700ms + var(--i, 0) * 140ms);
+}
+@keyframes beam-glint {
+  0%   { opacity: 0; background-position: 100% 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; background-position: 0% 0; }
+}
+.spectrum-dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+@media (min-width: 1024px) {
+  .spectrum-item + .spectrum-item { border-left: 1px solid var(--color-line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready .spectrum:not(.is-visible) .spectrum-item::before { transform: none; }
+  .spectrum.is-visible .spectrum-item::after { animation: none; }
+}
+
+/* ── Project images: a clip-path wipe as each card scrolls in ──────────────────
+   The card is observed (not the clipped image box: a fully clipped target never
+   counts as intersecting). */
+html.reveal-ready .project-card:not(.is-visible) .project-media { clip-path: inset(0 0 100% 0); }
+.project-media { clip-path: inset(0 0 0 0); transition: clip-path 1100ms var(--ease-out); }
+html.reveal-ready .project-card:not(.is-visible) .project-media img { transform: scale(1.08); }
+.project-media img { transition: transform 1400ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready .project-card:not(.is-visible) .project-media { clip-path: none; }
+  html.reveal-ready .project-card:not(.is-visible) .project-media img { transform: none; }
+}
+
+/* Cursor-following "View case study" label (fine pointers only, see Projects.tsx). */
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  pointer-events: none;
+  padding: 0.625rem 1rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-base);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.9;
+  transition: opacity 200ms var(--ease-out), scale 200ms var(--ease-out);
+}
+.cursor-label[data-on] { opacity: 1; scale: 1; }
+
+/* ── Page transitions (View Transitions API, see src/lib/viewTransitions.ts) ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(root) { animation-name: vt-out; }
+::view-transition-new(root) { animation-name: vt-in; }
+@keyframes vt-out { to { opacity: 0; filter: blur(2px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+.site-header { view-transition-name: site-header; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Mobile hero poster (desktop uses the full-bleed .prism-stage). */
+.hero-poster-m {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  margin-inline: -1.5rem;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 86%, transparent);
+}
+.hero-poster-m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 47%; }

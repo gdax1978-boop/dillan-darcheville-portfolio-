@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Send, CheckCircle, AlertCircle, CalendarDays, MessageSquare, ExternalLink } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import { STUDIO } from '../data/site';
 
 type Tab = 'message' | 'schedule';
 
@@ -9,7 +10,7 @@ function CalendlyBookCard({ url }: { url: string }) {
   return (
     <div className="flex flex-col gap-8 p-10 rounded-2xl border border-line bg-elev/80">
       <div className="flex flex-col gap-2">
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">Discovery Call</p>
+        <p className="text-sm font-medium text-accent">Discovery call</p>
         <p className="text-3xl font-display font-[560] tracking-[-0.035em] text-ink">30 Minutes · Free</p>
         <p className="text-ink-2 mt-1">via Google Meet</p>
       </div>
@@ -22,12 +23,11 @@ function CalendlyBookCard({ url }: { url: string }) {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex items-center justify-center gap-3 px-8 py-4 bg-accent text-accent-ink rounded-full font-medium overflow-hidden transition-all hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-white"
+        className="group relative flex items-center justify-center gap-3 px-8 py-4 bg-accent text-accent-ink rounded-full font-medium overflow-hidden transition-[background-color,transform] duration-200 ease-out hover:bg-[#A5F1FC] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white"
       >
         <CalendarDays className="w-4 h-4" />
-        Choose a Time
+        Choose a time
         <ExternalLink className="w-3.5 h-3.5 opacity-70" />
-        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
       </a>
     </div>
   );
@@ -38,7 +38,7 @@ export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [activeTab, setActiveTab] = useState<Tab>('message');
 
-  const calendlyUrl = (import.meta.env.VITE_CALENDLY_URL || 'https://calendly.com/your-username').trim();
+  const calendlyUrl = STUDIO.bookingUrl;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,11 +65,10 @@ export default function Contact() {
 
           {/* Left column, headline + context */}
           <div>
-            <p className="section-index mb-6"><b>06</b> / Contact</p>
-            <h2 id="contact-title" className="t-h2 mb-8" data-reveal>
+            <h2 id="contact-title" className="t-h2 mb-8">
               Tell me about your project.
             </h2>
-            <p className="text-muted text-xl leading-relaxed max-w-md">
+            <p className="t-lead max-w-md">
               Have a project in mind? Send a message or book a discovery call directly on my calendar.
             </p>
 
@@ -104,7 +103,7 @@ export default function Contact() {
                 }`}
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                Send a Message
+                Send a message
               </button>
               <button
                 type="button"
@@ -116,7 +115,7 @@ export default function Contact() {
                 }`}
               >
                 <CalendarDays className="w-3.5 h-3.5" />
-                Book a Call
+                Book a call
               </button>
             </div>
 
@@ -131,7 +130,7 @@ export default function Contact() {
                 >
                   <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-6">
                     <div className="flex flex-col gap-2">
-                      <label htmlFor="from_name" className="text-xs font-bold uppercase tracking-widest text-ink-2">Your Name</label>
+                      <label htmlFor="from_name" className="text-sm font-medium text-ink-2">Your name</label>
                       <input
                         id="from_name"
                         type="text"
@@ -142,7 +141,7 @@ export default function Contact() {
                       />
                     </div>
                     <div className="flex flex-col gap-2">
-                      <label htmlFor="from_email" className="text-xs font-bold uppercase tracking-widest text-ink-2">Your Email</label>
+                      <label htmlFor="from_email" className="text-sm font-medium text-ink-2">Your email</label>
                       <input
                         id="from_email"
                         type="email"
@@ -153,7 +152,7 @@ export default function Contact() {
                       />
                     </div>
                     <div className="flex flex-col gap-2">
-                      <label htmlFor="message" className="text-xs font-bold uppercase tracking-widest text-ink-2">Message</label>
+                      <label htmlFor="message" className="text-sm font-medium text-ink-2">Message</label>
                       <textarea
                         id="message"
                         name="message"
@@ -167,19 +166,18 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={status === 'sending' || status === 'success'}
-                      className="group relative flex items-center justify-center gap-3 px-8 py-4 bg-accent text-accent-ink rounded-full font-medium overflow-hidden transition-all hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 focus-visible:ring-2 focus-visible:ring-white"
+                      className="group relative flex items-center justify-center gap-3 px-8 py-4 bg-accent text-accent-ink rounded-full font-medium overflow-hidden transition-[background-color,transform] duration-200 ease-out hover:bg-[#A5F1FC] active:scale-[0.97] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-white"
                     >
                       {status === 'idle' && (
-                        <>Send Message <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>
+                        <>Send message <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>
                       )}
                       {status === 'sending' && 'Sending…'}
                       {status === 'success' && (
-                        <><CheckCircle className="w-4 h-4" /> Message Sent!</>
+                        <><CheckCircle className="w-4 h-4" /> Message sent</>
                       )}
                       {status === 'error' && (
-                        <><AlertCircle className="w-4 h-4" /> Failed. Try Again</>
+                        <><AlertCircle className="w-4 h-4" /> Not sent. Try again</>
                       )}
-                      <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
                     </button>
 
                     <div aria-live="polite" aria-atomic="true" className="text-sm text-center">

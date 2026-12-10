@@ -1,52 +1,52 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CalendarDays, X } from 'lucide-react';
 import { STUDIO } from '../data/site';
 
+/**
+ * Phones only: a slim booking bar pinned to the bottom, sitting in one row with the
+ * chat button (it stops short of it, never under it). It appears once the hero has
+ * scrolled away and steps aside when the contact section or footer, which carry
+ * their own booking buttons, are on screen. Desktop has "Book a call" in the header.
+ */
 export default function FloatingCTA() {
-  const [visible, setVisible] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [nearEnd, setNearEnd] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      if (!dismissed) setVisible(window.scrollY > window.innerHeight * 0.6);
-    };
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [dismissed]);
+
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      setNearEnd(seen.size > 0);
+    });
+    document.querySelectorAll('#contact, footer').forEach((el) => io.observe(el));
+
+    return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); };
+  }, []);
 
   return (
     <AnimatePresence>
-      {visible && !dismissed && (
+      {pastHero && !nearEnd && (
         <motion.div
-          initial={{ y: 100, opacity: 0 }}
+          initial={{ y: 24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-3rem)] max-w-lg"
+          exit={{ y: 24, opacity: 0 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:hidden fixed bottom-4 left-4 right-[calc(1rem+3.5rem+0.5rem)] z-50 pb-[env(safe-area-inset-bottom)]"
         >
-          <div className="flex items-center justify-between gap-4 bg-elev/90 text-ink px-6 py-4 rounded-full border border-line-strong">
-            <p className="text-sm leading-snug hidden sm:block">
-              Free 30-minute strategy call, no pitch deck.
-            </p>
+          <div className="h-14 flex items-center justify-between gap-3 pl-5 pr-1.5 rounded-full bg-elev/95 border border-line-strong">
+            <p className="text-sm text-ink-2 truncate">Free 30-min call</p>
             <a
               href={STUDIO.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setVisible(false)}
-              className="flex items-center gap-2 bg-accent text-accent-ink px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all shrink-0 focus-visible:ring-2 focus-visible:ring-white"
+              className="btn btn-primary min-h-0 h-11 px-5 text-sm shrink-0"
             >
-              <CalendarDays className="w-4 h-4" />
               Book a call
             </a>
-            <button
-              type="button"
-              onClick={() => setDismissed(true)}
-              className="text-ink-2 hover:text-ink transition-colors shrink-0"
-              aria-label="Dismiss"
-            >
-              <X className="w-4 h-4" />
-            </button>
           </div>
         </motion.div>
       )}

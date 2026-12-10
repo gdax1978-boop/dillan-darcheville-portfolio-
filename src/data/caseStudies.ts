@@ -8,6 +8,12 @@
 export interface ProjectData {
   slug: string;
   title: string;
+  /** "Sector / Niche", shown above the title on project cards. */
+  category: string;
+  /** One-sentence card summary (homepage and /work). */
+  summary: string;
+  /** Shown on the homepage (three at most); every project is listed on /work. */
+  featured?: boolean;
   metaDescription: string;
   client: string;
   role: string;
@@ -26,6 +32,9 @@ export const projectsData: Record<string, ProjectData> = {
   '1': {
     slug: 'nicholas-brooklyn',
     title: 'Nicholas Brooklyn',
+    category: 'E-Commerce / Wellness',
+    summary: 'A hybrid static/SSR storefront for a Brooklyn wellness apothecary, 1,200+ server-rendered product pages on Astro and the Shopify Storefront API.',
+    featured: true,
     metaDescription:
       'How Canvex Studio built the Nicholas Brooklyn storefront: Astro on Cloudflare Workers with the Shopify Storefront API, serving the full catalogue.',
     client: 'Nicholas Brooklyn',
@@ -53,6 +62,9 @@ export const projectsData: Record<string, ProjectData> = {
   '2': {
     slug: 'life-architect-advisors-360',
     title: 'Life Architect Advisors 360',
+    category: 'Financial Services / Retirement',
+    summary: 'A fast, compliance-minded site for a fiduciary retirement-planning firm in Cherry Hill, NJ, with an interactive retirement calculator and no backend to maintain.',
+    featured: true,
     metaDescription:
       'A fast, compliance-minded website for Life Architect Advisors 360, a fiduciary retirement firm in Cherry Hill, NJ: local SEO, calculator, no backend.',
     client: 'Life Architect Advisors 360',
@@ -80,6 +92,8 @@ export const projectsData: Record<string, ProjectData> = {
   '3': {
     slug: 'game-changers-gear',
     title: 'Game Changers Gear',
+    category: 'E-Commerce / Sports',
+    summary: 'Custom baseball and softball uniforms, ordered team by team on a dependency-free static site with a Google Apps Script order pipeline.',
     metaDescription:
       'How Canvex Studio built the Game Changers Gear custom uniform store as a fast static site with a Google Apps Script order pipeline and PayPal deposits.',
     client: 'Game Changers Gear',
@@ -103,5 +117,58 @@ export const projectsData: Record<string, ProjectData> = {
       'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fm=webp&auto=format&fit=crop&q=80&w=1200',
     ],
     link: 'https://www.gamechangersgear.com/',
+  },
+  '4': {
+    slug: 'the-coochie-coach',
+    title: 'The Coochie Coach',
+    category: 'Coaching / Women\u2019s Wellness',
+    summary: 'A conversion-focused Astro site for a doula-led coaching brand: four priced offers, Calendly booking, an application flow, ad landing pages and a lead-magnet workbook.',
+    featured: true,
+    metaDescription:
+      'How Canvex Studio built The Coochie Coach website: Astro on Cloudflare Pages with Calendly booking, serverless forms, ad landing pages and a lead magnet.',
+    client: 'The Coochie Coach',
+    role: 'Design & Development',
+    duration: 'Ongoing',
+    image: '/case-the-coochie-coach.webp',
+    overview:
+      'The Coochie Coach is a New York coaching and mentorship brand, founded in 2020 and led by a doula, for women over 35 who are ready to birth their babies, books and brands. The business sells four distinct offers, from a 45-minute call to a private VIP day, and needed a site that turns social media and referral traffic into booked, paid sessions.',
+    challenge:
+      'Four offers at four price points, two of them by application only, is easy to make confusing. The site had to work for visitors arriving from social media and ads on their phones, with a short, obvious path from first look to a booked session, and every form submission had to reach the business without a server to maintain.',
+    solution:
+      'An Astro site on Cloudflare Pages with every price, service and FAQ held in one data file, so the pages, the booking options and the llms.txt summary for AI assistants never disagree. A dedicated booking page routes each offer to Calendly or to an application form; forms post to a Cloudflare Pages Function that can email, forward to a webhook and keep a backup log. Single-offer landing pages for social bios and ads sit outside search results, and a free workbook captures name and email before download. Photos are resized and converted to WebP at build time.',
+    results: [
+      'One Booking Path Per Offer',
+      'Serverless Forms, No Lost Leads',
+      'Ad-Ready Landing Pages',
+    ],
+    techStack: ['Astro', 'Cloudflare Pages', 'Pages Functions', 'Calendly', 'Sharp'],
+    mockups: [],
+    link: 'https://thecoochiecoach.com/',
+  },
+  '5': {
+    slug: 'yogisha',
+    title: 'Yogisha',
+    category: 'Holistic Wellness / Yoga',
+    summary: 'A holistic wellness practice in New York, rebuilt in Astro on Cloudflare with Stripe package checkout, Calendly booking and forms that land in a Google Sheet.',
+    metaDescription:
+      'How Canvex Studio built the Yogisha website: an Astro site on Cloudflare with Stripe Payment Links, Calendly, Google Sheets forms and service pages.',
+    client: 'Yogisha',
+    role: 'Design & Development',
+    duration: 'Ongoing',
+    image: '/case-yogisha.webp',
+    overview:
+      'Yogisha is a holistic wellness practice in New York offering yoga, guided meditation, breathwork, Pranic Healing, NLP coaching, autism advocacy coaching and retreats, mostly online. The practice needed one site that could present very different offers clearly, take payment for session packages and book consultations without back-and-forth email.',
+    challenge:
+      'The offer spans calm, sensory-friendly yoga sessions, a premium advocacy coaching program and retreats, each with its own audience, price and way to book. The site had to keep that clear for visitors, handle payments and bookings with no backend, and be found for each service on its own.',
+    solution:
+      'A warm, editorial design built first as plain static HTML, then rebuilt in Astro with the same pages and clean URLs, served from Cloudflare. Session packages sell through Stripe Payment Links, the free consultation books through an embedded Calendly, and every form posts to a Google Apps Script endpoint that saves a row to a Google Sheet and emails the practice. Separate pages for yoga, Pranic Healing and NLP, a blog with an RSS feed for email newsletters, structured data and an llms.txt give search engines and AI assistants a clear picture of each service.',
+    results: [
+      'Online Payments Without A Backend',
+      'A Page For Every Service',
+      'Leads Straight Into A Sheet',
+    ],
+    techStack: ['Astro', 'HTML', 'CSS', 'Cloudflare', 'Stripe Payment Links', 'Google Apps Script'],
+    mockups: [],
+    link: 'https://yogisha.net/',
   },
 };

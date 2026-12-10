@@ -38,7 +38,7 @@ export default function NotFound({ kind, backTo, backLabel }: NotFoundProps) {
         </Link>
         <p className="mt-10 text-sm text-ink-3">
           Or browse{' '}
-          <Link to="/#work" className="text-ink underline underline-offset-4 hover:text-accent">selected work</Link>
+          <Link to="/work" className="text-ink underline underline-offset-4 hover:text-accent">selected work</Link>
           {' '}or the{' '}
           <Link to="/blog" className="text-ink underline underline-offset-4 hover:text-accent">journal</Link>.
         </p>

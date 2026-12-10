@@ -36,7 +36,7 @@ export default function CaseStudy() {
   );
 
   if (notFound) {
-    return <NotFound kind="case study" backTo="/#work" backLabel="Back to selected work" />;
+    return <NotFound kind="case study" backTo="/work" backLabel="Back to all work" />;
   }
 
   return (
@@ -45,13 +45,13 @@ export default function CaseStudy() {
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-ink-2 mb-6 font-medium uppercase tracking-widest">
           <Link to="/" className="hover:text-accent transition-colors">Home</Link>
           <span>/</span>
-          <Link to="/#work" className="hover:text-accent transition-colors">Work</Link>
+          <Link to="/work" className="hover:text-accent transition-colors">Work</Link>
           <span>/</span>
           <span className="text-ink-2">{caseStudy.title}</span>
         </nav>
 
-        <Link to="/#work" className="inline-flex items-center gap-2 text-ink-2 hover:text-accent transition-all mb-8 uppercase tracking-widest text-xs font-bold">
-          <ArrowLeft className="w-4 h-4" /> Back to Projects
+        <Link to="/work" className="inline-flex items-center gap-2 text-ink-2 hover:text-accent transition-all mb-8 uppercase tracking-widest text-xs font-bold">
+          <ArrowLeft className="w-4 h-4" /> All work
         </Link>
 
         <div className="enter">

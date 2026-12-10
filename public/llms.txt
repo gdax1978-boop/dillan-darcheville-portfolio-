@@ -65,6 +65,18 @@ Custom baseball and softball uniform store, built as a dependency-free static si
 - Live: https://www.gamechangersgear.com/
 - Case Study: https://www.canvexstudio.com/case-study/game-changers-gear
 
+### The Coochie Coach
+Website for a New York coaching and mentorship brand, founded in 2020 and led by a doula, for women over 35. Four priced offers, each with one booking path: Calendly for booked sessions, an application form for the by-application programs. Forms post to a Cloudflare Pages Function (email, webhook and backup log). Single-offer landing pages for social media and ads are kept out of search; a free workbook is the lead magnet. Prices, services and FAQs live in one data file, which also generates the site's llms.txt.
+- Stack: Astro, Cloudflare Pages, Pages Functions, Calendly, Sharp
+- Live: https://thecoochiecoach.com/
+- Case Study: https://www.canvexstudio.com/case-study/the-coochie-coach
+
+### Yogisha
+Website for a holistic wellness practice in New York: yoga, guided meditation, breathwork, Pranic Healing, NLP coaching, autism advocacy coaching and retreats. Built first as a static HTML site, then rebuilt in Astro with the same pages and clean URLs, served from Cloudflare. Session packages sell through Stripe Payment Links, the free consultation books through Calendly, and forms post to a Google Apps Script endpoint that writes to a Google Sheet and emails the practice. Service pages, a blog with an RSS feed, structured data and an llms.txt.
+- Stack: Astro, HTML, CSS, Cloudflare, Stripe Payment Links, Calendly, Google Apps Script
+- Live: https://yogisha.net/
+- Case Study: https://www.canvexstudio.com/case-study/yogisha
+
 ## Common Questions
 
 **Q: How much does a web design project cost?**
@@ -77,7 +89,7 @@ A: Most projects are delivered in approximately 2 weeks from kickoff to launch. 
 A: Yes. While based in New York, NY, Canvex Studio serves clients globally via fully remote collaboration using Google Meet, Figma, and async tools.
 
 **Q: What industries does Canvex Studio design for?**
-A: Canvex Studio designs across e-commerce, wellness, financial services, and sports. Recent work spans a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm site (Life Architect Advisors 360), and a custom sports uniform store (Game Changers Gear). The approach adapts to any industry that values cinematic design and conversion-focused engineering.
+A: Canvex Studio designs across e-commerce, wellness, coaching, financial services, and sports. Recent work spans a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm site (Life Architect Advisors 360), a doula-led coaching brand (The Coochie Coach), a holistic wellness practice (Yogisha), and a custom sports uniform store (Game Changers Gear). The approach adapts to any industry that values cinematic design and conversion-focused engineering.
 
 **Q: Who works on my project?**
 A: Dillan Darcheville, the founder, works directly on every project. No account managers. No junior designers. No handoffs to contractors.
@@ -100,7 +112,7 @@ A: Book a free 30-minute discovery call at calendly.com/canvexstudio/30min or em
 - Typical timeline: about 2 weeks for a focused site, agreed before work begins.
 - Based in New York, NY. Works with clients remotely.
 - Design philosophy: technology should feel invisible; the experience should feel unforgettable.
-- Dillan Darcheville has worked with clients in e-commerce, wellness, financial services, and sports industries.
+- Dillan Darcheville has worked with clients in e-commerce, wellness, coaching, financial services, and sports industries.
 - The studio uses a direct-to-founder model. Clients always communicate with Dillan.
 
 ## Site Pages
@@ -115,6 +127,9 @@ A: Book a free 30-minute discovery call at calendly.com/canvexstudio/30min or em
 - Case Study 1: Nicholas Brooklyn: https://www.canvexstudio.com/case-study/nicholas-brooklyn
 - Case Study 2: Life Architect Advisors 360: https://www.canvexstudio.com/case-study/life-architect-advisors-360
 - Case Study 3: Game Changers Gear: https://www.canvexstudio.com/case-study/game-changers-gear
+- Case Study 4: The Coochie Coach: https://www.canvexstudio.com/case-study/the-coochie-coach
+- Case Study 5: Yogisha: https://www.canvexstudio.com/case-study/yogisha
+- All work: https://www.canvexstudio.com/work
 - Free Website Audit Tool: https://www.canvexstudio.com/free-audit
 - Sitemap: https://www.canvexstudio.com/sitemap.xml
 - AI Sitemap: https://www.canvexstudio.com/ai-sitemap.xml

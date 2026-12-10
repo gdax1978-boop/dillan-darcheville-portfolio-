@@ -43,7 +43,6 @@ from `'self'` only). Fluid scale:
 | `.t-lead` | 1.125rem → 1.375rem | — | Intro paragraphs (`ink-2`) |
 | body | 17px → 18px, 1.6 line height | — | Everything else |
 | `.t-micro` | 12px mono, uppercase, 0.12em | — | Metadata |
-| `.section-index` | 12px mono | — | "01 / Services" section labels |
 | `.serif-em` | inherits size | -0.01em | Italic emphasis word |
 
 ## Layout
@@ -54,7 +53,11 @@ from `'self'` only). Fluid scale:
 ## Components
 
 `.btn` + `.btn-primary` (accent fill) / `.btn-ghost` (hairline) · `.card` (elev
-surface, hairline border, 20px radius) · `.hairline` · `.section-index` · `.t-micro`.
+surface, hairline border, 20px radius) · `.hairline` · `.t-micro` · `Logo` / `LogoMark`
+(SVG, src/components/Logo.tsx; the raster logo is only used in structured data).
+
+No eyebrow or "01 / Section" labels above headings: the heading carries the section.
+Numbers only where order is information (the Process steps).
 
 ## Motion
 
@@ -62,9 +65,16 @@ surface, hairline border, 20px radius) · `.hairline` · `.section-index` · `.t
   650 / 900ms (`--dur-1..3`).
 - Hero: headline rises in but never starts transparent, so it is the LCP element from
   the first frame. Pure CSS.
-- Reveal on scroll: add `data-reveal` (optional `--reveal-delay`). Content is only
-  hidden after JS sets `html.reveal-ready`, and anything already on screen is shown
-  first, so crawlers and no-JS visitors always see everything.
+- Signature moment (one per page): the services **spectrum**. The four prism beam
+  colours (`beam` in src/data/services.ts) draw in across the four services, then a
+  single highlight runs along each once. Nothing else on the page has an entrance.
+- Project images wipe in with a `clip-path` as each card enters view, and a
+  spring-follow "View case study" pill trails the cursor (fine pointers only).
+- Page changes cross-fade with the View Transitions API (src/lib/viewTransitions.ts).
+- `data-inview` adds `is-visible` when an element enters view, for components that
+  own their entrance. `data-reveal` (fade + rise) still exists but is no longer used on
+  the homepage. Content is only hidden after JS sets `html.reveal-ready`, so crawlers
+  and no-JS visitors always see everything.
 - Primary hero CTA has a subtle magnetic pull (fine pointers only).
 - `prefers-reduced-motion`: animations and transitions off, reveal disabled, Lenis
   smooth scroll off.

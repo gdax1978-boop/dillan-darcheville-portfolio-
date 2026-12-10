@@ -32,7 +32,7 @@ export const HOME_FAQS: FAQ[] = [
   },
   {
     q: 'What industries do you design for?',
-    a: 'Recent work covers e-commerce, wellness, financial services and sports: a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm (Life Architect Advisors 360) and a custom sports uniform store (Game Changers Gear).',
+    a: 'Recent work covers e-commerce, wellness, coaching, financial services and sports: a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm (Life Architect Advisors 360), a doula-led coaching brand (The Coochie Coach), a holistic wellness practice (Yogisha) and a custom sports uniform store (Game Changers Gear).',
   },
   {
     q: 'What technologies do you use to build websites?',

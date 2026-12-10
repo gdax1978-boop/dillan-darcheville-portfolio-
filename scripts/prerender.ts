@@ -21,7 +21,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { POSTS } from '../src/data/posts';
 import { projectsData } from '../src/data/caseStudies';
 import { STATIC_PAGES } from '../src/data/staticPages';
-import { blogPostSchemas, caseStudySchemas, homeSchemas, SITE } from '../src/data/schemas';
+import { blogPostSchemas, caseStudySchemas, homeSchemas, SITE, workSchemas } from '../src/data/schemas';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -80,7 +80,7 @@ function buildRoutes(): Route[] {
     ogType: p.ogType,
     // ContactPage, service ItemList, and FAQPage belong to the homepage only.
     // They used to be hardcoded in index.html, which put them on every route.
-    jsonLd: p.path === '/' ? homeSchemas : undefined,
+    jsonLd: p.path === '/' ? homeSchemas : p.path === '/work' ? workSchemas(Object.values(projectsData)) : undefined,
     priority: p.priority,
     changefreq: p.changefreq,
     lastmod: p.lastmod,
@@ -258,7 +258,15 @@ async function main(): Promise<void> {
     render: (url: string) => Promise<string>;
   };
 
-  const template = fs.readFileSync(templatePath, 'utf-8');
+  // Preload the two faces the first screen is set in (Geist, and Instrument Serif for
+  // the italic word in the headline). Without this they are only discovered once the
+  // CSS is parsed, and the late swap reflows the headline and shifts what's below it.
+  const fonts = fs.readdirSync(path.join(DIST, 'assets'))
+    .filter((f) => /^(geist-latin-wght-normal|instrument-serif-latin-400-italic)-.*\.woff2$/.test(f));
+  const preloads = fonts
+    .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`)
+    .join('\n    ');
+  const template = fs.readFileSync(templatePath, 'utf-8').replace('</head>', `  ${preloads}\n  </head>`);
   const routes = buildRoutes();
 
   for (const route of routes) {

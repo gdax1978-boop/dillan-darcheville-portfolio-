@@ -6,8 +6,10 @@ import { homeSchemas } from '../data/schemas';
 
 const Projects    = lazy(() => import('../components/Projects'));
 const Services    = lazy(() => import('../components/Services'));
+const Process     = lazy(() => import('../components/Process'));
+const Pricing     = lazy(() => import('../components/Pricing'));
+const FAQ         = lazy(() => import('../components/FAQ'));
 const About       = lazy(() => import('../components/About'));
-const BlogSection = lazy(() => import('../components/BlogSection'));
 const Contact     = lazy(() => import('../components/Contact'));
 const FloatingCTA = lazy(() => import('../components/FloatingCTA'));
 
@@ -40,8 +42,10 @@ export default function Home() {
       <Suspense fallback={null}>
         <Projects />
         <Services />
+        <Process />
+        <Pricing />
+        <FAQ />
         <About />
-        <BlogSection />
         <Contact />
         <FloatingCTA />
       </Suspense>

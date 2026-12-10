@@ -46,6 +46,15 @@ function renderWithLinks(text: string) {
 
 export default function AIChatWidget() {
   const [open, setOpen] = useState(false);
+  // Phones: the launcher waits until the hero has scrolled away, so it never sits on
+  // top of the hero's main button; it then shares a row with the booking bar.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setSettled(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const [messages, setMessages] = useState<Message[]>([
     { role: 'assistant', text: "Hi! I'm Ava 👋 Ask me anything about Dillan's services, projects, or how to get started." }
   ]);
@@ -125,7 +134,7 @@ export default function AIChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[60] flex flex-col items-end gap-3">
+    <div className={`fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-[60] flex flex-col items-end gap-3 transition-[opacity,translate] duration-300 ease-out lg:opacity-100 lg:translate-y-0 lg:pointer-events-auto ${settled || open ? '' : 'max-lg:opacity-0 max-lg:translate-y-4 max-lg:pointer-events-none max-lg:invisible'}`}>
       {open && (
         <div
           key="chat"
@@ -231,7 +240,7 @@ export default function AIChatWidget() {
       {/* Toggle button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className="w-14 h-14 rounded-full bg-accent text-accent-ink flex items-center justify-center hover:scale-105 active:scale-95 transition-all focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+        className="w-14 h-14 rounded-full bg-elev text-ink border border-line-strong flex items-center justify-center hover:border-ink-2 active:scale-[0.97] transition-[border-color,transform] duration-200 ease-out"
         aria-label={open ? 'Close AI chat' : 'Open AI chat assistant'}
         aria-expanded={open}
       >

@@ -8,10 +8,10 @@
     { "source": "/case-study/1", "destination": "/case-study/nicholas-brooklyn", "permanent": true },
     { "source": "/case-study/2", "destination": "/case-study/life-architect-advisors-360", "permanent": true },
     { "source": "/case-study/3", "destination": "/case-study/game-changers-gear", "permanent": true },
-    { "source": "/case-study/4", "destination": "/#work", "permanent": true },
-    { "source": "/case-study/lumina-real-estate", "destination": "/#work", "permanent": true },
-    { "source": "/case-study/volt-fitness", "destination": "/#work", "permanent": true },
-    { "source": "/case-study/osteria-roasters", "destination": "/#work", "permanent": true }
+    { "source": "/case-study/4", "destination": "/work", "permanent": true },
+    { "source": "/case-study/lumina-real-estate", "destination": "/work", "permanent": true },
+    { "source": "/case-study/volt-fitness", "destination": "/work", "permanent": true },
+    { "source": "/case-study/osteria-roasters", "destination": "/work", "permanent": true }
   ],
   "headers": [
     {

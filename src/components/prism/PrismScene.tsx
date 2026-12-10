@@ -37,7 +37,7 @@ const ENDS = [
   new THREE.Vector3(2.2, -1.62, -0.35),
 ];
 // Cool spectrum inside the accent family: ice → signal cyan → sky → indigo.
-const BEAM_COLORS = ['#CFFAFE', '#6EE7F9', '#38BDF8', '#8B9CFF'];
+const BEAM_COLORS = SERVICES.map((s) => s.beam);
 const LABELS = ['Design', 'SEO', 'AEO', 'GEO'];
 
 /* ── The glass prism ──────────────────────────────────────────────────────── */

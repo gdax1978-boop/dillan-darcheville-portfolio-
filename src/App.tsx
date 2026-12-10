@@ -5,12 +5,14 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import NotFoundPage from './pages/NotFoundPage';
 import { useReveal } from './lib/useReveal';
+import { useViewTransitions } from './lib/viewTransitions';
 
 const loadCaseStudy = () => import('./pages/CaseStudy');
 const loadBlogPost  = () => import('./pages/BlogPost');
 const CaseStudy     = lazy(loadCaseStudy);
 const BlogPost      = lazy(loadBlogPost);
 const BlogIndex     = lazy(() => import('./pages/BlogIndex'));
+const Work          = lazy(() => import('./pages/Work'));
 const FreeAudit       = lazy(() => import('./pages/FreeAudit'));
 const TermsOfService  = lazy(() => import('./pages/TermsOfService'));
 const PrivacyPolicy   = lazy(() => import('./pages/PrivacyPolicy'));
@@ -36,6 +38,7 @@ function ClientOnly({ children }: { children: ReactNode }) {
  */
 export default function App() {
   useReveal();
+  useViewTransitions();
 
   // Fetch the detail-page chunks once the home page has settled, so tapping a
   // case-study or blog link swaps the page immediately instead of leaving the
@@ -69,6 +72,7 @@ export default function App() {
           <Suspense fallback={null}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/work" element={<Work />} />
               <Route path="/case-study/:id" element={<CaseStudy />} />
               <Route path="/blog" element={<BlogIndex />} />
               <Route path="/blog/:id" element={<BlogPost />} />

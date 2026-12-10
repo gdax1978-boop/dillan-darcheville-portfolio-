@@ -3,8 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { lenis } from '../lib/lenisInstance';
 import { STUDIO } from '../data/site';
+import Logo from './Logo';
 
-const NAV_ITEMS = ['Work', 'Services', 'About', 'Blog', 'Contact'];
+// Homepage sections, in page order. The journal stays reachable from the footer.
+const NAV_ITEMS = ['Work', 'Services', 'Process', 'Pricing', 'About', 'Contact'];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -95,7 +97,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`header-slide-in fixed top-0 left-0 w-full z-50 transition-[background-color,border-color,padding] duration-500 border-b ${
+        className={`site-header header-slide-in fixed top-0 left-0 w-full z-50 transition-[background-color,border-color,padding] duration-500 border-b ${
           scrolled ? 'py-3 bg-base/80 backdrop-blur-md border-line' : 'py-6 bg-transparent border-transparent'
         }`}
       >
@@ -103,35 +105,27 @@ export default function Header() {
           <Link
             to="/"
             className="flex items-center gap-3 shrink-0"
-            aria-label="Canvex Studio, home"
             onClick={() => {
               window.scrollTo({ top: 0, behavior: 'auto' });
               if (lenis) lenis.scrollTo(0, { immediate: true });
             }}
           >
-            <img
-              src="/canvex-logo.webp"
-              width={512}
-              height={459}
-              decoding="async"
-              alt=""
-              className="h-10 w-auto md:h-11"
-            />
+            <Logo />
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-8">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-8">
             {NAV_ITEMS.map(navLink)}
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href={STUDIO.bookingUrl} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex btn btn-primary min-h-0 py-2.5 px-5 text-sm">
+            <a href={STUDIO.bookingUrl} target="_blank" rel="noopener noreferrer" className="hidden lg:inline-flex btn btn-primary min-h-0 py-2.5 px-5 text-sm">
               Book a call
             </a>
             <button
               ref={hamburgerRef}
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
-              className="md:hidden p-3 -mr-3 rounded-full text-ink"
+              className="lg:hidden p-3 -mr-3 rounded-full text-ink"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"

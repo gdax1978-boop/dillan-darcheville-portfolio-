@@ -8,6 +8,10 @@ import { useEffect } from 'react';
  * `html.reveal-ready` is set here, and anything already on screen is marked
  * visible first, so there is no flash and crawlers / no-JS visitors see everything.
  */
+// [data-reveal] elements are hidden until seen; [data-inview] elements only get the
+// is-visible class, for components that run their own entrance (e.g. .spectrum).
+const SEL = '[data-reveal],[data-inview]';
+
 export function useReveal() {
   useEffect(() => {
     const root = document.documentElement;
@@ -30,7 +34,7 @@ export function useReveal() {
       else io.observe(el);
     };
 
-    document.querySelectorAll('[data-reveal]').forEach(track);
+    document.querySelectorAll(SEL).forEach(track);
     root.classList.add('reveal-ready');
 
     // Route changes and lazy sections add new elements later.
@@ -38,8 +42,8 @@ export function useReveal() {
       for (const m of muts) {
         m.addedNodes.forEach((n) => {
           if (!(n instanceof Element)) return;
-          if (n.matches('[data-reveal]')) track(n);
-          n.querySelectorAll?.('[data-reveal]').forEach(track);
+          if (n.matches(SEL)) track(n);
+          n.querySelectorAll?.(SEL).forEach(track);
         });
       }
     });

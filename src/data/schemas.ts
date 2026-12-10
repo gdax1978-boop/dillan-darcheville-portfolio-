@@ -73,7 +73,7 @@ export function caseStudySchemas(caseStudy: ProjectData) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE}/#work` },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE}/work` },
       {
         '@type': 'ListItem',
         position: 3,
@@ -145,3 +145,33 @@ export const homeSchemas = [
     })),
   },
 ];
+
+/** /work: breadcrumb + the list of case studies. */
+export function workSchemas(projects: ProjectData[]) {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE}/work` },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${SITE}/work`,
+      name: 'Work, Canvex Studio',
+      url: `${SITE}/work`,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: projects.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: `${p.title} case study`,
+          url: `${SITE}/case-study/${p.slug}`,
+        })),
+      },
+    },
+  ];
+}
