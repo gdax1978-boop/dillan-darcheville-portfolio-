@@ -20,7 +20,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { POSTS } from '../src/data/posts';
 import { projectsData } from '../src/data/caseStudies';
-import { HERO_SHOTS } from '../src/data/heroReel';
 import { STATIC_PAGES } from '../src/data/staticPages';
 import { blogPostSchemas, caseStudySchemas, homeSchemas, SITE } from '../src/data/schemas';
 
@@ -169,15 +168,6 @@ function renderRoute(template: string, route: Route, appHtml: string): string {
       route.jsonLd
     ).replace(/</g, '\\u003c')}</script>`;
     html = html.replace('</head>', `  ${script}\n  </head>`);
-  }
-
-  // Homepage only: start fetching the LCP image (the reel's first frame) straight
-  // away instead of waiting for the parser to reach it.
-  if (route.path === '/') {
-    html = html.replace(
-      '</head>',
-      `  <link rel="preload" as="image" href="${HERO_SHOTS[0].image}" type="image/webp" fetchpriority="high" />\n  </head>`
-    );
   }
 
   html = html.replace('<div id="root"></div>', `<div id="root">${emailOff(appHtml)}</div>`);
