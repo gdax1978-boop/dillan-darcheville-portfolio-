@@ -57,6 +57,17 @@ function esc(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * Cloudflare's Email Obfuscation (Scrape Shield) rewrites every address in the HTML
+ * into a JS-decoded placeholder, so crawlers, AI assistants and no-JS visitors saw
+ * "[email protected]" instead of the studio's contact address. Cloudflare's own
+ * documented opt-out is to wrap content in these comments. React's hydration skips
+ * comment nodes it doesn't own, so this is safe inside #root.
+ */
+function emailOff(appHtml: string): string {
+  return `<!--email_off-->${appHtml}<!--/email_off-->`;
+}
+
 /** og:image, twitter:image and sitemap image URLs must be absolute. */
 function abs(url: string): string {
   return /^https?:\/\//.test(url) ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`;
@@ -169,7 +180,7 @@ function renderRoute(template: string, route: Route, appHtml: string): string {
     );
   }
 
-  html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+  html = html.replace('<div id="root"></div>', `<div id="root">${emailOff(appHtml)}</div>`);
 
   return html;
 }
@@ -224,7 +235,7 @@ function render404(template: string, appHtml: string): string {
   html = html.replace(/\s*<link rel="canonical"[^>]*>/i, '');
   html = html.replace(/(<meta name="robots" content=")[^"]*(")/i, '$1noindex, follow$2');
   html = html.replace('<html lang="en">', '<html lang="en" data-404>');
-  html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+  html = html.replace('<div id="root"></div>', `<div id="root">${emailOff(appHtml)}</div>`);
   return html;
 }
 
