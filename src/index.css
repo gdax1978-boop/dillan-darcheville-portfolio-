@@ -296,3 +296,111 @@
   @keyframes chat-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   .chat-panel-enter { animation: chat-in var(--dur-1) var(--ease-out) forwards; }
 }
+
+/* ── Hero stage: the Visibility Prism ─────────────────────────────────────────
+   Mobile: a square render below the copy. Desktop: full-bleed behind the hero,
+   masked so it never sits under the headline. The poster is a real render of the
+   WebGL scene; the canvas cross-fades over it once its first frames are drawn. */
+.prism-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  margin-inline: -1.5rem;
+  pointer-events: none;
+}
+/* Bottom fade as a mask on the stage itself (an overlay element here moved when the
+   hero height settled after font load, which counted as layout shift). */
+.prism-stage {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.prism-poster, .prism-poster img, .prism-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.prism-poster img { object-fit: cover; object-position: center; }
+.prism-poster { transition: opacity 900ms var(--ease-out); }
+.prism-canvas { opacity: 0; transition: opacity 900ms var(--ease-out); }
+.prism-stage[data-ready] .prism-canvas { opacity: 1; }
+.prism-stage[data-ready] .prism-poster { opacity: 0; }
+@media (min-width: 1024px) {
+  .prism-stage {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    margin: 0;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 47%, rgb(0 0 0 / 0.6) 53%, #000 60%),
+      linear-gradient(to bottom, #000 72%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 47%, rgb(0 0 0 / 0.6) 53%, #000 60%),
+      linear-gradient(to bottom, #000 72%, transparent);
+    mask-composite: intersect;
+  }
+  .prism-poster img { object-position: 70% center; }
+}
+
+/* Beam destination chips: a DOM layer over the canvas, pinned to each beam's end
+   point every frame (crisp at any DPR). */
+.prism-chips { position: absolute; inset: 0; pointer-events: none; }
+.prism-chip-anchor { position: absolute; top: 0; left: 0; will-change: transform; }
+.prism-chip-anchor > .prism-chip { transform: translate(-12%, -50%); }
+.prism-chip-anchor > .prism-chip[data-on] { transform: translate(-12%, calc(-50% - 2px)); }
+.prism-chip {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.375rem;
+  border-radius: 999px;
+  background: rgb(17 17 19 / 0.94);
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-ink);
+  white-space: nowrap;
+  cursor: default;
+  transition: opacity 250ms var(--ease-out), border-color 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+.prism-chip[data-dim] { opacity: 0.4; }
+.prism-chip[data-on] { border-color: var(--chip); }
+.prism-chip-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--chip);
+  background: color-mix(in oklab, var(--chip) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--chip) 38%, transparent);
+}
+.prism-chip-label { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.01em; }
+.prism-chip-desc {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  width: 15rem;
+  white-space: normal;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.75rem;
+  background: var(--color-elev);
+  border: 1px solid var(--color-line-strong);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  pointer-events: none;
+}
+.prism-chip[data-on] .prism-chip-desc { opacity: 1; transform: none; }
+
+/* Browser surfaces carry the design too. */
+html { scrollbar-color: var(--color-line-strong) var(--color-base); }
+input, textarea { caret-color: var(--color-accent); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Press feedback on anything button-like; hover motion only where hover exists. */
+.btn:active { transform: scale(0.97); }
+@media (hover: none) { .btn:hover svg.nudge { transform: none; } }

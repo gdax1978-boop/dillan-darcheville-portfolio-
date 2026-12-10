@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import PrismPoster from './PrismPoster';
+import PrismHero from './prism/PrismHero';
 import { STUDIO } from '../data/site';
 
 /**
@@ -38,10 +38,9 @@ function MagneticLink({ href, children, className }: { href: string; children: R
 
 export default function Hero() {
   return (
-    <section aria-label="Introduction" className="relative overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl px-6 md:px-12 pt-32 md:pt-36 pb-20 md:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-        <div className="lg:col-span-7">
-          <p className="t-micro hero-fade mb-7">Independent web studio · New York</p>
+    <section aria-label="Introduction" className="relative overflow-hidden lg:min-h-[min(100svh,980px)] lg:flex lg:items-center">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-12 pt-32 md:pt-36 pb-10 lg:pb-28 grid grid-cols-1 lg:grid-cols-12">
+        <div className="lg:col-span-7 xl:col-span-6">
 
           {/* One H1, one message. Each line rises in; nothing starts transparent, so
               the headline is the LCP element from the first frame. */}
@@ -50,9 +49,9 @@ export default function Hero() {
           </h1>
 
           <p className="t-lead hero-fade hero-fade-1 max-w-xl mb-9">
-            Canvex designs and builds premium websites, then makes them visible everywhere your
-            customers search: Google, AI Overviews, ChatGPT and Perplexity. One studio, one build,
-            and you work with the founder from first call to launch.
+            An independent New York studio that designs and builds premium websites, then makes them
+            visible everywhere your customers search: Google, AI Overviews, ChatGPT and Perplexity.
+            You work with the founder from first call to launch.
           </p>
 
           <div className="hero-fade hero-fade-2 flex flex-col sm:flex-row gap-3 mb-5">
@@ -69,17 +68,15 @@ export default function Hero() {
           </p>
 
           {/* Trust line: only facts anyone can check. */}
-          <ul className="hero-fade hero-fade-3 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 t-micro">
+          <ul className="hero-fade hero-fade-3 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-ink-3">
             <li>Founder-led, no handoffs</li>
             <li>Built on React, Astro &amp; Cloudflare</li>
             <li>Lighthouse SEO 100 on this site</li>
           </ul>
         </div>
 
-        <div className="lg:col-span-5 hero-fade hero-fade-1">
-          <PrismPoster className="mx-auto max-w-[560px] lg:max-w-none lg:-mr-6" />
-        </div>
       </div>
+      <PrismHero />
     </section>
   );
 }
