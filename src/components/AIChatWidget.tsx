@@ -37,7 +37,7 @@ function renderWithLinks(text: string) {
   return parts.map((part, i) =>
     /^https?:\/\//.test(part) ? (
       <a key={i} href={part} target="_blank" rel="noopener noreferrer"
-        className="text-[#00F0FF] underline break-all">
+        className="text-accent underline break-all">
         {part}
       </a>
     ) : part
@@ -129,25 +129,25 @@ export default function AIChatWidget() {
       {open && (
         <div
           key="chat"
-          className="chat-panel-enter w-[340px] max-h-[520px] flex flex-col rounded-2xl border border-white/10 bg-[#0A0A0A]/95 backdrop-blur-2xl shadow-[0_0_60px_rgba(0,240,255,0.15)] overflow-hidden"
+          className="chat-panel-enter w-[340px] max-h-[520px] flex flex-col rounded-2xl border border-line bg-elev/95 overflow-hidden"
           role="dialog"
           aria-label="Chat with Ava, Canvex Studio AI assistant"
           aria-modal="true"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#030303]/60 shrink-0">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-line bg-base/60 shrink-0">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-[#00F0FF]/20 border border-[#00F0FF]/30 flex items-center justify-center">
-                <Bot className="w-3.5 h-3.5 text-[#00F0FF]" aria-hidden="true" />
+              <div className="w-7 h-7 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center">
+                <Bot className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-white">Ava</p>
-                <p className="text-[10px] text-[#00F0FF]">Canvex Studio AI</p>
+                <p className="text-xs font-semibold text-ink">Ava</p>
+                <p className="text-[10px] text-accent">Canvex Studio AI</p>
               </div>
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="text-white/60 hover:text-white transition-colors p-1 rounded focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+              className="text-ink-2 hover:text-ink transition-colors p-1 rounded focus-visible:ring-2 focus-visible:ring-accent"
               aria-label="Close chat"
             >
               <X className="w-4 h-4" />
@@ -162,10 +162,10 @@ export default function AIChatWidget() {
           >
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm font-light leading-relaxed ${
+                <div className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
                   msg.role === 'user'
-                    ? 'bg-[#00F0FF] text-black rounded-br-sm'
-                    : 'bg-white/5 border border-white/10 text-white/90 rounded-bl-sm'
+                    ? 'bg-accent text-accent-ink rounded-br-sm'
+                    : 'bg-elev border border-line text-ink rounded-bl-sm'
                 }`}>
                   {renderWithLinks(msg.text)}
                 </div>
@@ -174,10 +174,10 @@ export default function AIChatWidget() {
 
             {loading && (
               <div className="flex justify-start" aria-label="Ava is typing">
-                <div className="bg-white/5 border border-white/10 px-4 py-3 rounded-2xl rounded-bl-sm flex gap-1.5 items-center">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-bounce" style={{ animationDelay: '300ms' }} />
+                <div className="bg-elev border border-line px-4 py-3 rounded-2xl rounded-bl-sm flex gap-1.5 items-center">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-bounce" style={{ animationDelay: '0ms' }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-bounce" style={{ animationDelay: '150ms' }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-bounce" style={{ animationDelay: '300ms' }} />
                 </div>
               </div>
             )}
@@ -188,7 +188,7 @@ export default function AIChatWidget() {
                   <button
                     key={s}
                     onClick={() => send(s)}
-                    className="text-left text-xs px-3.5 py-2 rounded-xl border border-[#00F0FF]/20 text-[#00F0FF] bg-[#00F0FF]/5 hover:bg-[#00F0FF]/10 hover:border-[#00F0FF]/40 transition-all focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                    className="text-left text-xs px-3.5 py-2 rounded-xl border border-accent/20 text-accent bg-accent/5 hover:bg-accent/10 hover:border-accent/40 transition-all focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {s}
                   </button>
@@ -200,17 +200,17 @@ export default function AIChatWidget() {
           </div>
 
           {/* Input */}
-          <div className="p-3 border-t border-white/10 shrink-0">
+          <div className="p-3 border-t border-line shrink-0">
             <form
               onSubmit={e => { e.preventDefault(); send(input); }}
-              className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 focus-within:border-[#00F0FF]/40 transition-colors"
+              className="flex items-center gap-2 bg-elev border border-line rounded-full px-4 py-2 focus-within:border-accent/40 transition-colors"
             >
               <input
                 ref={inputRef}
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 placeholder="Ask me anything..."
-                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/50 outline-none"
+                className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-3 outline-none"
                 aria-label="Type your message"
                 disabled={loading}
                 maxLength={500}
@@ -218,7 +218,7 @@ export default function AIChatWidget() {
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="text-[#00F0FF] disabled:opacity-30 hover:scale-110 transition-transform focus-visible:ring-2 focus-visible:ring-[#00F0FF] rounded"
+                className="text-accent disabled:opacity-30 hover:scale-110 transition-transform focus-visible:ring-2 focus-visible:ring-accent rounded"
                 aria-label="Send message"
               >
                 <Send className="w-4 h-4" />
@@ -231,7 +231,7 @@ export default function AIChatWidget() {
       {/* Toggle button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className="w-14 h-14 rounded-full bg-[#00F0FF] text-black flex items-center justify-center shadow-[0_0_30px_rgba(0,240,255,0.4)] hover:shadow-[0_0_40px_rgba(0,240,255,0.6)] hover:scale-105 active:scale-95 transition-all focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#030303]"
+        className="w-14 h-14 rounded-full bg-accent text-accent-ink flex items-center justify-center hover:scale-105 active:scale-95 transition-all focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-base"
         aria-label={open ? 'Close AI chat' : 'Open AI chat assistant'}
         aria-expanded={open}
       >

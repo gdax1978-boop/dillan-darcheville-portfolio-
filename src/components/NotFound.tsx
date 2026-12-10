@@ -18,29 +18,29 @@ interface NotFoundProps {
  */
 export default function NotFound({ kind, backTo, backLabel }: NotFoundProps) {
   return (
-    <main className="min-h-screen pt-32 pb-20 bg-[#030303] text-white">
+    <main className="min-h-screen pt-32 pb-20 bg-base text-ink">
       <div className="max-w-3xl mx-auto px-6 md:px-12">
-        <p className="text-xs text-white/60 mb-6 font-medium uppercase tracking-widest">
+        <p className="text-xs text-ink-2 mb-6 font-medium uppercase tracking-widest">
           404
         </p>
         <h1 className="text-4xl md:text-6xl font-bold mb-6">
           This {kind} doesn&rsquo;t exist.
         </h1>
-        <p className="text-white/60 text-lg mb-10 max-w-xl">
+        <p className="text-ink-2 text-lg mb-10 max-w-xl">
           The link may be out of date, or the address may have a typo in it.
         </p>
         <Link
           to={backTo}
-          className="inline-flex items-center gap-2 text-[#00F0FF] hover:gap-3 transition-all font-medium"
+          className="inline-flex items-center gap-2 text-accent hover:gap-3 transition-all font-medium"
         >
           <ArrowLeft size={18} />
           {backLabel}
         </Link>
-        <p className="mt-10 text-sm text-white/50">
+        <p className="mt-10 text-sm text-ink-3">
           Or browse{' '}
-          <Link to="/#work" className="text-white/80 underline underline-offset-4 hover:text-[#00F0FF]">selected work</Link>
+          <Link to="/#work" className="text-ink underline underline-offset-4 hover:text-accent">selected work</Link>
           {' '}or the{' '}
-          <Link to="/blog" className="text-white/80 underline underline-offset-4 hover:text-[#00F0FF]">journal</Link>.
+          <Link to="/blog" className="text-ink underline underline-offset-4 hover:text-accent">journal</Link>.
         </p>
       </div>
     </main>

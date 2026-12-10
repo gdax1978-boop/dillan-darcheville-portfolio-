@@ -78,13 +78,13 @@ interface AuditResult {
 const SCORE_COLORS: Record<ScoreLevel, string> = {
   poor: '#FF4444',
   average: '#FFB800',
-  good: '#00F0FF',
+  good: '#6EE7F9',
 };
 
 const VITAL_COLORS: Record<VitalRating, string> = {
   poor: '#FF4444',
   'needs-improvement': '#FFB800',
-  good: '#00F0FF',
+  good: '#6EE7F9',
 };
 
 const SEVERITY_COLORS: Record<Severity, string> = {
@@ -92,7 +92,7 @@ const SEVERITY_COLORS: Record<Severity, string> = {
   high: '#FF8A3D',
   medium: '#FFB800',
   low: '#8A93A6',
-  pass: '#00F0FF',
+  pass: '#6EE7F9',
 };
 
 const SEVERITY_LABELS: Record<Severity, string> = {
@@ -104,7 +104,7 @@ const SEVERITY_LABELS: Record<Severity, string> = {
 };
 
 const RISK_COLORS: Record<'Low' | 'Moderate' | 'High', string> = {
-  Low: '#00F0FF',
+  Low: '#6EE7F9',
   Moderate: '#FFB800',
   High: '#FF4444',
 };
@@ -545,11 +545,11 @@ function ScoreRing({ score, size = 160 }: { score: number; size?: number }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <motion.span className="font-display font-bold text-white" style={{ fontSize: size * 0.24 }}
+        <motion.span className="font-display font-[560] text-ink" style={{ fontSize: size * 0.24 }}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
           {score}
         </motion.span>
-        <span className="text-white/60 font-light" style={{ fontSize: size * 0.09 }}>out of 100</span>
+        <span className="text-ink-2" style={{ fontSize: size * 0.09 }}>out of 100</span>
       </div>
     </div>
   );
@@ -664,17 +664,17 @@ export default function FreeAudit() {
   };
 
   return (
-    <main className="min-h-screen bg-[#030303] text-white overflow-hidden">
+    <main className="min-h-screen bg-base text-ink overflow-hidden">
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 -right-40 w-[700px] h-[700px] bg-[#00F0FF]/8 rounded-full blur-[140px]" />
+        <div className="absolute top-1/4 -right-40 w-[700px] h-[700px] bg-accent/8 rounded-full blur-[140px]" />
         <div className="absolute bottom-0 -left-40 w-[500px] h-[500px] bg-purple-900/10 rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 pt-36 pb-24">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/60 mb-12 font-medium uppercase tracking-widest">
-          <Link to="/" className="hover:text-[#00F0FF] transition-colors">Home</Link>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-ink-2 mb-12 font-medium uppercase tracking-widest">
+          <Link to="/" className="hover:text-accent transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-white/60">Free Audit</span>
+          <span className="text-ink-2">Free Audit</span>
         </nav>
 
         <AnimatePresence mode="wait" initial={false}>
@@ -682,21 +682,21 @@ export default function FreeAudit() {
           {/* ── IDLE ── */}
           {state === 'idle' && (
             <motion.div key="idle" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#00F0FF]/30 bg-[#00F0FF]/5 text-[#00F0FF] text-xs font-bold uppercase tracking-widest mb-8">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse shadow-[0_0_8px_#00F0FF]" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/5 text-accent text-xs font-bold uppercase tracking-widest mb-8">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                 Powered by Google Lighthouse · Free · No Email
               </div>
 
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tighter mb-6 uppercase leading-none">
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-[560] tracking-[-0.035em] mb-6 leading-none">
                 IS YOUR SITE<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00F0FF]">COSTING YOU</span><br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-accent">COSTING YOU</span><br />
                 CLIENTS?
               </h1>
 
-              <p className="text-white/60 text-xl font-light leading-relaxed max-w-2xl mb-6">
-                This isn't an AI guess. We run a live scan with <span className="text-white">Google Lighthouse</span>, Google's open-source diagnostic tool, whose scores reflect many of the technical factors search engines consider. Then we translate the Core Web Vitals, SEO and accessibility results into a plain-English action plan.
+              <p className="text-ink-2 text-xl leading-relaxed max-w-2xl mb-6">
+                This isn't an AI guess. We run a live scan with <span className="text-ink">Google Lighthouse</span>, Google's open-source diagnostic tool, whose scores reflect many of the technical factors search engines consider. Then we translate the Core Web Vitals, SEO and accessibility results into a plain-English action plan.
               </p>
-              <p className="text-white/60 text-sm font-light max-w-2xl mb-12">
+              <p className="text-ink-2 text-sm max-w-2xl mb-12">
                 Real measured data · Core Web Vitals · Bounce-risk estimate · Takes ~30 seconds.
               </p>
 
@@ -713,9 +713,9 @@ export default function FreeAudit() {
                   placeholder="yourwebsite.com"
                   required
                   aria-label="Your website address"
-                  className="flex-1 px-6 py-4 rounded-full border border-white/10 bg-white/[0.03] text-white placeholder:text-white/50 focus:outline-none focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/30 transition-all text-base font-light backdrop-blur-sm"
+                  className="flex-1 px-6 py-4 rounded-full border border-line bg-elev text-ink placeholder:text-ink-3 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all text-base"
                 />
-                <button type="submit" className="group flex items-center justify-center gap-2 px-8 py-4 bg-[#00F0FF] text-black rounded-full font-semibold text-sm hover:shadow-[0_0_40px_rgba(0,240,255,0.5)] hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
+                <button type="submit" className="group flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-ink rounded-full font-semibold text-sm hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
                   Run Live Audit
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
@@ -728,8 +728,8 @@ export default function FreeAudit() {
                   { icon: Search, label: 'SEO & Visibility' },
                   { icon: TrendingDown, label: 'Bounce Risk' },
                 ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex items-center gap-2 text-white/50 text-sm font-light">
-                    <Icon className="w-4 h-4 text-[#00F0FF] shrink-0" />
+                  <div key={label} className="flex items-center gap-2 text-ink-3 text-sm">
+                    <Icon className="w-4 h-4 text-accent shrink-0" />
                     {label}
                   </div>
                 ))}
@@ -741,18 +741,18 @@ export default function FreeAudit() {
           {state === 'loading' && (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center justify-center min-h-[60vh] text-center">
               <div className="relative mb-8">
-                <div className="w-20 h-20 rounded-full border-2 border-[#00F0FF]/20 flex items-center justify-center">
-                  <Loader2 className="w-8 h-8 text-[#00F0FF] animate-spin" />
+                <div className="w-20 h-20 rounded-full border-2 border-accent/20 flex items-center justify-center">
+                  <Loader2 className="w-8 h-8 text-accent animate-spin" />
                 </div>
-                <div className="absolute inset-0 rounded-full border-2 border-[#00F0FF]/10 animate-ping" />
+                <div className="absolute inset-0 rounded-full border-2 border-accent/10 animate-ping" />
               </div>
-              <h2 className="text-2xl font-display font-bold uppercase mb-3">Running Live Scan</h2>
+              <h2 className="text-2xl font-display font-[560] mb-3">Running Live Scan</h2>
               <AnimatePresence mode="wait">
-                <motion.p key={step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="text-white/50 font-light">
+                <motion.p key={step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="text-ink-3">
                   {LOADING_STEPS[step]}
                 </motion.p>
               </AnimatePresence>
-              <p className="text-white/60 text-xs font-light mt-6 max-w-xs">A real Lighthouse run takes 20–40 seconds. Worth the wait. These are real numbers, not estimates.</p>
+              <p className="text-ink-2 text-xs mt-6 max-w-xs">A real Lighthouse run takes 20–40 seconds. Worth the wait. These are real numbers, not estimates.</p>
             </motion.div>
           )}
 
@@ -760,8 +760,8 @@ export default function FreeAudit() {
           {state === 'error' && (
             <motion.div key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center min-h-[60vh] text-center gap-6">
               <XCircle className="w-12 h-12 text-red-400" />
-              <p className="text-white/70 max-w-md">{errorMsg}</p>
-              <button onClick={reset} className="px-6 py-3 bg-[#00F0FF] text-black rounded-full font-medium text-sm hover:scale-105 transition-transform">Try Again</button>
+              <p className="text-ink-2 max-w-md">{errorMsg}</p>
+              <button onClick={reset} className="px-6 py-3 bg-accent text-accent-ink rounded-full font-medium text-sm hover:scale-105 transition-transform">Try Again</button>
             </motion.div>
           )}
 
@@ -773,7 +773,7 @@ export default function FreeAudit() {
               {!result.measured && (
                 <div className="flex items-start gap-3 p-4 rounded-2xl border border-yellow-500/30 bg-yellow-500/5 mb-8">
                   <AlertTriangle className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" />
-                  <p className="text-yellow-200/80 text-sm font-light leading-relaxed">
+                  <p className="text-yellow-200/80 text-sm leading-relaxed">
                     <span className="font-medium text-yellow-200">Preliminary review.</span> A live measurement wasn't available for this URL, so these are best-practice estimates, not measured figures. Book a call for a full, measured Lighthouse audit.
                   </p>
                 </div>
@@ -781,10 +781,10 @@ export default function FreeAudit() {
 
               {/* Lighthouse unavailable: the security half is still fully measured */}
               {result.measured && result.psiUnavailable && (
-                <div className="flex items-start gap-3 p-4 rounded-2xl border border-[#00F0FF]/25 bg-[#00F0FF]/5 mb-8">
-                  <Shield className="w-4 h-4 text-[#00F0FF] shrink-0 mt-0.5" />
-                  <p className="text-white/70 text-sm font-light leading-relaxed">
-                    <span className="font-medium text-white">Security report only.</span> The Google Lighthouse
+                <div className="flex items-start gap-3 p-4 rounded-2xl border border-accent/25 bg-accent/5 mb-8">
+                  <Shield className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                  <p className="text-ink-2 text-sm leading-relaxed">
+                    <span className="font-medium text-ink">Security report only.</span> The Google Lighthouse
                     {result.psiUnavailable === 'timeout' ? ' scan timed out' : ' scan was unavailable'} for this run, so
                     performance, SEO and accessibility are not scored below. Everything shown is still measured directly
                     against your live site.
@@ -795,39 +795,39 @@ export default function FreeAudit() {
               {/* Header */}
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 mb-14">
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 text-xs text-white/60 font-medium uppercase tracking-widest mb-4">
+                  <div className="flex items-center gap-2 text-xs text-ink-2 font-medium uppercase tracking-widest mb-4">
                     <span>
                       {!result.measured ? 'Preliminary Review'
                         : result.psiUnavailable ? 'Live Security Report'
                         : 'Live Lighthouse Report'}
                     </span>
                     <span>·</span>
-                    <a href={result.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-[#00F0FF] transition-colors truncate max-w-[220px]">
+                    <a href={result.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-accent transition-colors truncate max-w-[220px]">
                       {result.url.replace(/^https?:\/\//, '')} <ExternalLink className="w-3 h-3 shrink-0" />
                     </a>
                   </div>
                   <div className="flex items-center gap-4 mb-6">
-                    <span className="font-display font-bold text-7xl md:text-8xl leading-none" style={{ color: SCORE_COLORS[getLevel(result.overall)] }}>
+                    <span className="font-display font-[560] text-7xl md:text-8xl leading-none" style={{ color: SCORE_COLORS[getLevel(result.overall)] }}>
                       {result.grade}
                     </span>
                     <div>
-                      <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tighter uppercase leading-none">
+                      <h1 className="text-3xl md:text-4xl font-display font-[560] tracking-[-0.035em] leading-none">
                         Overall Grade
                       </h1>
-                      <p className="text-white/60 text-sm mt-1">
+                      <p className="text-ink-2 text-sm mt-1">
                         {result.psiUnavailable
                           ? 'Measured security grade, Mozilla Observatory scale.'
                           : 'Weighted across all five categories, measured on mobile.'}
                       </p>
                     </div>
                   </div>
-                  <p className="text-white/70 font-light text-lg leading-relaxed max-w-xl">{result.summary}</p>
+                  <p className="text-ink-2 text-lg leading-relaxed max-w-xl">{result.summary}</p>
                 </div>
 
                 <div className="shrink-0 flex flex-col items-center gap-4">
                   <ScoreRing score={result.overall} size={160} />
                   {result.screenshot && (
-                    <div className="rounded-xl overflow-hidden border border-white/10 w-[110px] shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+                    <div className="rounded-xl overflow-hidden border border-line w-[110px]">
                       <img src={result.screenshot} alt={`Screenshot of ${result.url}`} className="w-full block" />
                     </div>
                   )}
@@ -838,36 +838,36 @@ export default function FreeAudit() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
                 {result.categories.map((cat, i) => (
                   <motion.div key={cat.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
-                    className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm">
+                    className="p-6 rounded-2xl border border-line bg-elev">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+                        <div className="w-9 h-9 rounded-xl bg-elev border border-line flex items-center justify-center">
                           <cat.icon className="w-4 h-4" style={{ color: SCORE_COLORS[cat.level] }} />
                         </div>
-                        <span className="font-semibold text-sm text-white">{cat.name}</span>
+                        <span className="font-semibold text-sm text-ink">{cat.name}</span>
                       </div>
                       <div className="text-right">
-                        <span className="font-display font-bold text-xl" style={{ color: SCORE_COLORS[cat.level] }}>{cat.score}</span>
-                        <span className="text-white/60 text-xs ml-1">/100</span>
+                        <span className="font-display font-[560] text-xl" style={{ color: SCORE_COLORS[cat.level] }}>{cat.score}</span>
+                        <span className="text-ink-2 text-xs ml-1">/100</span>
                       </div>
                     </div>
-                    <div className="h-1 w-full bg-white/10 rounded-full mb-4 overflow-hidden">
+                    <div className="h-1 w-full bg-elev rounded-full mb-4 overflow-hidden">
                       <motion.div className="h-full rounded-full" style={{ background: SCORE_COLORS[cat.level], boxShadow: `0 0 8px ${SCORE_COLORS[cat.level]}` }}
                         initial={{ width: 0 }} animate={{ width: `${cat.score}%` }} transition={{ duration: 1, delay: i * 0.08 + 0.3, ease: [0.22, 1, 0.36, 1] }} />
                     </div>
                     <div className="space-y-1.5">
                       {cat.issues.map((issue, j) => (
-                        <div key={j} className="flex items-start gap-2 text-xs text-white/60 font-light">
+                        <div key={j} className="flex items-start gap-2 text-xs text-ink-2">
                           <AlertTriangle className="w-3 h-3 text-yellow-500 shrink-0 mt-0.5" />{issue}
                         </div>
                       ))}
                       {cat.wins.map((win, j) => (
-                        <div key={j} className="flex items-start gap-2 text-xs text-white/60 font-light">
-                          <CheckCircle className="w-3 h-3 text-[#00F0FF] shrink-0 mt-0.5" />{win}
+                        <div key={j} className="flex items-start gap-2 text-xs text-ink-2">
+                          <CheckCircle className="w-3 h-3 text-accent shrink-0 mt-0.5" />{win}
                         </div>
                       ))}
                       {cat.issues.length === 0 && cat.wins.length === 0 && (
-                        <div className="text-xs text-white/60 font-light">No blocking issues flagged.</div>
+                        <div className="text-xs text-ink-2">No blocking issues flagged.</div>
                       )}
                     </div>
                   </motion.div>
@@ -877,22 +877,22 @@ export default function FreeAudit() {
               {/* Core Web Vitals */}
               {result.vitals.length > 0 && (
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-                  className="p-8 rounded-2xl border border-white/10 bg-white/[0.02] mb-6">
+                  className="p-8 rounded-2xl border border-line bg-elev mb-6">
                   <div className="flex items-center justify-between gap-2 mb-6">
                     <div className="flex items-center gap-2">
-                      <Gauge className="w-4 h-4 text-[#00F0FF]" />
-                      <p className="text-xs font-bold uppercase tracking-widest text-[#00F0FF]">Core Web Vitals</p>
+                      <Gauge className="w-4 h-4 text-accent" />
+                      <p className="text-xs font-bold uppercase tracking-widest text-accent">Core Web Vitals</p>
                     </div>
-                    <span className="text-[10px] uppercase tracking-wider font-medium px-2 py-1 rounded-full border border-white/10 text-white/50">
+                    <span className="text-[10px] uppercase tracking-wider font-medium px-2 py-1 rounded-full border border-line text-ink-3">
                       {result.fieldData ? 'Real-user data · 28-day' : 'Lab estimate · single run'}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                     {result.vitals.map(v => (
                       <div key={v.key} className="text-center">
-                        <div className="font-display font-bold text-2xl mb-1" style={{ color: VITAL_COLORS[v.rating] }}>{v.value}</div>
-                        <div className="text-[10px] uppercase tracking-wider text-white/50 font-medium leading-tight mb-1">{v.label}</div>
-                        <div className="text-[10px] text-white/60 font-light">{v.threshold}</div>
+                        <div className="font-display font-[560] text-2xl mb-1" style={{ color: VITAL_COLORS[v.rating] }}>{v.value}</div>
+                        <div className="text-[10px] uppercase tracking-wider text-ink-3 font-medium leading-tight mb-1">{v.label}</div>
+                        <div className="text-[10px] text-ink-2">{v.threshold}</div>
                       </div>
                     ))}
                   </div>
@@ -902,17 +902,17 @@ export default function FreeAudit() {
               {/* Security report (Observatory-calibrated) */}
               {result.security && (
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
-                  className="p-8 rounded-2xl border border-white/10 bg-white/[0.02] mb-6">
+                  className="p-8 rounded-2xl border border-line bg-elev mb-6">
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-6">
                     <div className="flex items-center gap-2">
-                      <Shield className="w-4 h-4 shrink-0 text-[#00F0FF]" />
-                      <p className="text-xs font-bold uppercase tracking-widest text-[#00F0FF] whitespace-nowrap">Security Report</p>
+                      <Shield className="w-4 h-4 shrink-0 text-accent" />
+                      <p className="text-xs font-bold uppercase tracking-widest text-accent whitespace-nowrap">Security Report</p>
                     </div>
                     <div className="flex items-center gap-3 ml-auto">
-                      <span className="text-[10px] uppercase tracking-wider font-medium px-2 py-1 rounded-full border border-white/10 text-white/50 whitespace-nowrap">
+                      <span className="text-[10px] uppercase tracking-wider font-medium px-2 py-1 rounded-full border border-line text-ink-3 whitespace-nowrap">
                         Mozilla Observatory scale
                       </span>
-                      <span className="font-display font-bold text-3xl leading-none" style={{ color: SCORE_COLORS[getLevel(result.security.score)] }}>
+                      <span className="font-display font-[560] text-3xl leading-none" style={{ color: SCORE_COLORS[getLevel(result.security.score)] }}>
                         {result.security.grade}
                       </span>
                     </div>
@@ -920,7 +920,7 @@ export default function FreeAudit() {
 
                   <div className="space-y-3">
                     {result.security.findings.map(f => (
-                      <div key={f.id} className="flex items-start gap-3 border-b border-white/5 pb-3 last:border-0 last:pb-0">
+                      <div key={f.id} className="flex items-start gap-3 border-b border-line pb-3 last:border-0 last:pb-0">
                         <span
                           className="text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded-md shrink-0 mt-0.5 w-[64px] text-center"
                           style={{ color: SEVERITY_COLORS[f.severity], background: `${SEVERITY_COLORS[f.severity]}1A` }}
@@ -928,8 +928,8 @@ export default function FreeAudit() {
                           {SEVERITY_LABELS[f.severity]}
                         </span>
                         <div className="min-w-0">
-                          <p className="text-white/85 text-sm font-medium leading-snug">{f.title}</p>
-                          <p className="text-white/45 text-xs font-light leading-relaxed mt-1">{f.detail}</p>
+                          <p className="text-ink text-sm font-medium leading-snug">{f.title}</p>
+                          <p className="text-ink-3 text-xs leading-relaxed mt-1">{f.detail}</p>
                         </div>
                         {f.modifier !== 0 && (
                           <span className="ml-auto shrink-0 text-xs font-medium tabular-nums" style={{ color: SEVERITY_COLORS[f.severity] }}>
@@ -940,7 +940,7 @@ export default function FreeAudit() {
                     ))}
                   </div>
 
-                  <p className="text-white/60 text-[11px] font-light leading-relaxed mt-6 pt-5 border-t border-white/10">
+                  <p className="text-ink-2 text-[11px] leading-relaxed mt-6 pt-5 border-t border-line">
                     Scored live against your real HTTP response using the Mozilla HTTP Observatory methodology, starting at 100 and applying each modifier above. Checks cover HTTPS enforcement, HSTS, Content Security Policy, clickjacking, cookie flags, CORS, Subresource Integrity, mixed content and version disclosure.
                   </p>
                 </motion.div>
@@ -955,23 +955,23 @@ export default function FreeAudit() {
                     Bounce Risk: {result.revenueRisk.level}
                   </span>
                 </div>
-                <p className="text-white font-medium text-lg mb-2">{result.revenueRisk.headline}</p>
-                <p className="text-white/60 font-light leading-relaxed">{result.revenueRisk.detail}</p>
+                <p className="text-ink font-medium text-lg mb-2">{result.revenueRisk.headline}</p>
+                <p className="text-ink-2 leading-relaxed">{result.revenueRisk.detail}</p>
               </motion.div>
 
               {/* Speed opportunities (real ms savings) */}
               {result.opportunities.length > 0 && (
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}
-                  className="p-8 rounded-2xl border border-white/10 bg-white/[0.02] mb-6">
+                  className="p-8 rounded-2xl border border-line bg-elev mb-6">
                   <div className="flex items-center gap-2 mb-5">
-                    <Clock className="w-4 h-4 text-[#00F0FF]" />
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#00F0FF]">Biggest Speed Wins</p>
+                    <Clock className="w-4 h-4 text-accent" />
+                    <p className="text-xs font-bold uppercase tracking-widest text-accent">Biggest Speed Wins</p>
                   </div>
                   <div className="space-y-3">
                     {result.opportunities.map((o, i) => (
-                      <div key={i} className="flex items-center justify-between gap-4 border-b border-white/5 pb-3 last:border-0 last:pb-0">
-                        <span className="text-white/80 font-light text-sm">{o.title}</span>
-                        <span className="text-[#00F0FF] font-medium text-sm whitespace-nowrap">save {o.savingsLabel}</span>
+                      <div key={i} className="flex items-center justify-between gap-4 border-b border-line pb-3 last:border-0 last:pb-0">
+                        <span className="text-ink text-sm">{o.title}</span>
+                        <span className="text-accent font-medium text-sm whitespace-nowrap">save {o.savingsLabel}</span>
                       </div>
                     ))}
                   </div>
@@ -981,48 +981,48 @@ export default function FreeAudit() {
               {/* Top priorities (AI-interpreted business impact) */}
               {result.topFixes.length > 0 && (
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-                  className="p-8 rounded-2xl border border-[#00F0FF]/20 bg-[#00F0FF]/5 mb-6">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#00F0FF] mb-5">Your Top 3 Priorities</p>
+                  className="p-8 rounded-2xl border border-accent/20 bg-accent/5 mb-6">
+                  <p className="text-xs font-bold uppercase tracking-widest text-accent mb-5">Your Top 3 Priorities</p>
                   <div className="space-y-4">
                     {result.topFixes.map((fix, i) => (
                       <div key={i} className="flex items-start gap-4">
-                        <span className="text-[#00F0FF] font-display font-bold text-2xl leading-none shrink-0 mt-0.5">{i + 1}</span>
-                        <p className="text-white/80 font-light leading-relaxed">{fix}</p>
+                        <span className="text-accent font-display font-[560] text-2xl leading-none shrink-0 mt-0.5">{i + 1}</span>
+                        <p className="text-ink leading-relaxed">{fix}</p>
                       </div>
                     ))}
                   </div>
                   {result.conversion && (
-                    <p className="text-white/50 font-light text-sm leading-relaxed mt-6 pt-6 border-t border-white/10">{result.conversion}</p>
+                    <p className="text-ink-3 text-sm leading-relaxed mt-6 pt-6 border-t border-line">{result.conversion}</p>
                   )}
                 </motion.div>
               )}
 
               {/* CTA */}
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }}
-                className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 p-8 rounded-2xl border border-white/10 bg-[#0A0A0A]/80">
+                className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 p-8 rounded-2xl border border-line bg-elev/80">
                 <div>
-                  <p className="text-white/50 text-xs font-bold uppercase tracking-widest mb-2">Ready to fix it?</p>
-                  <p className="text-white font-medium text-lg max-w-md">{result.cta}</p>
+                  <p className="text-ink-3 text-xs font-bold uppercase tracking-widest mb-2">Ready to fix it?</p>
+                  <p className="text-ink font-medium text-lg max-w-md">{result.cta}</p>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                   <a href="https://calendly.com/canvexstudio/30min" target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-6 py-3.5 bg-[#00F0FF] text-black rounded-full font-semibold text-sm hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
+                    className="flex items-center gap-2 px-6 py-3.5 bg-accent text-accent-ink rounded-full font-semibold text-sm hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
                     <CalendarDays className="w-4 h-4" />Book a Free Call
                   </a>
                   <button onClick={reset}
-                    className="flex items-center gap-2 px-6 py-3.5 border border-white/20 rounded-full font-medium text-sm text-white/70 hover:text-white hover:border-white/40 transition-all whitespace-nowrap">
+                    className="flex items-center gap-2 px-6 py-3.5 border border-line-strong rounded-full font-medium text-sm text-ink-2 hover:text-ink hover:border-line-strong transition-all whitespace-nowrap">
                     Audit Another Site
                   </button>
                 </div>
               </motion.div>
 
-              <p className="text-center text-white/60 text-xs font-light mt-8">
+              <p className="text-center text-ink-2 text-xs mt-8">
                 {!result.measured
                   ? 'Preliminary AI review · Full measured audit by '
                   : result.psiUnavailable
                     ? 'Measured live against the Mozilla Observatory scale · Interpreted by '
                     : 'Measured live with Google Lighthouse · Interpreted by '}
-                <Link to="/" className="text-[#00F0FF] underline underline-offset-2 hover:decoration-2">Canvex Studio</Link>, New York
+                <Link to="/" className="text-accent underline underline-offset-2 hover:decoration-2">Canvex Studio</Link>, New York
               </p>
             </motion.div>
           )}

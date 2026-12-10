@@ -1,4 +1,4 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 import { scrollToTopInstant } from '../lib/lenisInstance';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
@@ -77,24 +77,24 @@ export default function BlogIndex() {
   }, []);
 
   return (
-    <main className="min-h-screen pt-32 pb-20 bg-[#030303] text-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#00F0FF]/5 rounded-full blur-[120px] pointer-events-none" />
+    <main className="min-h-screen pt-32 pb-20 bg-base text-ink relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full relative z-10">
 
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/60 mb-8 font-medium uppercase tracking-widest">
-          <Link to="/" className="hover:text-[#00F0FF] transition-colors">Home</Link>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-ink-2 mb-8 font-medium uppercase tracking-widest">
+          <Link to="/" className="hover:text-accent transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-white/60">Journal</span>
+          <span className="text-ink-2">Journal</span>
         </nav>
 
         <div className="max-w-3xl mb-20">
           <h1
-            className="enter text-5xl md:text-8xl font-display font-bold tracking-tighter mb-8 uppercase text-white"
+            className="enter text-5xl md:text-8xl font-display font-[560] tracking-[-0.035em] mb-8 text-ink"
           >
             THE <br /> JOURNAL.
           </h1>
           <p
-            className="enter enter-2 text-white/70 font-light text-xl leading-relaxed"
+            className="enter enter-2 text-ink-2 text-xl leading-relaxed"
           >
             Thoughts, technical deep dives, and reflections on design, engineering, and the digital landscape.
           </p>
@@ -108,7 +108,7 @@ export default function BlogIndex() {
               whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="group block cursor-pointer rounded-2xl overflow-hidden border border-white/10 hover:border-[#00F0FF]/50 transition-all duration-300 bg-white/[0.02]"
+              className="group block cursor-pointer rounded-2xl overflow-hidden border border-line hover:border-accent/50 transition-all duration-300 bg-elev"
             >
               <Link to={`/blog/${post.slug}`}>
                 <div className="h-48 overflow-hidden">
@@ -125,14 +125,14 @@ export default function BlogIndex() {
                   />
                 </div>
                 <div className="p-6">
-                  <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase tracking-widest text-[#00F0FF]">
+                  <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase tracking-widest text-accent">
                     <span>{post.category}</span>
-                    <span className="text-white/50">{post.readTime}</span>
+                    <span className="text-ink-3">{post.readTime}</span>
                   </div>
-                  <h2 className="text-xl font-display font-bold mb-4 uppercase text-white group-hover:text-[#00F0FF] group-hover:drop-shadow-[0_0_10px_rgba(0,240,255,0.3)] transition-all leading-tight">{post.title}</h2>
+                  <h2 className="text-xl font-display font-[560] mb-4 text-ink group-hover:text-accent transition-all leading-tight">{post.title}</h2>
                   <div className="flex items-center justify-between">
-                    <span className="text-white/50 font-light text-sm">{post.date}</span>
-                    <ArrowUpRight className="w-5 h-5 text-[#00F0FF] opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 drop-shadow-[0_0_8px_#00F0FF] transition-all duration-300" />
+                    <span className="text-ink-3 text-sm">{post.date}</span>
+                    <ArrowUpRight className="w-5 h-5 text-accent opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300" />
                   </div>
                 </div>
               </Link>
