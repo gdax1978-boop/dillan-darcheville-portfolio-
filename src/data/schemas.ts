@@ -5,6 +5,7 @@
 
 import type { Post } from './posts';
 import type { ProjectData } from './caseStudies';
+import { HOME_FAQS } from './faqs';
 
 export const SITE = 'https://www.canvexstudio.com';
 
@@ -12,7 +13,7 @@ const AUTHOR = {
   '@type': 'Person',
   name: 'Dillan Darcheville',
   url: `${SITE}/`,
-  jobTitle: 'Web Designer & Developer',
+  jobTitle: 'Founder, Canvex Studio',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'New York',
@@ -179,52 +180,11 @@ export const homeSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'How much does a web design project cost?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Project investment varies based on scope. A focused landing page or portfolio site starts at $1,500. Full brand and web builds range from $3,500 to $10,000+. Every engagement begins with a free 30-minute discovery call.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How long does a web design and development project take?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Most projects are completed within 2 weeks from kickoff to delivery. Complex builds with custom features or e-commerce may extend to 3–4 weeks.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What services does Canvex Studio offer?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Canvex Studio offers Creative Direction, Interface Design, Web Development, and Experience Design for brands globally.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Does Canvex Studio work with clients outside New York?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes. Canvex Studio is based in New York, NY but serves clients globally via fully remote engagements.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What industries do you design for?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Canvex Studio designs across e-commerce, wellness, financial services, and sports — with recent work spanning a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm (Life Architect Advisors 360), and a custom sports uniform store (Game Changers Gear).' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What technologies does Canvex Studio use?',
-        acceptedAnswer: { '@type': 'Answer', text: 'We build with React, TypeScript, Astro, Tailwind CSS, Framer Motion, GSAP, and Vite. For e-commerce we use Shopify’s Storefront API and headless stacks, deployed on Cloudflare Workers, Vercel, or Netlify.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'How do I get started with Canvex Studio?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Book a free 30-minute discovery call at calendly.com/canvexstudio/30min or send a message through the contact form. We respond within 24 hours.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can Canvex Studio redesign an existing website?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes. We audit your current site for performance, conversion, and brand alignment, then rebuild with a clear strategy, not just a cosmetic refresh.' },
-      },
-      {
-        '@type': 'Question',
-        name: 'What makes Canvex Studio different from other web design agencies?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Canvex Studio combines cinematic design with engineering precision. We deliver pixel-perfect, production-grade work with a 2-week turnaround and a direct line to the designer and developer on your project, no account managers, no handoffs.' },
-      },
-    ],
+    // Built from the same list the page renders, so schema and visible text match.
+    mainEntity: HOME_FAQS.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
   },
 ];
