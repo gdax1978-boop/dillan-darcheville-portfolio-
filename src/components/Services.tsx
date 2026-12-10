@@ -1,31 +1,8 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { Globe, Figma, Zap, Layers, ChevronDown } from 'lucide-react';
-import { SpotlightCard } from '@/src/components/ui/spotlight';
+import type React from 'react';
+import { ChevronDown } from 'lucide-react';
 import { HOME_FAQS } from '../data/faqs';
+import { SERVICES } from '../data/services';
 
-const SERVICES = [
-  {
-    title: 'Creative Direction',
-    description: 'I set the mood, palette, and visual language for your brand: the parts that make it recognizable at a glance.',
-    icon: Globe
-  },
-  {
-    title: 'Interface Design',
-    description: 'UI systems where design and function aren\'t separate problems. Every screen is built for conversion, clarity, and brand consistency from the start, not bolted on later.',
-    icon: Figma
-  },
-  {
-    title: 'Web Development',
-    description: 'Fast, responsive, secure builds with React, TypeScript, Astro, and Tailwind CSS. Hardened with secure headers, dependency auditing, and OWASP best practices, and built to actually rank in search, not just look good.',
-    icon: Zap
-  },
-  {
-    title: 'Experience Design',
-    description: 'I look at how people actually move through your site, then cut the friction: fewer dead ends, clearer paths to the thing they came for.',
-    icon: Layers
-  }
-];
 
 /**
  * Native <details>: the answer is always in the HTML (crawlers, AI assistants and
@@ -34,12 +11,12 @@ const SERVICES = [
  */
 function FAQItem({ q, a }: { q: string; a: string }) {
   return (
-    <details className="group border-b border-white/10">
-      <summary className="flex items-center justify-between py-6 text-left gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-[#00F0FF] focus-visible:outline-none rounded">
-        <h3 className="text-white font-medium text-base md:text-lg group-hover:text-[#00F0FF] transition-colors">{q}</h3>
-        <ChevronDown aria-hidden="true" className="w-5 h-5 text-[#00F0FF] shrink-0 transition-transform duration-300 group-open:rotate-180" />
+    <details className="group border-b border-line">
+      <summary className="flex items-center justify-between py-6 text-left gap-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded">
+        <h3 className="text-ink font-medium text-[1.0625rem] md:text-lg tracking-[-0.01em] group-hover:text-accent transition-colors">{q}</h3>
+        <ChevronDown aria-hidden="true" className="w-5 h-5 text-ink-3 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180 group-open:text-accent" />
       </summary>
-      <p className="text-white/70 font-light leading-relaxed pb-6 text-sm md:text-base">{a}</p>
+      <p className="text-ink-2 leading-relaxed pb-8 max-w-2xl">{a}</p>
     </details>
   );
 }
@@ -47,52 +24,54 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 export default function Services() {
   return (
     <>
-      <section id="services" aria-label="Services" className="py-32 bg-[#050505] text-white overflow-hidden relative">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00F0FF]/5 rounded-full blur-[120px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-            <div>
-              <h2 className="text-5xl md:text-7xl font-display font-bold tracking-tight mb-8 uppercase drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-                CRAFTING <br />
-                SYSTEMS OF <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00F0FF]">VALUE.</span>
-              </h2>
-              <p className="text-white/60 text-xl font-light leading-relaxed max-w-md">
-                A New York studio that handles the full build: brand identity, interface design,
-                and the code that ships it.
-              </p>
+      <section id="services" aria-labelledby="services-title" className="py-24 md:py-36 border-t border-line">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 md:mb-20" data-reveal>
+            <div className="lg:col-span-7">
+              <p className="section-index mb-6"><b>02</b> / Services</p>
+              <h2 id="services-title" className="t-h2">One build. Four ways to be <span className="serif-em">found</span>.</h2>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-16">
-              {SERVICES.map((service, index) => (
-                <motion.div
-                  key={service.title}
-                  initial={{ x: 20 }}
-                  whileInView={{ x: 0 }}
-                  viewport={{ once: true, amount: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  <SpotlightCard className="group relative p-6 h-full">
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-[#00F0FF]/10 group-hover:border-[#00F0FF]/30 group-hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] group-hover:-translate-y-2 transition-all duration-500">
-                      <service.icon className="w-6 h-6 text-white group-hover:text-[#00F0FF] transition-colors" />
-                    </div>
-                    <h3 className="text-2xl font-display font-bold mb-4 uppercase tracking-wide">{service.title}</h3>
-                    <p className="text-white/50 font-light leading-relaxed">{service.description}</p>
-                  </SpotlightCard>
-                </motion.div>
-              ))}
-            </div>
+            <p className="t-lead lg:col-span-5 lg:pt-14">
+              Design gets attention, SEO earns the traffic, AEO wins the answer and GEO gets you
+              cited. Canvex does all four in one build, so you don't need a designer and a separate
+              SEO agency.
+            </p>
           </div>
+
+          <ol className="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line rounded-[1.25rem] overflow-hidden">
+            {SERVICES.map((service, i) => (
+              <li
+                key={service.key}
+                data-reveal
+                style={{ ['--reveal-delay' as string]: `${(i % 2) * 90}ms` } as React.CSSProperties}
+                className="bg-base p-8 md:p-10 lg:p-12 flex flex-col"
+              >
+                <p className="t-micro mb-10 flex items-center gap-3">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+                <h3 className="t-h3 text-[clamp(1.5rem,1.2rem+1vw,2rem)] mb-3">{service.name}</h3>
+                <p className="text-ink-2 mb-8 max-w-md">{service.outcome}</p>
+                <ul className="mt-auto border-t border-line">
+                  {service.deliverables.map((d) => (
+                    <li key={d} className="py-3 border-b border-line text-[0.9375rem] text-ink flex items-baseline gap-3">
+                      <span className="t-micro text-ink-3" aria-hidden="true">—</span>{d}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section id="faq" aria-label="Frequently Asked Questions" className="py-24 bg-[#030303] text-white">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <div className="mb-16">
-            <span className="text-[#00F0FF] text-xs font-bold uppercase tracking-widest mb-4 block">FAQ</span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight uppercase">Common Questions</h2>
+      <section id="faq" aria-labelledby="faq-title" className="py-24 md:py-36 border-t border-line">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-4" data-reveal>
+            <p className="section-index mb-6"><b>03</b> / FAQ</p>
+            <h2 id="faq-title" className="t-h2">Common questions</h2>
           </div>
-          <div>
+          <div className="lg:col-span-8 border-t border-line">
             {HOME_FAQS.map((faq) => (
               <FAQItem key={faq.q} q={faq.q} a={faq.a} />
             ))}

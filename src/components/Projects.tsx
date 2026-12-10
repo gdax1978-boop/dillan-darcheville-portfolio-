@@ -1,8 +1,5 @@
-﻿import React, { useRef } from 'react';
-import { motion } from 'motion/react';
-import { ExternalLink, Plus } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
-import { GlowingStarsBackgroundCard } from '@/src/components/ui/glowing-stars';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const PROJECTS = [
   {
@@ -12,7 +9,6 @@ const PROJECTS = [
     description: 'A hybrid static/SSR storefront for a Brooklyn wellness apothecary, 1,200+ server-rendered product pages on Astro and the Shopify Storefront API.',
     image: '/case-nicholas-brooklyn.webp',
     link: 'https://www.nicholasbrooklyn.com/',
-    span: 'col-span-1 md:col-span-2 row-span-2'
   },
   {
     slug: 'life-architect-advisors-360',
@@ -21,7 +17,6 @@ const PROJECTS = [
     description: 'A fast, compliance-minded site for a fiduciary retirement-planning firm in Cherry Hill, NJ, with an interactive retirement calculator and no backend to maintain.',
     image: '/case-life-architect.webp',
     link: 'https://www.lifearchitect360.com/',
-    span: 'col-span-1 md:col-span-2 row-span-1'
   },
   {
     slug: 'game-changers-gear',
@@ -30,131 +25,72 @@ const PROJECTS = [
     description: 'Custom baseball and softball uniforms, ordered team by team on a dependency-free static site with a Google Apps Script order pipeline.',
     image: '/case-game-changers-gear.webp',
     link: 'https://www.gamechangersgear.com/',
-    span: 'col-span-1 md:col-span-2 row-span-1'
   },
 ];
 
-function TiltCard({ children, className, onClick }: {
-  children: React.ReactNode;
-  className: string;
-  onClick: () => void;
-}) {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    cardRef.current.style.transform = `perspective(1200px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) scale3d(1.02,1.02,1.02)`;
-    cardRef.current.style.transition = 'transform 0.08s ease';
-  };
-
-  const handleMouseLeave = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg) scale3d(1,1,1)';
-    cardRef.current.style.transition = 'transform 0.5s ease';
-  };
-
-  return (
-    <div
-      ref={cardRef}
-      className={className}
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ willChange: 'transform' }}
-    >
-      {children}
-    </div>
-  );
-}
-
+/**
+ * Selected work: large editorial rows, all text always visible (no hover-only
+ * content, so touch, keyboard and crawlers get the same thing). Each card has one
+ * clear link label, "View case study", stretched over the card, plus a separate
+ * live-site link.
+ */
 export default function Projects() {
-  const navigate = useNavigate();
-
   return (
-    <section id="work" aria-label="Selected Work" className="py-32 px-6 md:px-12 max-w-7xl mx-auto w-full">
-      <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-        <div className="max-w-xl">
-          <h2 className="text-4xl md:text-6xl font-display font-bold tracking-tight mb-6 uppercase">SELECTED WORK</h2>
-          <p className="text-muted font-light text-lg">A curated collection of digital products and visual experiments that push the boundaries of the web.</p>
+    <section id="work" aria-labelledby="work-title" className="py-24 md:py-36 px-6 md:px-12 max-w-7xl mx-auto w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 md:mb-24" data-reveal>
+        <div className="lg:col-span-7">
+          <p className="section-index mb-6"><b>01</b> / Selected work</p>
+          <h2 id="work-title" className="t-h2">Recent builds, live and in use.</h2>
         </div>
+        <p className="t-lead lg:col-span-5 lg:pt-14">
+          Three client sites across wellness e-commerce, financial services and sports, each
+          designed and built end to end by the studio.
+        </p>
       </div>
 
-      {/* Dock target for the cinematic hero reel (desktop only). The fixed reel
-          scales down and lands exactly here, so the hero becomes the portfolio. */}
-      <div className="hidden lg:block mb-12">
-        <div
-          id="reel-dock"
-          aria-hidden="true"
-          className="relative w-full rounded-3xl overflow-hidden border border-white/10 bg-black/40"
-          style={{ aspectRatio: '2.39 / 1' }}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[300px]">
+      <ol className="flex flex-col gap-6 md:gap-8">
         {PROJECTS.map((project, index) => (
-          <motion.div
-            key={project.slug}
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className={project.span}
-          >
-            <TiltCard
-              className="w-full h-full group relative overflow-hidden rounded-3xl bg-[#0A0A0A] border border-white/5 cursor-pointer hover:shadow-[0_0_40px_rgba(0,240,255,0.2)] transition-shadow duration-500"
-              onClick={() => navigate(`/case-study/${project.slug}`)}
-            >
-              <img
-                src={project.image}
-                alt={project.title}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                width={1200}
-                height={800}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-70 group-hover:opacity-100"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
-
-              {/* Revealed on hover, on keyboard focus, and always on touch screens
-                  where there is no hover — otherwise the live-site link is unreachable. */}
-              <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-4 group-hover:translate-y-0 group-focus-within:translate-y-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 transition-all duration-500">
-                <span className="text-[#00F0FF] text-xs font-bold uppercase tracking-widest mb-2">{project.category}</span>
-                <h3 className="text-white text-3xl font-display font-bold mb-4 uppercase drop-shadow-lg">{project.title}</h3>
-                <p className="text-white/80 font-light text-sm mb-6 max-w-xs">{project.description}</p>
-                <div className="flex items-center gap-4">
+          <li key={project.slug} data-reveal>
+            <article className="card group relative overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-elev-2">
+                <img
+                  src={project.image}
+                  alt={`${project.title} website homepage hero`}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  width={1600}
+                  height={1000}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="lg:col-span-5 flex flex-col p-8 md:p-10 lg:p-12">
+                <p className="t-micro mb-6">
+                  <span className="text-accent">{String(index + 1).padStart(2, '0')}</span> · {project.category.replace(' / ', ' · ')}
+                </p>
+                <h3 className="t-h3 text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] mb-4">{project.title}</h3>
+                <p className="text-ink-2 mb-10">{project.description}</p>
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 border-t border-line">
+                  <Link
+                    to={`/case-study/${project.slug}`}
+                    className="inline-flex items-center gap-2 font-medium text-ink hover:text-accent transition-colors after:absolute after:inset-0 after:content-['']"
+                  >
+                    View case study <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
                   <a
-                    onClick={(e) => {
-                      e.stopPropagation();
-                    }}
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                    className="relative z-10 inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink transition-colors"
                     aria-label={`Visit site: ${project.title} (opens in a new tab)`}
                   >
-                    Visit site <ExternalLink className="w-4 h-4" />
+                    Visit site <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
-                  <Link
-                    onClick={(e) => {
-                      e.stopPropagation();
-                    }}
-                    to={`/case-study/${project.slug}`}
-                    className="p-3 rounded-full bg-black/50 backdrop-blur-md text-white border border-white/20 hover:scale-110 hover:border-[#00F0FF]/50 hover:shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
-                    aria-label={`View ${project.title} Case Study`}
-                  >
-                    <Plus className="w-4 h-4" />
-                  </Link>
                 </div>
               </div>
-            </TiltCard>
-          </motion.div>
+            </article>
+          </li>
         ))}
-      </div>
-
+      </ol>
     </section>
   );
 }
-

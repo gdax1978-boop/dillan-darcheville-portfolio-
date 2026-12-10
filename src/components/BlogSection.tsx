@@ -1,5 +1,5 @@
-﻿import { motion } from 'motion/react';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import type { CSSProperties } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { POSTS as ALL_POSTS } from '../data/posts';
 
@@ -16,56 +16,47 @@ const POSTS = Object.values(ALL_POSTS).slice(0, 3).map((p) => ({
 
 export default function BlogSection() {
   return (
-    <section id="blog" aria-label="Blog" className="py-32 px-6 md:px-12 max-w-7xl mx-auto w-full">
-      <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-        <div className="max-w-xl">
-          <h2 className="text-4xl md:text-6xl font-display font-bold tracking-tight mb-6 uppercase text-white">INSIGHTS</h2>
-          <p className="text-white/70 font-light text-lg">Thoughts, technical deep dives, and reflections on design and engineering.</p>
+    <section id="blog" aria-labelledby="blog-title" className="py-24 md:py-36 px-6 md:px-12 max-w-7xl mx-auto w-full border-t border-line">
+      <div className="flex flex-col md:flex-row justify-between md:items-end gap-8 mb-14 md:mb-20" data-reveal>
+        <div>
+          <p className="section-index mb-6"><b>05</b> / Journal</p>
+          <h2 id="blog-title" className="t-h2">Notes on design &amp; engineering</h2>
         </div>
-        <Link to="/blog" className="text-[#00F0FF] font-medium flex items-center gap-2 group cursor-pointer hover:drop-shadow-[0_0_10px_rgba(0,240,255,0.5)] transition-all">
-          Read All Articles <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        <Link to="/blog" className="inline-flex items-center gap-2 font-medium text-ink hover:text-accent transition-colors">
+          All articles <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {POSTS.map((post, index) => (
-          <motion.div
-            key={post.slug}
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className="group block cursor-pointer rounded-2xl overflow-hidden border border-white/10 hover:border-[#00F0FF]/50 transition-all duration-300 bg-white/[0.02]"
-          >
-            <Link to={`/blog/${post.slug}`}>
-              <div className="h-48 overflow-hidden">
+          <li key={post.slug} data-reveal style={{ ['--reveal-delay' as string]: `${index * 90}ms` } as CSSProperties}>
+            <article className="card group relative h-full overflow-hidden flex flex-col">
+              <div className="aspect-[16/9] overflow-hidden bg-elev-2">
                 <img
                   src={post.image}
-                  alt={post.title}
+                  alt=""
                   loading="lazy"
                   decoding="async"
                   width={800}
                   height={450}
                   srcSet={`${post.image.replace('w=800', 'w=400')} 400w, ${post.image} 800w`}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
               </div>
-              <div className="p-6">
-                <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase tracking-widest text-[#00F0FF]">
-                  <span>{post.category}</span>
-                  <span className="text-white/50">{post.readTime}</span>
-                </div>
-                <h3 className="text-xl font-display font-bold mb-4 uppercase text-white group-hover:text-[#00F0FF] group-hover:drop-shadow-[0_0_10px_rgba(0,240,255,0.3)] transition-all leading-tight">{post.title}</h3>
-                <div className="flex items-center justify-between">
-                  <span className="text-white/50 font-light text-sm">{post.date}</span>
-                  <ArrowUpRight className="w-5 h-5 text-[#00F0FF] opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 drop-shadow-[0_0_8px_#00F0FF] transition-all duration-300" />
-                </div>
+              <div className="p-6 md:p-7 flex flex-col flex-1">
+                <p className="t-micro mb-4">{post.category} · {post.readTime}</p>
+                <h3 className="t-h3 mb-6">
+                  <Link to={`/blog/${post.slug}`} className="hover:text-accent transition-colors after:absolute after:inset-0 after:content-['']">
+                    {post.title}
+                  </Link>
+                </h3>
+                <p className="mt-auto text-sm text-ink-3">{post.date}</p>
               </div>
-            </Link>
-          </motion.div>
+            </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

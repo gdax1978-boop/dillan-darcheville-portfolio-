@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { lenis } from '../lib/lenisInstance';
+import { STUDIO } from '../data/site';
 
 const NAV_ITEMS = ['Work', 'Services', 'About', 'Blog', 'Contact'];
 
@@ -76,7 +77,7 @@ export default function Header() {
     }
   };
 
-  const navLinkClass = 'text-sm font-medium text-muted hover:text-accent transition-colors';
+  const navLinkClass = 'text-[0.9375rem] text-ink-2 hover:text-ink transition-colors';
 
   const navLink = (item: string) => {
     const hash = `#${item.toLowerCase()}`;
@@ -94,70 +95,48 @@ export default function Header() {
   return (
     <>
       <header
-        className={`header-slide-in fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled ? 'py-4' : 'py-8'}`}
+        className={`header-slide-in fixed top-0 left-0 w-full z-50 transition-[background-color,border-color,padding] duration-500 border-b ${
+          scrolled ? 'py-3 bg-base/80 backdrop-blur-md border-line' : 'py-6 bg-transparent border-transparent'
+        }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-          <div className={`glass-dark px-6 py-3 rounded-full flex items-center gap-4 transition-all duration-500 ${
-            scrolled ? 'shadow-[0_0_40px_rgba(0,240,255,0.1)]' : 'bg-transparent border-transparent'
-          }`}>
-            <Link
-              to="/"
-              className="flex items-center gap-4 group cursor-pointer"
-              onClick={() => {
-                window.scrollTo({ top: 0, behavior: 'auto' });
-                if (lenis) {
-                  lenis.scrollTo(0, { immediate: true });
-                }
-              }}
-            >
-              <div className="relative h-12 w-12 md:h-16 md:w-16 flex-shrink-0">
-                <img
-                  src="/canvex-logo.webp"
-                  width={512}
-                  height={459}
-                  decoding="async"
-                  alt="CANVEX Studio"
-                  className="h-full w-full object-contain cursor-pointer"
-                  style={{
-                    filter: 'drop-shadow(0 0 16px rgba(0, 240, 255, 1)) brightness(1.5) contrast(1.8)',
-                  }}
-                />
-              </div>
-            </Link>
-            <div className="hidden md:block w-px h-4 bg-accent/10" />
-            <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-6">
-              {NAV_ITEMS.map(navLink)}
-            </nav>
-          </div>
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center gap-6">
+          <Link
+            to="/"
+            className="flex items-center gap-3 shrink-0"
+            aria-label="Canvex Studio, home"
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: 'auto' });
+              if (lenis) lenis.scrollTo(0, { immediate: true });
+            }}
+          >
+            <img
+              src="/canvex-logo.webp"
+              width={512}
+              height={459}
+              decoding="async"
+              alt=""
+              className="h-10 w-auto md:h-11"
+            />
+          </Link>
+
+          <nav aria-label="Main" className="hidden md:flex items-center gap-8">
+            {NAV_ITEMS.map(navLink)}
+          </nav>
 
           <div className="flex items-center gap-3">
-            {isHome ? (
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, '#contact')}
-                className="hidden md:block glass-dark px-6 py-3 rounded-full text-sm font-medium hover:bg-accent hover:text-black transition-all duration-300"
-              >
-                Work With Me
-              </a>
-            ) : (
-              <Link
-                to="/#contact"
-                className="hidden md:block glass-dark px-6 py-3 rounded-full text-sm font-medium hover:bg-accent hover:text-black transition-all duration-300"
-              >
-                Work With Me
-              </Link>
-            )}
-
+            <a href={STUDIO.bookingUrl} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex btn btn-primary min-h-0 py-2.5 px-5 text-sm">
+              Book a call
+            </a>
             <button
               ref={hamburgerRef}
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
-              className="md:hidden glass-dark p-3 rounded-full transition-all duration-300 focus-visible:ring-2 focus-visible:ring-accent"
+              className="md:hidden p-3 -mr-3 rounded-full text-ink"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
             >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
@@ -171,7 +150,7 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
-          className="mobile-menu-enter fixed inset-0 z-40 flex flex-col bg-[#030303]/95 backdrop-blur-md pt-28 px-8 pb-12"
+          className="mobile-menu-enter fixed inset-0 z-40 flex flex-col bg-base pt-28 px-6 pb-10"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => {
@@ -181,7 +160,7 @@ export default function Header() {
                   key={item}
                   href={hash}
                   onClick={(e) => handleNavClick(e, hash)}
-                  className="text-4xl font-display font-bold tracking-tighter uppercase py-3 border-b border-accent/10 hover:text-accent transition-colors"
+                  className="t-h2 py-4 border-b border-line hover:text-accent transition-colors"
                 >
                   {item}
                 </a>
@@ -190,7 +169,7 @@ export default function Header() {
                   key={item}
                   to={`/${hash}`}
                   onClick={() => setMenuOpen(false)}
-                  className="text-4xl font-display font-bold tracking-tighter uppercase py-3 border-b border-accent/10 hover:text-accent transition-colors"
+                  className="t-h2 py-4 border-b border-line hover:text-accent transition-colors"
                 >
                   {item}
                 </Link>
@@ -199,23 +178,10 @@ export default function Header() {
           </nav>
 
           <div className="mt-auto">
-            {isHome ? (
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, '#contact')}
-                className="flex items-center justify-center w-full py-4 bg-accent text-black rounded-full font-medium text-sm tracking-wide hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all"
-              >
-                Work With Me
-              </a>
-            ) : (
-              <Link
-                to="/#contact"
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-center w-full py-4 bg-accent text-black rounded-full font-medium text-sm tracking-wide hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all"
-              >
-                Work With Me
-              </Link>
-            )}
+            <a href={STUDIO.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
+              Book a strategy call
+            </a>
+            <p className="text-center text-sm text-ink-3 mt-4">Free 30-minute call · No pitch deck</p>
           </div>
         </div>
       )}

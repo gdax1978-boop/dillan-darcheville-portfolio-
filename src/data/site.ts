@@ -11,12 +11,16 @@ export const STUDIO = {
 } as const;
 
 export interface SocialLink {
-  label: string;
+  label: 'LinkedIn' | 'Instagram' | 'X' | 'GitHub' | 'Dribbble';
+  /** Empty until Dillan confirms the profile. Empty entries never render in production. */
   url: string;
 }
 
-// TODO(dillan): add only profiles that really exist and that you control
-// (e.g. LinkedIn, Instagram, X, GitHub, Dribbble). Until then the footer shows no
-// social links in production, and a dev-only reminder locally. Remember to add the
-// same URLs to the Person/Organization `sameAs` in index.html.
-export const SOCIAL_LINKS: SocialLink[] = [];
+// TODO(dillan): paste the real profile URLs. A link only appears on the live site
+// once its URL is filled in; locally (dev server) empty slots show as a reminder.
+// Add the same URLs to the Person/Organization `sameAs` in index.html.
+export const SOCIAL_LINKS: SocialLink[] = [
+  { label: 'LinkedIn', url: '' },
+  { label: 'Instagram', url: '' },
+  { label: 'X', url: '' },
+];
