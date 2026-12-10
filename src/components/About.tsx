@@ -1,45 +1,9 @@
-﻿import React, { useRef } from 'react';
-import { motion, useInView } from 'motion/react';
+import React from 'react';
+import { motion } from 'motion/react';
 
-const SKILLS = [
-  { name: 'UI / UX Design', level: 95 },
-  { name: 'React & TypeScript', level: 92 },
-  { name: 'Creative Direction', level: 90 },
-  { name: 'Tailwind CSS', level: 94 },
-  { name: 'Experience Design', level: 88 },
-  { name: 'Web Security & Hardening', level: 87 },
-  { name: 'AI-Assisted Development', level: 85 },
-];
-
-function SkillBar({ name, level, index }: { name: string; level: number; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0 });
-
-  return (
-    <div ref={ref} className="flex flex-col gap-2">
-      <div className="flex justify-between items-center">
-        <span className="text-sm font-light text-white/80">{name}</span>
-        <motion.span
-          className="text-xs font-bold text-[#00F0FF]"
-          initial={{ opacity: 1 }}
-          animate={inView ? { opacity: 1 } : { opacity: 1 }}
-          transition={{ delay: index * 0.1 + 0.5 }}
-        >
-          {level}%
-        </motion.span>
-      </div>
-      <div className="h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
-        <motion.div
-          className="h-full rounded-full"
-          style={{ background: 'linear-gradient(to right, #00F0FF, #00A8B8)', boxShadow: '0 0 8px rgba(0,240,255,0.5)' }}
-          initial={{ width: 0 }}
-          animate={inView ? { width: `${level}%` } : {}}
-          transition={{ duration: 1.2, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </div>
-    </div>
-  );
-}
+// Replaced the self-rated skill bars (95%, 92%...) with the tools the case studies on
+// this site actually show, which a visitor can verify by opening them.
+const STACK = ['React', 'TypeScript', 'Astro', 'Tailwind CSS', 'Shopify Storefront API', 'Cloudflare Workers', 'Vite'];
 
 export default function About() {
   return (
@@ -87,12 +51,13 @@ export default function About() {
             </p>
           </div>
 
-          {/* Animated skill bars */}
-          <div className="flex flex-col gap-5 mb-12">
-            <h3 className="font-bold uppercase tracking-widest text-xs text-white/50 mb-2">Proficiency</h3>
-            {SKILLS.map((skill, i) => (
-              <SkillBar key={skill.name} name={skill.name} level={skill.level} index={i} />
-            ))}
+          <div className="mb-12">
+            <h3 className="font-bold uppercase tracking-widest text-xs text-white/60 mb-4">Built with</h3>
+            <ul className="flex flex-wrap gap-2">
+              {STACK.map((tool) => (
+                <li key={tool} className="px-4 py-2 rounded-full border border-white/15 text-sm text-white/80">{tool}</li>
+              ))}
+            </ul>
           </div>
         </motion.div>
       </div>

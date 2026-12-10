@@ -13,15 +13,14 @@ const BlogIndex     = lazy(() => import('./pages/BlogIndex'));
 const FreeAudit       = lazy(() => import('./pages/FreeAudit'));
 const TermsOfService  = lazy(() => import('./pages/TermsOfService'));
 const PrivacyPolicy   = lazy(() => import('./pages/PrivacyPolicy'));
-const CookieConsent = lazy(() => import('./components/CookieConsent'));
 const AIChatWidget  = lazy(() => import('./components/AIChatWidget'));
 const ScrollProgress = lazy(() => import('./components/ScrollProgress'));
 const CursorGlow    = lazy(() => import('./components/CursorGlow'));
 
 /**
  * Renders nothing on the server and during hydration, then mounts its children.
- * For widgets that depend on the browser (cookie banner reads localStorage, cursor
- * glow reads pointer type, chat, scroll bar) and add nothing to the page's content:
+ * For widgets that depend on the browser (cursor glow reads pointer type, chat,
+ * scroll bar) and add nothing to the page's content:
  * keeping them out of the prerendered HTML avoids hydration mismatches and keeps
  * their code off the critical path.
  */
@@ -81,7 +80,6 @@ export default function App() {
         </div>
         <Footer />
         <ClientOnly>
-          <CookieConsent />
           <AIChatWidget />
         </ClientOnly>
       </div>

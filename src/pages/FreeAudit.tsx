@@ -372,7 +372,7 @@ async function fetchPageSpeed(url: string): Promise<Partial<AuditResult> & { lcp
       detail: `Google research shows the probability of a bounce rises 32% as load time goes from 1s to 3s. ${src} an LCP of ${lcpLabel}, enough friction to lose impatient mobile visitors before they convert.` };
   } else {
     risk = { level: 'High', headline: 'Speed is actively costing you customers',
-      detail: `Google research shows bounce probability rises 90% as load time goes from 1s to 5s. ${src} an LCP of ${lcpLabel}, most mobile visitors leave before your site finishes loading.` };
+      detail: `Google research shows bounce probability rises 90% as load time goes from 1s to 5s. ${src} an LCP of ${lcpLabel}, slow enough that many mobile visitors give up before the page is usable.` };
   }
 
   const screenshot = A['final-screenshot']?.details?.data;
@@ -486,7 +486,7 @@ Be specific. Most sites score 40-70; only exceptional sites exceed 80.`;
     vitals: [], opportunities: [],
     topFixes: Array.isArray(raw.topFixes) ? raw.topFixes.slice(0, 3) : [],
     revenueRisk: { level: 'Moderate', headline: 'Estimated from an AI review',
-      detail: 'For exact Core Web Vitals and revenue-leak numbers, this site needs a live Lighthouse scan.' },
+      detail: 'For exact Core Web Vitals and a bounce-risk estimate, this site needs a live Lighthouse scan.' },
     cta: raw.cta ?? 'A focused rebuild could turn this site into a lead engine.',
     measured: false,
     fieldData: false,
@@ -694,10 +694,10 @@ export default function FreeAudit() {
               </h1>
 
               <p className="text-white/60 text-xl font-light leading-relaxed max-w-2xl mb-6">
-                This isn't an AI guess. We run a live <span className="text-white">Google Lighthouse</span> scan on your site, the same engine Google uses to rank you, then translate the real Core Web Vitals, SEO, and accessibility scores into a plain-English action plan.
+                This isn't an AI guess. We run a live scan with <span className="text-white">Google Lighthouse</span>, Google's open-source diagnostic tool, whose scores reflect many of the technical factors search engines consider. Then we translate the Core Web Vitals, SEO and accessibility results into a plain-English action plan.
               </p>
               <p className="text-white/60 text-sm font-light max-w-2xl mb-12">
-                Real measured data · Core Web Vitals · Revenue-leak analysis · Takes ~30 seconds.
+                Real measured data · Core Web Vitals · Bounce-risk estimate · Takes ~30 seconds.
               </p>
 
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-2xl mb-12">
@@ -726,7 +726,7 @@ export default function FreeAudit() {
                   { icon: Gauge, label: 'Core Web Vitals' },
                   { icon: Zap, label: 'Performance' },
                   { icon: Search, label: 'SEO & Visibility' },
-                  { icon: TrendingDown, label: 'Revenue Leaks' },
+                  { icon: TrendingDown, label: 'Bounce Risk' },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-2 text-white/50 text-sm font-light">
                     <Icon className="w-4 h-4 text-[#00F0FF] shrink-0" />
@@ -952,7 +952,7 @@ export default function FreeAudit() {
                 <div className="flex items-center gap-3 mb-3">
                   <TrendingDown className="w-5 h-5" style={{ color: RISK_COLORS[result.revenueRisk.level] }} />
                   <span className="text-xs font-bold uppercase tracking-widest" style={{ color: RISK_COLORS[result.revenueRisk.level] }}>
-                    Revenue Risk: {result.revenueRisk.level}
+                    Bounce Risk: {result.revenueRisk.level}
                   </span>
                 </div>
                 <p className="text-white font-medium text-lg mb-2">{result.revenueRisk.headline}</p>

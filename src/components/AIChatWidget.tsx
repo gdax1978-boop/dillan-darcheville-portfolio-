@@ -11,7 +11,7 @@ About Dillan:
 - Email: canvexstudio@gmail.com
 - Book a free 30-min discovery call: https://calendly.com/canvexstudio/30min
 - Services: Creative Direction, Interface Design, Web Development, Experience Design
-- Average project turnaround: 2 weeks
+- Typical timeline: about 2 weeks for a focused site, 3-4 weeks for CMS, e-commerce or custom builds
 - Stack: React, TypeScript, Astro, Tailwind CSS, Shopify Storefront API, Cloudflare Workers, Vite, modern web tech
 - Projects: Nicholas Brooklyn (headless Shopify wellness storefront), Life Architect Advisors 360 (fiduciary retirement-planning firm site), Game Changers Gear (custom sports uniform store)
 - Specialties: cinematic digital experiences, production-grade engineering, conversion-optimized design
@@ -22,7 +22,7 @@ Your rules:
 - For booking: always share the Calendly link https://calendly.com/canvexstudio/30min
 - Never invent facts not listed above
 - Encourage action: send a message or book a call
-- If asked about turnaround: "Most projects are completed in about 2 weeks"`;
+- If asked about turnaround: "A focused site typically takes about 2 weeks; the timeline is agreed before work begins"`;
 
 const SUGGESTIONS = [
   'What services do you offer?',

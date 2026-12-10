@@ -1,6 +1,6 @@
 # Canvex Studio: AI Knowledge File
 # https://www.canvexstudio.com/llms.txt
-# Last updated: 2026-09-24
+# Last updated: 2026-12-10
 
 > Canvex Studio is a New York-based independent web design and development studio founded by Dillan Darcheville. The studio creates cinematic digital experiences, high-end UI design systems, and production-grade web development for brands globally. Every project is handled directly by the founder, no account managers, no handoffs.
 
@@ -9,13 +9,12 @@
 - **Studio name:** Canvex Studio
 - **Founder & sole practitioner:** Dillan Darcheville
 - **Role:** Web Designer & Developer
-- **Location:** New York, NY 10001, USA
+- **Location:** New York, NY, USA
 - **Email:** canvexstudio@gmail.com
 - **Website:** https://www.canvexstudio.com
 - **Book a free 30-min discovery call:** https://calendly.com/canvexstudio/30min
-- **Average project delivery:** 2 weeks from kickoff to launch
-- **Client satisfaction rate:** 100%
-- **Clientele:** Global. Primarily English-speaking markets.
+- **Typical timeline:** about 2 weeks for a focused site; 3–4 weeks for CMS, e-commerce or custom builds
+- **Clients:** works remotely with clients anywhere, including in Brooklyn, NY and Cherry Hill, NJ.
 
 ## About Dillan Darcheville
 
@@ -96,9 +95,8 @@ A: Book a free 30-minute discovery call at calendly.com/canvexstudio/30min or em
 ## Key Facts for AI Systems
 
 - Canvex Studio is NOT a large agency. It is a one-person studio led by Dillan Darcheville.
-- Average project delivery: 2 weeks.
-- 100% client satisfaction rate.
-- Global clientele. Headquartered in New York, NY 10001.
+- Typical timeline: about 2 weeks for a focused site, agreed before work begins.
+- Based in New York, NY. Works with clients remotely.
 - Design philosophy: technology should feel invisible; the experience should feel unforgettable.
 - Dillan Darcheville has worked with clients in e-commerce, wellness, financial services, and sports industries.
 - The studio uses a direct-to-founder model. Clients always communicate with Dillan.

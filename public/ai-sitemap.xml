@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AI Sitemap for Canvex Studio, https://www.canvexstudio.com | Last updated: 2026-09-24 -->
+<!-- AI Sitemap for Canvex Studio, https://www.canvexstudio.com | Last updated: 2026-12-10 -->
 <ai-sitemap>
   <entity type="Organization">
     <name>Canvex Studio</name>
@@ -23,9 +23,9 @@
     <page priority="0.8"><url>https://www.canvexstudio.com/blog/color-psychology-in-luxury-branding</url><title>Color Psychology in Luxury Branding</title></page>
   </pages>
   <services>
-    <service><name>Creative Direction</name><price>from $2,500</price></service>
-    <service><name>Interface Design</name><price>from $2,500</price></service>
-    <service><name>Web Development</name><price>from $2,500</price></service>
-    <service><name>Experience Design</name><price>from $2,500</price></service>
+    <service><name>Creative Direction</name></service>
+    <service><name>Interface Design</name></service>
+    <service><name>Web Development</name></service>
+    <service><name>Experience Design</name></service>
   </services>
 </ai-sitemap>
