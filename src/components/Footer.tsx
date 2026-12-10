@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Link } from 'react-router-dom';
 import { projectsData } from '../data/caseStudies';
+import { SOCIAL_LINKS, STUDIO } from '../data/site';
 
 
 
@@ -50,6 +51,8 @@ export default function Footer() {
                   <Link to="/#services" className="hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all">Services</Link>
                   <Link to="/#about" className="hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all">About</Link>
                   <Link to="/blog" className="hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all">Blog</Link>
+                  <Link to="/free-audit" className="hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all">Free Site Audit</Link>
+                  <Link to="/#contact" className="hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all">Contact</Link>
                 </div>
               </div>
               <div className="space-y-4">
@@ -70,14 +73,27 @@ export default function Footer() {
                 </div>
               </div>
             </nav>
+            {SOCIAL_LINKS.length > 0 ? (
+              <ul aria-label="Canvex Studio elsewhere" className="mt-10 flex flex-wrap gap-6 text-sm text-white/80">
+                {SOCIAL_LINKS.map((s) => (
+                  <li key={s.url}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer me" className="hover:text-[#00F0FF] transition-colors">{s.label}</a>
+                  </li>
+                ))}
+              </ul>
+            ) : import.meta.env.DEV ? (
+              <p className="mt-10 text-xs border border-dashed border-amber-400/60 text-amber-300 px-3 py-2 rounded">
+                DEV ONLY: add real social profile URLs in src/data/site.ts
+              </p>
+            ) : null}
           </div>
         </div>
         
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-xs text-white/50 font-medium uppercase tracking-widest">
           <div className="flex flex-col gap-1">
-            <div suppressHydrationWarning>© {new Date().getFullYear()} DILLAN DARCHEVILLE. ALL RIGHTS RESERVED.</div>
+            <div suppressHydrationWarning>© {new Date().getFullYear()} {STUDIO.name.toUpperCase()}. ALL RIGHTS RESERVED.</div>
             <address className="not-italic text-white/60 normal-case tracking-normal" itemScope itemType="https://schema.org/LocalBusiness">
-              <meta itemProp="name" content="Canvex Studio" />
+              <meta itemProp="name" content={STUDIO.name} />
               <span itemProp="addressLocality">New York</span>, <span itemProp="addressRegion">NY</span> · <a href="mailto:canvexstudio@gmail.com" itemProp="email" className="hover:text-[#00F0FF] transition-colors">canvexstudio@gmail.com</a>
             </address>
           </div>
