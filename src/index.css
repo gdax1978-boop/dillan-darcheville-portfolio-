@@ -1,246 +1,298 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   Canvex Studio design system (Phase 2)
+   Premium comes from restraint: one accent, one easing family, hairline borders,
+   generous space and a strict type scale. Full reference: docs/design-system.md
+   ───────────────────────────────────────────────────────────────────────────── */
+
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
-  --font-display: "Outfit", sans-serif;
+  /* Type. Self-hosted (OFL): Geist for display + UI, Instrument Serif for small
+     italic emphasis, Geist Mono for metadata micro-labels. */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-accent: #00F0FF;
-  --color-surface: #0A0A0A;
-  --color-muted: #888888;
+  /* Palette. Contrast on base: ink 16.9:1, ink-2 8.3:1, ink-3 5.9:1, accent 13.6:1. */
+  --color-base: #0A0A0B;      /* page ground */
+  --color-elev: #111113;      /* raised surfaces: cards, inputs */
+  --color-elev-2: #18181B;    /* hover / nested surfaces */
+  --color-ink: #EDEDEA;       /* primary text */
+  --color-ink-2: #A8A8A3;     /* secondary text */
+  --color-ink-3: #8C8C87;     /* tertiary: labels, metadata (still AA at 12px) */
+  --color-line: rgb(237 237 234 / 0.10);   /* hairline borders */
+  --color-line-strong: rgb(237 237 234 / 0.18);
+  /* "Signal": the one accent. Used sparingly for CTAs, focus and key data. A
+     cool, clean cyan reads as signal / visibility and keeps continuity with the
+     Canvex logo's cyan, without the old neon glow. */
+  --color-accent: #6EE7F9;
+  --color-accent-ink: #0A0A0B;
+  /* Optional light sections (case studies, long reading). */
+  --color-paper: #F3F2EE;
+  --color-paper-ink: #0A0A0B;
+  --color-paper-ink-2: #55554F;
+  --color-paper-accent: #0E7490;  /* 4.8:1 on paper */
 
-  /* shadcn/ui tokens */
-  --color-background: #030303;
-  --color-foreground: #ffffff;
-  --color-primary: #00F0FF;
-  --color-primary-foreground: #030303;
-  --color-secondary: #0A0A0A;
-  --color-secondary-foreground: #ffffff;
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #ffffff;
-  --color-border: rgba(255,255,255,0.08);
-  --color-input: rgba(255,255,255,0.08);
-  --color-ring: #00F0FF;
-  --color-accent-foreground: #030303;
+  /* Back-compat aliases for existing class names. */
+  --color-surface: #111113;
+  --color-muted: #A8A8A3;
+  --color-background: #0A0A0B;
+  --color-foreground: #EDEDEA;
+  --color-primary: #6EE7F9;
+  --color-primary-foreground: #0A0A0B;
+  --color-border: rgb(237 237 234 / 0.10);
+  --color-ring: #6EE7F9;
 
-  /* Aceternity aurora colors */
-  --blue-500: #3b82f6;
-  --indigo-300: #a5b4fc;
-  --blue-300: #93c5fd;
-  --violet-200: #ddd6fe;
-  --blue-400: #60a5fa;
-  --sky-500: #0ea5e9;
-  --transparent: transparent;
+  /* Motion: one easing family, 400–900ms. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --dur-1: 400ms;
+  --dur-2: 650ms;
+  --dur-3: 900ms;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    background-color: #030303;
+    background-color: var(--color-base);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-[#030303] text-white antialiased overflow-x-hidden;
-    font-variant-ligatures: common-ligatures;
-    selection: bg-[#00F0FF] text-black;
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* Body 17px → 18px, 1.6 line height. */
+    font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   /* Global focus-visible indicator: WCAG 2.2 AA */
   :focus-visible {
-    outline: 2px solid #00F0FF;
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 4px;
   }
-
-  /* Remove focus ring for mouse users */
   :focus:not(:focus-visible) {
     outline: none;
   }
 
-  /* Reduced motion support */
+  /* Reduced motion: no animation, no transitions, no smooth scroll. */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 }
 
-@layer utilities {
-  .grain {
-    position: relative;
+@layer components {
+  /* ── Type scale (fluid) ─────────────────────────────────────────────────── */
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
-  
+  .t-h1 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: clamp(2rem, 1.35rem + 2.5vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .t-lead {
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--color-ink-2);
+    text-wrap: pretty;
+  }
+  /* Small serif italic emphasis word inside a sans headline. */
+  .serif-em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  /* Monospace micro-label for metadata. */
+  .t-micro {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  /* Thin section index: "01 / Services". */
+  .section-index {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  .section-index b {
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+  .section-index::after {
+    content: "";
+    width: 2.5rem;
+    height: 1px;
+    background: var(--color-line-strong);
+  }
+
+  /* ── Surfaces ───────────────────────────────────────────────────────────── */
+  .hairline { border: 1px solid var(--color-line); }
+  .card {
+    background: var(--color-elev);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+  }
+  .card:hover { border-color: var(--color-line-strong); }
+
+  /* ── Buttons ────────────────────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-primary:hover { background: #A5F1FC; }
+  .btn-ghost {
+    color: var(--color-ink);
+    border: 1px solid var(--color-line-strong);
+  }
+  .btn-ghost:hover { border-color: var(--color-ink-2); background: rgb(237 237 234 / 0.04); }
+  .btn svg { transition: transform var(--dur-1) var(--ease-out); }
+  .btn:hover svg.nudge { transform: translate(2px, -2px); }
+}
+
+@layer utilities {
+  /* Subtle film grain over the whole page (static, no motion). */
+  .grain { position: relative; }
   .grain::before {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    opacity: 0.03;
+    opacity: 0.035;
     pointer-events: none;
     z-index: 50;
   }
 
-  .text-shimmer {
-    background: linear-gradient(
-      to right,
-      #ffffff 20%,
-      #00F0FF 40%,
-      #00F0FF 60%,
-      #ffffff 80%
-    );
-    background-size: 200% auto;
-    color: #fff;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shine 5s linear infinite;
-  }
-
-  @keyframes shine {
-    to {
-      background-position: 200% center;
-    }
-  }
-
-  .glass {
-    @apply backdrop-blur-xl bg-[#0A0A0A]/60 border border-white/5;
-  }
-  
-  .glass-dark {
-    @apply backdrop-blur-2xl bg-[#030303]/70 border border-[#00F0FF]/10 shadow-[0_0_30px_rgba(0,240,255,0.05)];
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  /* Hero entrance, pure CSS (no JS on the critical path). Timing mirrors the old
-     GSAP timeline: title 0s/1s, sub 0.5s/0.8s, CTAs 0.9s/0.7s, stats 1.3s/0.6s,
-     all power3.out. The title only moves (never fades) so the LCP text is painted
-     from the first frame. */
-  @keyframes hero-title-in {
-    from { transform: translateY(40px) skewY(2deg); }
+  /* ── Hero entrance (pure CSS, never blocks the LCP text) ──────────────────
+     Headline lines rise in one after another; they move but never start
+     transparent, so the H1 is painted on the first frame. */
+  @keyframes line-rise {
+    from { transform: translateY(0.35em); }
     to   { transform: none; }
   }
-  @keyframes hero-rise {
-    from { opacity: 0; transform: translateY(24px); }
+  @keyframes fade-rise {
+    from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: none; }
   }
+  .hero-line { display: block; animation: line-rise var(--dur-3) var(--ease-out) both; }
+  .hero-line:nth-child(2) { animation-delay: 80ms; }
+  .hero-line:nth-child(3) { animation-delay: 160ms; }
+  .hero-fade   { animation: fade-rise var(--dur-2) var(--ease-out) both; }
+  .hero-fade-1 { animation-delay: 250ms; }
+  .hero-fade-2 { animation-delay: 380ms; }
+  .hero-fade-3 { animation-delay: 520ms; }
 
-  .hero-badge  { animation: hero-rise 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
-  .hero-title  { animation: hero-title-in 1s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
-  .hero-sub    { animation: hero-rise 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.5s both; }
-  .hero-cta    { animation: hero-rise 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) 0.9s both; }
-  .hero-stats  { animation: hero-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) 1.3s both; }
-
-  /* First-screen entrance for inner pages, in CSS so the content is visible without
-     waiting for JS (Motion's initial={{opacity:0}} shipped the text and the LCP image
-     hidden in the prerendered HTML until hydration). */
+  /* First-screen entrance for inner pages, in CSS so content is visible without JS. */
   @keyframes enter-rise {
     from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: none; }
   }
-  .enter   { animation: enter-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+  .enter   { animation: enter-rise var(--dur-2) var(--ease-out) both; }
   .enter-2 { animation-delay: 0.2s; }
 
-  /* Hero background orbs */
-  @keyframes orb-1 {
-    0%, 100% { transform: scale(1);   opacity: 0.1; }
-    50%       { transform: scale(1.1); opacity: 0.2; }
+  /* ── Reveal on scroll ───────────────────────────────────────────────────────
+     Hidden only once JS has set html.reveal-ready (src/lib/useReveal.ts), so
+     crawlers and no-JS visitors always get the content. Elements already in view
+     when JS starts are marked visible immediately. */
+  html.reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(24px);
   }
-  @keyframes orb-2 {
-    0%, 100% { transform: scale(1);   opacity: 0.1; }
-    50%       { transform: scale(1.2); opacity: 0.15; }
+  [data-reveal] {
+    transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
   }
-  .hero-orb-1 { opacity: 0.1; animation: orb-1 8s ease-in-out 2s infinite both; }
-  .hero-orb-2 { opacity: 0.1; animation: orb-2 10s ease-in-out 4s infinite both; }
-
-  /* Scroll caret bounce */
-  @keyframes scroll-bounce {
-    0%, 100% { transform: translateY(0);    }
-    50%       { transform: translateY(10px); }
-  }
-  .scroll-caret { animation: scroll-bounce 2s ease-in-out infinite; }
-
-  /* Header entrance */
-  @keyframes header-slide {
-    from { transform: translateY(-100%); }
-    to   { transform: translateY(0);     }
-  }
-  .header-slide-in { animation: header-slide 0.5s ease forwards; }
-
-  /* Mobile menu entrance */
-  @keyframes menu-fade-in {
-    from { opacity: 0; transform: translateY(-12px); }
-    to   { opacity: 1; transform: translateY(0);     }
-  }
-  .mobile-menu-enter { animation: menu-fade-in 0.25s ease forwards; }
-
-  /* AI chat panel entrance */
-  @keyframes chat-in {
-    from { opacity: 0; transform: scale(0.92) translateY(16px); }
-    to   { opacity: 1; transform: scale(1)    translateY(0);    }
-  }
-  .chat-panel-enter { animation: chat-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-
-  @keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
-  }
-
-  /* Aceternity UI animations */
-  @keyframes aurora {
-    from { background-position: 50% 50%, 50% 50%; }
-    to { background-position: 350% 50%, 350% 50%; }
-  }
-  .animate-aurora { animation: aurora 60s linear infinite; }
-
-  @keyframes spotlight {
-    0% { opacity: 0; transform: translate(-72%, -62%) scale(0.5); }
-    100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
-  }
-  .animate-spotlight { animation: spotlight 2s ease 0.75s 1 forwards; }
-
-  @keyframes shimmer {
-    from { background-position: 0 0; }
-    to { background-position: -200% 0; }
-  }
-  .animate-shimmer { animation: shimmer 2s linear infinite; }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 4s ease-in-out infinite;
-  }
-
-  @keyframes pulse-glow {
-    0%, 100% { opacity: 0.3; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(1.05); }
-  }
-
-  /* Film-grain flicker for the hero reel */
-  @keyframes grain-flicker {
-    0%   { transform: translate(0, 0); }
-    20%  { transform: translate(-6%, 4%); }
-    40%  { transform: translate(4%, -6%); }
-    60%  { transform: translate(-4%, 6%); }
-    80%  { transform: translate(6%, -4%); }
-    100% { transform: translate(0, 0); }
-  }
-  .grain-flicker { animation: grain-flicker 0.6s steps(3) infinite; }
   @media (prefers-reduced-motion: reduce) {
-    .grain-flicker { animation: none; }
+    html.reveal-ready [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
   }
-}
 
-/* HeroReel letterbox bars. The prerendered HTML has no JS-computed heights, so the
-   initial 2.39:1 letterbox comes from CSS; once running, HeroReel writes inline
-   heights each frame (which win over this rule). Mobile and reduced-motion get none. */
-.reel-bar { height: 0; }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .reel-bar { height: max(0px, calc((100vh - 100vw / 2.39) / 2)); }
+  /* ── Prism poster light sweep (static fallback for the Phase 7 3D hero) ─── */
+  @keyframes prism-sweep {
+    0%   { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+    25%  { opacity: 1; }
+    60%  { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+    100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+  }
+  .prism-sweep { animation: prism-sweep 6s var(--ease-in-out) 1.2s infinite; }
+  @keyframes beam-draw {
+    from { stroke-dashoffset: var(--len, 600); }
+    to   { stroke-dashoffset: 0; }
+  }
+  .beam-draw { stroke-dasharray: var(--len, 600); animation: beam-draw 1.4s var(--ease-out) both; }
+
+  /* Header / menu / chat entrances */
+  @keyframes header-slide { from { transform: translateY(-100%); } to { transform: none; } }
+  .header-slide-in { animation: header-slide var(--dur-2) var(--ease-out) forwards; }
+  @keyframes menu-fade-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+  .mobile-menu-enter { animation: menu-fade-in 0.3s var(--ease-out) forwards; }
+  @keyframes chat-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .chat-panel-enter { animation: chat-in var(--dur-1) var(--ease-out) forwards; }
 }

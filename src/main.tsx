@@ -2,6 +2,11 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
+// Self-hosted fonts (OFL). Each package ships unicode-range subsets, so the
+// browser only downloads the latin files a page actually uses.
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import './index.css';
 import { reportWebVitals } from './lib/webVitals';
 import { lenis } from './lib/lenisInstance';

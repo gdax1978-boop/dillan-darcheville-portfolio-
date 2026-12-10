@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import NotFoundPage from './pages/NotFoundPage';
+import { useReveal } from './lib/useReveal';
 
 const loadCaseStudy = () => import('./pages/CaseStudy');
 const loadBlogPost  = () => import('./pages/BlogPost');
@@ -15,7 +16,6 @@ const TermsOfService  = lazy(() => import('./pages/TermsOfService'));
 const PrivacyPolicy   = lazy(() => import('./pages/PrivacyPolicy'));
 const AIChatWidget  = lazy(() => import('./components/AIChatWidget'));
 const ScrollProgress = lazy(() => import('./components/ScrollProgress'));
-const CursorGlow    = lazy(() => import('./components/CursorGlow'));
 
 /**
  * Renders nothing on the server and during hydration, then mounts its children.
@@ -35,6 +35,8 @@ function ClientOnly({ children }: { children: ReactNode }) {
  * prerendered HTML; entry-server.tsx wraps it in <StaticRouter> at build time.
  */
 export default function App() {
+  useReveal();
+
   // Fetch the detail-page chunks once the home page has settled, so tapping a
   // case-study or blog link swaps the page immediately instead of leaving the
   // old page on screen while the chunk downloads.
@@ -52,15 +54,14 @@ export default function App() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#00F0FF] focus:text-black focus:rounded-full focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-accent-ink focus:rounded-full focus:text-sm focus:font-semibold"
       >
         Skip to main content
       </a>
       <ClientOnly>
         <ScrollProgress />
-        <CursorGlow />
       </ClientOnly>
-      <div className="grain min-h-screen font-sans selection:bg-accent selection:text-black flex flex-col">
+      <div className="grain min-h-screen font-sans flex flex-col">
         <Header />
         {/* Each page renders its own <main>; this wrapper is only the skip-link target
             (a <main> inside a <main> is invalid). */}

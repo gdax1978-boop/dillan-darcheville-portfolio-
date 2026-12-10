@@ -9,7 +9,8 @@ export const lenis: Lenis =
     : new Lenis({
         duration: 1.2,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
+        // Smooth scrolling is motion: off entirely for prefers-reduced-motion.
+        smoothWheel: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         touchMultiplier: 2,
       });
 
