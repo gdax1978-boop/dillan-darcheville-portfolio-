@@ -42,7 +42,7 @@ export default function CaseStudy() {
   return (
     <main className="min-h-screen pt-32 pb-20 bg-base text-ink">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-ink-2 mb-6 font-medium uppercase tracking-widest">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-ink-2 mb-6 font-medium uppercase tracking-widest">
           <Link to="/" className="hover:text-accent transition-colors">Home</Link>
           <span>/</span>
           <Link to="/work" className="hover:text-accent transition-colors">Work</Link>
@@ -82,11 +82,23 @@ export default function CaseStudy() {
         </div>
       </div>
 
-      <div
-        className="enter enter-2 w-full h-[60vh] md:h-[80vh] mb-20"
-      >
-        <img src={caseStudy.image} alt={`${caseStudy.title}, Canvex Studio project`} className="w-full h-full object-cover" loading="eager" decoding="async" />
-      </div>
+      {/* Never cropped. Phones get a screenshot of the live site as a phone shows
+          it, framed like a device; wider screens get the full 16:10 image. */}
+      <figure className="enter enter-2 max-w-7xl mx-auto px-6 md:px-12 mb-20">
+        <div className="case-shot">
+          <picture>
+            <source media="(max-width: 767px)" srcSet={caseStudy.mobileImage} width={1080} height={2160} />
+            <img
+              src={caseStudy.image}
+              alt={`${caseStudy.title} website, as designed and built by Canvex Studio`}
+              width={1600}
+              height={1000}
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+        </div>
+      </figure>
 
       <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-20 relative z-10">
         <section>

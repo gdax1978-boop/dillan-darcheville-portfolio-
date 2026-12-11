@@ -501,3 +501,19 @@ html.reveal-ready .project-card:not(.is-visible) .project-media img { transform:
   mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 86%, transparent);
 }
 .hero-poster-m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 47%; }
+
+/* Case study screenshot: a device frame on phones, a plain framed image above. */
+.case-shot {
+  max-width: 20rem;
+  margin-inline: auto;
+  padding: 0.5rem;
+  border-radius: 2.25rem;
+  background: var(--color-elev-2);
+  border: 1px solid var(--color-line-strong);
+  box-shadow: 0 32px 64px -32px rgb(0 0 0 / 0.8);
+}
+.case-shot img { display: block; width: 100%; height: auto; border-radius: 1.75rem; }
+@media (min-width: 768px) {
+  .case-shot { max-width: none; padding: 0; border-radius: 1.25rem; overflow: hidden; }
+  .case-shot img { border-radius: 0; }
+}

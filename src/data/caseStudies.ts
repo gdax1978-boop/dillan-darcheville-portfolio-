@@ -18,7 +18,10 @@ export interface ProjectData {
   client: string;
   role: string;
   duration: string;
+  /** Desktop image, 1600x1000. */
   image: string;
+  /** Phone screenshot of the live site, 1080x2160, shown whole on small screens. */
+  mobileImage: string;
   overview: string;
   challenge: string;
   solution: string;
@@ -41,6 +44,7 @@ export const projectsData: Record<string, ProjectData> = {
     role: 'Design & Development',
     duration: 'Ongoing',
     image: '/case-nicholas-brooklyn.webp',
+    mobileImage: '/case-nicholas-brooklyn-mobile.webp',
     overview:
       'Nicholas Brooklyn is a Black-owned wellness apothecary that has operated in Brooklyn since 1974, now run by the founder’s daughter. The catalogue runs to hundreds of products across oils, botanicals, and body care, and the previous site could not keep up. It needed a storefront that could carry a 50-year-old brand’s history and still handle a catalogue that size without a punishing build.',
     challenge:
@@ -71,6 +75,7 @@ export const projectsData: Record<string, ProjectData> = {
     role: 'Design & Development',
     duration: '3 Weeks',
     image: '/case-life-architect.webp',
+    mobileImage: '/case-life-architect-advisors-360-mobile.webp',
     overview:
       'Life Architect Advisors 360 is a fiduciary retirement-planning firm in Cherry Hill, New Jersey. They needed a site that reads as trustworthy to a pre-retiree audience, holds up to compliance scrutiny, and ranks in local search, without a backend to babysit.',
     challenge:
@@ -100,6 +105,7 @@ export const projectsData: Record<string, ProjectData> = {
     role: 'Design & Development',
     duration: '2 Weeks',
     image: '/case-game-changers-gear.webp',
+    mobileImage: '/case-game-changers-gear-mobile.webp',
     overview:
       'Game Changers Gear sells custom baseball and softball uniforms to teams at every level, from pro and college down to rec league. They needed an online presence that could present the product range, take detailed team orders, and collect a deposit, without a hosted commerce subscription or a framework build to maintain.',
     challenge:
@@ -130,6 +136,7 @@ export const projectsData: Record<string, ProjectData> = {
     role: 'Design & Development',
     duration: 'Ongoing',
     image: '/case-the-coochie-coach.webp',
+    mobileImage: '/case-the-coochie-coach-mobile.webp',
     overview:
       'The Coochie Coach is a New York coaching and mentorship brand, founded in 2020 and led by a doula, for women over 35 who are ready to birth their babies, books and brands. The business sells four distinct offers, from a 45-minute call to a private VIP day, and needed a site that turns social media and referral traffic into booked, paid sessions.',
     challenge:
@@ -157,6 +164,7 @@ export const projectsData: Record<string, ProjectData> = {
     role: 'Design & Development',
     duration: 'Ongoing',
     image: '/case-yogisha.webp',
+    mobileImage: '/case-yogisha-mobile.webp',
     overview:
       'Yogisha is a holistic wellness practice in New York offering yoga, guided meditation, breathwork, Pranic Healing, NLP coaching, autism advocacy coaching and retreats, mostly online. The practice needed one site that could present very different offers clearly, take payment for session packages and book consultations without back-and-forth email.',
     challenge:
