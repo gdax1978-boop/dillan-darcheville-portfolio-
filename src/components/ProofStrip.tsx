@@ -22,8 +22,8 @@ export default function ProofStrip() {
       <div className="lg:col-span-4">
         <h3 id="proof-title" className="t-h3 mb-3">Measured, not claimed.</h3>
         <p className="text-ink-2 text-[0.9375rem] max-w-sm">
-          This site, tested with Google Lighthouse on mobile ({MEASURED}). Run it yourself;
-          scores move a point or two between runs.
+          This site, scored by Google&rsquo;s own free speed and quality test (Lighthouse) on a phone, {MEASURED}.
+          Run it yourself; scores move a point or two between runs.
         </p>
       </div>
       <dl className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-6">

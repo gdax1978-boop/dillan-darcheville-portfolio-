@@ -16,12 +16,12 @@ const STEPS = [
   },
   {
     name: 'Build',
-    body: 'A custom build on React or Astro, tuned for speed, accessibility and security, on hosting that deploys from version control.',
+    body: 'Your site, built by hand for speed, security and ease of use on every device, on safe hosting where every update can be undone.',
     out: 'A fast, secure site',
   },
   {
     name: 'Get found',
-    body: 'SEO, AEO and GEO set up from launch day: structured data, answer-first content, llms.txt and Search Console, so Google and AI assistants can read you.',
+    body: 'Search and AI visibility set up from launch day: clear answers, labels Google understands, and a guide for ChatGPT and other AI tools, so they can find and recommend you.',
     out: 'Visible on day one',
   },
 ];

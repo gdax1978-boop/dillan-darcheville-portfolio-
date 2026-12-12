@@ -82,9 +82,9 @@ export default function Hero() {
 
           {/* Trust line: only facts anyone can check. */}
           <ul className="hero-fade hero-fade-3 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-ink-3">
-            <li>Founder-led</li>
-            <li>React, Astro &amp; Cloudflare</li>
-            <li>Lighthouse SEO 100 on this site</li>
+            <li>You work directly with the founder</li>
+            <li>Fast, secure and built to last</li>
+            <li>Scores 100/100 on Google&rsquo;s own SEO check</li>
           </ul>
         </div>
 

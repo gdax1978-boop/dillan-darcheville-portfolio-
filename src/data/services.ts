@@ -22,7 +22,7 @@ export const SERVICES: Service[] = [
     name: 'Design & Build',
     fullName: 'Website Design & Development',
     outcome: 'A site that earns trust in seconds and converts the visitors it gets.',
-    deliverables: ['Strategy & creative direction', 'UI design system', 'Custom build on React or Astro', 'Performance & security hardening'],
+    deliverables: ['Strategy & creative direction', 'A consistent look across every page', 'Custom-built, no templates', 'Fast loading and secure'],
     beam: '#CFFAFE',
   },
   {
@@ -30,7 +30,7 @@ export const SERVICES: Service[] = [
     name: 'SEO',
     fullName: 'Search Engine Optimization (SEO)',
     outcome: 'Rank for the searches that bring in revenue, not vanity traffic.',
-    deliverables: ['Technical SEO', 'On-page & content architecture', 'Local SEO', 'Core Web Vitals'],
+    deliverables: ['Search set-up Google can read', 'Pages organised around what people search', 'Showing up in local searches', 'Pages that load fast on phones'],
     beam: '#6EE7F9',
   },
   {
@@ -38,7 +38,7 @@ export const SERVICES: Service[] = [
     name: 'AEO',
     fullName: 'Answer Engine Optimization (AEO)',
     outcome: 'Become the answer in snippets, People Also Ask and AI Overviews.',
-    deliverables: ['Question-led content structure', 'Answer-first copy', 'FAQ & how-to formatting', 'Entity-rich schema'],
+    deliverables: ['Pages built around real customer questions', 'Clear answers placed first', 'FAQs and how-to guides', 'Labels that tell Google who you are'],
     beam: '#38BDF8',
   },
   {
@@ -46,7 +46,7 @@ export const SERVICES: Service[] = [
     name: 'GEO',
     fullName: 'Generative Engine Optimization (GEO)',
     outcome: 'Get named and cited when buyers ask ChatGPT, Perplexity or Gemini for a recommendation.',
-    deliverables: ['Entity consistency across the web', 'llms.txt & AI crawler policy', 'Quotable facts & clear authorship', 'AI visibility tracking'],
+    deliverables: ['The same business details everywhere online', 'A guide file for ChatGPT and other AI tools', 'Clear facts they can quote, with your name on them', 'Tracking when AI mentions you'],
     beam: '#8B9CFF',
   },
 ];

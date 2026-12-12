@@ -12,19 +12,19 @@ const TIERS = [
     name: 'Focused site',
     price: 'From $1,500',
     fit: 'A landing page or portfolio site for a person, a launch or a single offer.',
-    includes: ['Custom design, no templates', 'Technical SEO & structured data', 'Answer-first FAQ for AEO', 'llms.txt & AI crawler setup'],
+    includes: ['Custom design, no templates', 'Search set-up so Google understands every page', 'A FAQ that answers your customers\' questions', 'Set up so ChatGPT and other AI tools can find you'],
   },
   {
     name: 'Brand & web build',
     price: '$3,500–$10,000+',
     fit: 'A full site for an established business that needs to win search and earn trust.',
-    includes: ['Strategy & creative direction', 'UI design system', 'SEO, AEO & GEO across every page', 'Local SEO where it applies'],
+    includes: ['Strategy & creative direction', 'One consistent look across every page', 'Search and AI visibility on every page', 'Local search set-up where it applies'],
   },
   {
     name: 'E-commerce',
     price: 'From $3,500',
-    fit: "A storefront built for speed and search, on Shopify's API or a lighter stack.",
-    includes: ['Product & collection page structure', 'Product schema for rich results', 'Mobile-first product pages', 'Catalogue-scale performance'],
+    fit: "An online store built for speed and search, on Shopify or a lighter custom set-up.",
+    includes: ['Easy-to-browse product and collection pages', 'Prices and ratings showing in Google results', 'Product pages designed for phones first', 'Stays fast as your catalogue grows'],
   },
 ];
 

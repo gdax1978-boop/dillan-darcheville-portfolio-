@@ -46,7 +46,8 @@ export default function About() {
             </p>
           </div>
 
-          <h3 className="text-sm text-ink-3 mb-4">Built with</h3>
+          <h3 className="text-sm text-ink-3 mb-1">The tools behind the work</h3>
+          <p className="text-sm text-ink-3 mb-4 max-w-md">Modern, proven tools that keep sites fast, secure and easy to update.</p>
           <ul className="flex flex-wrap gap-2">
             {STACK.map((tool) => (
               <li key={tool} className="px-4 py-2 rounded-full border border-line text-sm text-ink-2">{tool}</li>
