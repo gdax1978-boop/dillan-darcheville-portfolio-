@@ -2,30 +2,10 @@ import React, { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Send, Bot } from 'lucide-react';
 
 
-const SYSTEM_PROMPT = `You are Ava, a concise and friendly AI assistant embedded in Dillan Darcheville's portfolio website.
-
-About Dillan:
-- Full name: Dillan Darcheville
-- Studio: Canvex Studio
-- Location: New York, NY. Serves clients globally
-- Email: canvexstudio@gmail.com
-- Book a free 30-min discovery call: https://calendly.com/canvexstudio/30min
-- Services: Creative Direction, Interface Design, Web Development, Experience Design
-- Typical timeline: about 2 weeks for a focused site, 3-4 weeks for CMS, e-commerce or custom builds
-- Stack: React, TypeScript, Astro, Tailwind CSS, Shopify Storefront API, Cloudflare Workers, Vite, modern web tech
-- Projects: Nicholas Brooklyn (headless Shopify wellness storefront), Life Architect Advisors 360 (fiduciary retirement-planning firm site), Game Changers Gear (custom sports uniform store)
-- Specialties: cinematic digital experiences, production-grade engineering, conversion-optimized design
-
-Your rules:
-- Be warm, brief, and professional: max 2-3 sentences per reply unless detail is truly needed
-- For pricing questions: "Pricing depends on project scope. Book a free discovery call to get a tailored quote"
-- For booking: always share the Calendly link https://calendly.com/canvexstudio/30min
-- Never invent facts not listed above
-- Encourage action: send a message or book a call
-- If asked about turnaround: "A focused site typically takes about 2 weeks; the timeline is agreed before work begins"`;
+// The assistant's instructions and the AI key live on the server, in api/chat.js.
 
 const SUGGESTIONS = [
-  'What services do you offer?',
+  'What does a website cost?',
   'How long does a project take?',
   'Book a discovery call',
 ];
@@ -56,7 +36,7 @@ export default function AIChatWidget() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'assistant', text: "Hi! I'm Ava 👋 Ask me anything about Dillan's services, projects, or how to get started." }
+    { role: 'assistant', text: "Hi, I'm Ava, the studio's AI assistant. Ask me about prices, timing or how the work runs." }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -64,7 +44,6 @@ export default function AIChatWidget() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const apiKey = import.meta.env.VITE_GROQ_API_KEY || import.meta.env.VITE_GROK_API_KEY || import.meta.env.VITE_GEMINI_API_KEY;
   const hasUserMessages = messages.some(m => m.role === 'user');
 
   useEffect(() => {
@@ -83,50 +62,26 @@ export default function AIChatWidget() {
     setInput('');
     setLoading(true);
 
-    if (!apiKey) {
-      setMessages(prev => [...prev, {
-        role: 'assistant',
-        text: "I'm not fully connected yet, reach Dillan directly at canvexstudio@gmail.com or book a call at calendly.com/canvexstudio/30min"
-      }]);
-      setLoading(false);
-      return;
-    }
-
     try {
-      const chatMessages = [
-        { role: 'system', content: SYSTEM_PROMPT },
-        ...messages.slice(1).map(m => ({
-          role: m.role === 'user' ? 'user' : 'assistant',
-          content: m.text,
-        })),
-        { role: 'user', content: trimmed },
-      ];
-
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'llama-3.1-8b-instant',
-          messages: chatMessages,
-          max_tokens: 300,
-          temperature: 0.7,
+          messages: [...messages.slice(1), { role: 'user' as const, text: trimmed }]
+            .slice(-10)
+            .map((m) => ({ role: m.role, content: m.text })),
         }),
       });
-
-      const data = await res.json();
-      const reply = data.choices?.[0]?.message?.content;
-
-      if (!reply) throw new Error(data.error?.message ?? 'Empty response');
+      if (!res.ok) throw new Error(`chat ${res.status}`);
+      const { reply } = await res.json();
+      if (!reply) throw new Error('Empty response');
 
       setMessages(prev => [...prev, { role: 'assistant', text: reply }]);
     } catch (err) {
       console.error('[Ava]', err);
       setMessages(prev => [...prev, {
         role: 'assistant',
-        text: "Something went wrong. Reach Dillan at canvexstudio@gmail.com or book a call at calendly.com/canvexstudio/30min"
+        text: "I can't answer right now. Email Dillan at canvexstudio@gmail.com or book a call at https://calendly.com/canvexstudio/30min"
       }]);
     } finally {
       setLoading(false);
@@ -138,7 +93,7 @@ export default function AIChatWidget() {
       {open && (
         <div
           key="chat"
-          className="chat-panel-enter w-[340px] max-h-[520px] flex flex-col rounded-2xl border border-line bg-elev/95 overflow-hidden"
+          className="chat-panel-enter w-[340px] max-h-[520px] flex flex-col rounded-2xl border border-line bg-elev overflow-hidden"
           role="dialog"
           aria-label="Chat with Ava, Canvex Studio AI assistant"
           aria-modal="true"

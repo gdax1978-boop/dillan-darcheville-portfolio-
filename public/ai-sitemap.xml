@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AI Sitemap for Canvex Studio, https://www.canvexstudio.com | Last updated: 2026-12-10 -->
+<!-- AI Sitemap for Canvex Studio, https://www.canvexstudio.com | Last updated: 2026-12-27 -->
 <ai-sitemap>
   <entity type="Organization">
     <name>Canvex Studio</name>
@@ -11,14 +11,22 @@
     <description>Independent web studio in New York: website design and development, SEO, AEO and GEO in one build.</description>
   </entity>
   <pages>
-    <page priority="1.0"><url>https://www.canvexstudio.com/</url><title>Dillan Darcheville, Web Designer and Developer, New York</title></page>
-    <page priority="0.9"><url>https://www.canvexstudio.com/blog</url><title>The Journal, Design and Development Insights</title></page>
+    <page priority="1.0"><url>https://www.canvexstudio.com/</url><title>Canvex Studio: Web Design, SEO, AEO and GEO in New York</title></page>
+    <page priority="0.9"><url>https://www.canvexstudio.com/services/web-design</url><title>Web design service</title></page>
+    <page priority="0.9"><url>https://www.canvexstudio.com/services/seo</url><title>SEO service</title></page>
+    <page priority="0.9"><url>https://www.canvexstudio.com/services/aeo</url><title>AEO service</title></page>
+    <page priority="0.9"><url>https://www.canvexstudio.com/services/geo</url><title>GEO service</title></page>
+    <page priority="0.9"><url>https://www.canvexstudio.com/work</url><title>Work: All Client Projects</title></page>
     <page priority="0.9"><url>https://www.canvexstudio.com/case-study/nicholas-brooklyn</url><title>Nicholas Brooklyn Case Study</title></page>
     <page priority="0.9"><url>https://www.canvexstudio.com/case-study/life-architect-advisors-360</url><title>Life Architect Advisors 360 Case Study</title></page>
     <page priority="0.9"><url>https://www.canvexstudio.com/case-study/game-changers-gear</url><title>Game Changers Gear Case Study</title></page>
     <page priority="0.9"><url>https://www.canvexstudio.com/case-study/the-coochie-coach</url><title>The Coochie Coach Case Study</title></page>
     <page priority="0.9"><url>https://www.canvexstudio.com/case-study/yogisha</url><title>Yogisha Case Study</title></page>
-    <page priority="0.9"><url>https://www.canvexstudio.com/work</url><title>Work: All Client Projects</title></page>
+    <page priority="0.9"><url>https://www.canvexstudio.com/blog</url><title>Journal</title></page>
+    <page priority="0.9"><url>https://www.canvexstudio.com/free-audit</url><title>Free Website and AI Visibility Audit</title></page>
+    <page priority="0.8"><url>https://www.canvexstudio.com/blog/seo-aeo-geo-difference</url><title>SEO, AEO and GEO: what each one does, and which you need first</title></page>
+    <page priority="0.8"><url>https://www.canvexstudio.com/blog/can-chatgpt-read-your-website</url><title>Can ChatGPT read your website? Check in five minutes</title></page>
+    <page priority="0.8"><url>https://www.canvexstudio.com/blog/what-a-small-business-website-costs</url><title>What a small business website costs, and what moves the price</title></page>
     <page priority="0.8"><url>https://www.canvexstudio.com/blog/glassmorphism-in-ui-design</url><title>The Future of Glassmorphism in UI Design</title></page>
     <page priority="0.8"><url>https://www.canvexstudio.com/blog/micro-interactions-with-framer-motion</url><title>Engineering Micro-Interactions with Framer Motion</title></page>
     <page priority="0.8"><url>https://www.canvexstudio.com/blog/typography-in-minimalist-portfolios</url><title>Typography in Minimalist Portfolios</title></page>

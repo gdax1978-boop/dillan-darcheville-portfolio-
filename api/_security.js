@@ -14,7 +14,7 @@ const UA = 'Mozilla/5.0 (compatible; CanvexAudit/2.0; +https://www.canvexstudio.
 
 /* ─────────────────────────────  fetch helpers  ───────────────────────────── */
 
-async function timedFetch(url, opts, ms) {
+export async function timedFetch(url, opts, ms) {
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), ms);
   try {

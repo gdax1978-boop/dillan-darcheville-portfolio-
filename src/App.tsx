@@ -13,10 +13,12 @@ const CaseStudy     = lazy(loadCaseStudy);
 const BlogPost      = lazy(loadBlogPost);
 const BlogIndex     = lazy(() => import('./pages/BlogIndex'));
 const Work          = lazy(() => import('./pages/Work'));
+const ServicePage   = lazy(() => import('./pages/ServicePage'));
 const FreeAudit       = lazy(() => import('./pages/FreeAudit'));
 const TermsOfService  = lazy(() => import('./pages/TermsOfService'));
 const PrivacyPolicy   = lazy(() => import('./pages/PrivacyPolicy'));
 const AIChatWidget  = lazy(() => import('./components/AIChatWidget'));
+const FloatingCTA   = lazy(() => import('./components/FloatingCTA'));
 const ScrollProgress = lazy(() => import('./components/ScrollProgress'));
 
 /**
@@ -44,13 +46,21 @@ export default function App() {
   // case-study or blog link swaps the page immediately instead of leaving the
   // old page on screen while the chunk downloads.
   useEffect(() => {
+    let idle = 0;
+    let timer = 0;
     const warm = () => { loadCaseStudy(); loadBlogPost(); };
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(warm, { timeout: 4000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const t = setTimeout(warm, 2000);
-    return () => clearTimeout(t);
+    // Not before `load`: on a slow phone this would compete with the hero image.
+    const queue = () => {
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(warm, { timeout: 4000 });
+      else timer = setTimeout(warm, 2000) as unknown as number;
+    };
+    if (document.readyState === 'complete') queue();
+    else window.addEventListener('load', queue, { once: true });
+    return () => {
+      window.removeEventListener('load', queue);
+      if (idle) window.cancelIdleCallback(idle);
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
@@ -73,6 +83,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/work" element={<Work />} />
+              <Route path="/services/:slug" element={<ServicePage />} />
               <Route path="/case-study/:id" element={<CaseStudy />} />
               <Route path="/blog" element={<BlogIndex />} />
               <Route path="/blog/:id" element={<BlogPost />} />
@@ -85,6 +96,7 @@ export default function App() {
         </div>
         <Footer />
         <ClientOnly>
+          <FloatingCTA />
           <AIChatWidget />
         </ClientOnly>
       </div>

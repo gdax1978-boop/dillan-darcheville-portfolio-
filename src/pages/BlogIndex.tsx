@@ -1,146 +1,67 @@
 import { useEffect } from 'react';
-import { scrollToTopInstant } from '../lib/lenisInstance';
-import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Breadcrumb from '../components/Breadcrumb';
+import { sortedPosts } from '../data/posts';
+import { blogIndexSchemas } from '../data/schemas';
+import { scrollToTopInstant } from '../lib/lenisInstance';
+import { readTime } from '../lib/readTime';
 import { useSEO } from '../lib/useSEO';
-import { POSTS as ALL_POSTS } from '../data/posts';
 
-// Card data derived from the canonical post list so titles, dates, and URLs
-// can never drift from src/data/posts.ts.
-const POSTS = Object.values(ALL_POSTS).map((p) => ({
-  slug: p.slug,
-  title: p.title,
-  date: p.date,
-  category: p.category,
-  readTime: p.readTime,
-  image: p.image.replace('w=2000', 'w=800'),
-}));
+const POSTS = sortedPosts();
+const FOR_OWNERS = new Set(['Visibility', 'Planning']);
 
+/** Title and description must match src/data/staticPages.ts. */
 export default function BlogIndex() {
-  const schemas = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.canvexstudio.com/' },
-        { '@type': 'ListItem', position: 2, name: 'Journal', item: 'https://www.canvexstudio.com/blog' },
-      ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Blog',
-      '@id': 'https://www.canvexstudio.com/blog',
-      name: 'The Journal, Canvex Studio',
-      description: 'Design and development insights by Dillan Darcheville. Topics include UI design, web engineering, typography, motion design, and creative direction.',
-      url: 'https://www.canvexstudio.com/blog',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Canvex Studio',
-        url: 'https://www.canvexstudio.com',
-        logo: { '@type': 'ImageObject', url: 'https://www.canvexstudio.com/dillan-profile.webp' },
-      },
-      author: {
-        '@type': 'Person',
-        name: 'Dillan Darcheville',
-        url: 'https://www.canvexstudio.com/',
-        jobTitle: 'Web Designer & Developer',
-        address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
-      },
-      blogPost: POSTS.map(p => ({
-        '@type': 'BlogPosting',
-        headline: p.title,
-        url: `https://www.canvexstudio.com/blog/${p.slug}`,
-        image: p.image,
-        articleSection: p.category,
-        timeRequired: p.readTime,
-        author: { '@type': 'Person', name: 'Dillan Darcheville' },
-      })),
-    },
-  ];
-
+  useEffect(() => { scrollToTopInstant(); }, []);
   useSEO(
-    'The Journal | Design & Development Insights, Canvex Studio',
-    'Web design and development insights by Dillan Darcheville of Canvex Studio, New York. Deep dives on UI design, React engineering, and creative direction.',
+    'Journal: Websites, Search & AI Visibility | Canvex Studio',
+    'Plain-English writing on websites, search and AI visibility for business owners, plus design and engineering notes, by Dillan Darcheville of Canvex Studio.',
     '/blog',
-    schemas
+    blogIndexSchemas(POSTS)
   );
-  useEffect(() => {
-    scrollToTopInstant();
-    const preload = document.createElement('link');
-    preload.rel = 'preload';
-    preload.as = 'image';
-    preload.href = POSTS[0].image;
-    preload.setAttribute('fetchpriority', 'high');
-    document.head.appendChild(preload);
-    return () => { document.head.removeChild(preload); };
-  }, []);
 
+  const [first, ...rest] = POSTS;
+  const groups = [
+    { title: 'For business owners', posts: rest.filter((p) => FOR_OWNERS.has(p.category)) },
+    { title: 'Design notes', posts: rest.filter((p) => !FOR_OWNERS.has(p.category)) },
+  ];
   return (
-    <main className="min-h-screen pt-32 pb-20 bg-base text-ink relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full relative z-10">
-
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-ink-2 mb-8 font-medium uppercase tracking-widest">
-          <Link to="/" className="hover:text-accent transition-colors">Home</Link>
-          <span>/</span>
-          <span className="text-ink-2">Journal</span>
-        </nav>
-
-        <div className="max-w-3xl mb-20">
-          <h1
-            className="enter text-5xl md:text-8xl font-display font-[560] tracking-[-0.035em] mb-8 text-ink"
-          >
-            THE <br /> JOURNAL.
-          </h1>
-          <p
-            className="enter enter-2 text-ink-2 text-xl leading-relaxed"
-          >
-            Thoughts, technical deep dives, and reflections on design, engineering, and the digital landscape.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {POSTS.map((post, index) => (
-            <motion.div
-              key={post.slug}
-              initial={{ y: 20 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 0 }}
-              transition={{ delay: index * 0.1 }}
-              className="group block cursor-pointer rounded-2xl overflow-hidden border border-line hover:border-accent/50 transition-all duration-300 bg-elev"
-            >
-              <Link to={`/blog/${post.slug}`}>
-                <div className="h-48 overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    width={800}
-                    height={450}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    fetchPriority={index === 0 ? 'high' : 'auto'}
-                    srcSet={`${post.image.replace('w=800', 'w=400')} 400w, ${post.image} 800w`}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase tracking-widest text-accent">
-                    <span>{post.category}</span>
-                    <span className="text-ink-3">{post.readTime}</span>
-                  </div>
-                  <h2 className="text-xl font-display font-[560] mb-4 text-ink group-hover:text-accent transition-all leading-tight">{post.title}</h2>
-                  <div className="flex items-center justify-between">
-                    <span className="text-ink-3 text-sm">{post.date}</span>
-                    <ArrowUpRight className="w-5 h-5 text-accent opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300" />
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+    <main className="max-w-7xl mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-24 md:pb-32">
+      <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Journal' }]} />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-16 md:mb-24 enter">
+        <h1 className="t-h1 lg:col-span-7">Journal</h1>
+        <p className="t-lead lg:col-span-5">
+          Plain answers about websites, search and AI for people who run a business, and notes on
+          design and code for people who build them.
+        </p>
       </div>
+
+      <article className="group relative on-paper rounded-xl p-8 md:p-12 lg:p-16 mb-6 enter enter-2">
+        <p className="text-sm text-paper-ink-2 mb-6">{first.category} · {first.date} · {readTime(first)}</p>
+        <h2 className="t-h2 max-w-4xl mb-5">
+          <Link to={`/blog/${first.slug}`} className="after:absolute after:inset-0 after:content-['']">{first.title}</Link>
+        </h2>
+        <p className="t-lead max-w-2xl">{first.description}</p>
+      </article>
+
+      {groups.map((group) => (
+      <section key={group.title} className="mt-16 md:mt-20">
+      <h2 className="t-h3 pb-6 border-b border-line-strong">{group.title}</h2>
+      <ol>
+        {group.posts.map((post) => (
+          <li key={post.slug} className="border-b border-line">
+            <article className="group relative grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-3 py-9 md:py-11">
+              <p className="lg:col-span-3 text-sm text-ink-3 lg:pt-1.5">{post.category}<span className="lg:hidden"> · </span><br className="hidden lg:block" />{post.date} · {readTime(post)}</p>
+              <h3 className="lg:col-span-5 t-h3 text-balance">
+                <Link to={`/blog/${post.slug}`} className="group-hover:text-accent transition-colors after:absolute after:inset-0 after:content-['']">{post.title}</Link>
+              </h3>
+              <p className="lg:col-span-4 text-[0.9375rem] text-ink-2">{post.description}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+      </section>
+      ))}
     </main>
   );
 }
-

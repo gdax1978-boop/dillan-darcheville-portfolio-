@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { OG_IMAGE } from '../data/site';
 
 /** Matches the <meta name="robots"> baked into index.html. */
 const DEFAULT_ROBOTS =
@@ -39,13 +40,14 @@ export function useSEO(
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
 
-    if (ogImage) {
-      setMeta('meta[property="og:image"]', ogImage);
-      setMeta('meta[property="og:image:alt"]', title);
-      setMeta('meta[name="twitter:image"]', ogImage);
-      setMeta('meta[name="twitter:image:alt"]', title);
-      setMeta('meta[name="twitter:card"]', 'summary_large_image');
-    }
+    // Always set, so a case study's image does not stay behind on the next page.
+    const image = ogImage ?? OG_IMAGE;
+    setMeta('meta[property="og:image"]', image);
+    setMeta('meta[property="og:image:width"]', '1200');
+    setMeta('meta[property="og:image:height"]', '630');
+    setMeta('meta[property="og:image:alt"]', title);
+    setMeta('meta[name="twitter:image"]', image);
+    setMeta('meta[name="twitter:image:alt"]', title);
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {

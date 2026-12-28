@@ -16,19 +16,19 @@ const STEPS = [
   },
   {
     name: 'Build',
-    body: 'A custom build on React or Astro, tuned for speed, accessibility and security, on hosting that deploys from version control.',
+    body: 'Your site, built by hand for speed, security and ease of use on every device, on safe hosting where every update can be undone.',
     out: 'A fast, secure site',
   },
   {
     name: 'Get found',
-    body: 'SEO, AEO and GEO set up from launch day: structured data, answer-first content, llms.txt and Search Console, so Google and AI assistants can read you.',
-    out: 'Visible on day one',
+    body: 'Search and AI setup goes live with the site: clear answers to customers\u2019 questions, labels Google understands and pages AI assistants can read. Rankings take months; the groundwork is there from launch.',
+    out: 'Ready for Google & AI',
   },
 ];
 
 export default function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="py-24 md:py-36 border-t border-line">
+    <section id="process" aria-labelledby="process-title" className="py-24 md:py-28 border-t border-line">
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">

@@ -16,7 +16,7 @@ export interface FAQ {
 export const HOME_FAQS: FAQ[] = [
   {
     q: 'How much does a web design project cost?',
-    a: 'Projects start at $1,500 for a focused landing page or portfolio site, and full brand and web builds range from $3,500 to $10,000 or more. E-commerce builds start at $3,500. The exact figure depends on scope, which is set on a free 30-minute discovery call before any commitment.',
+    a: 'Projects start at $1,500 for a focused landing page or portfolio site, and full brand and web builds range from $3,500 to $10,000 or more. E-commerce builds start at $3,500. The exact figure depends on scope, which is set on a free 30-minute call before any commitment.',
   },
   {
     q: 'How long does a web design and development project take?',
@@ -32,11 +32,19 @@ export const HOME_FAQS: FAQ[] = [
   },
   {
     q: 'What industries do you design for?',
-    a: 'Recent work covers e-commerce, wellness, coaching, financial services and sports: a headless Shopify wellness storefront (Nicholas Brooklyn), a fiduciary retirement-planning firm (Life Architect Advisors 360), a doula-led coaching brand (The Coochie Coach), a holistic wellness practice (Yogisha) and a custom sports uniform store (Game Changers Gear).',
+    a: 'Recent work covers e-commerce, wellness, coaching, financial services and sports: a Shopify store for a wellness apothecary (Nicholas Brooklyn), a fiduciary retirement-planning firm (Life Architect Advisors 360), a doula-led coaching brand (The Coochie Coach), a holistic wellness practice (Yogisha) and a custom sports uniform store (Game Changers Gear).',
   },
   {
     q: 'What technologies do you use to build websites?',
-    a: 'Mainly React, TypeScript, Astro, Tailwind CSS, Framer Motion, GSAP and Vite. E-commerce builds use the Shopify Storefront API and headless stacks, deployed on Cloudflare Workers, Vercel or Netlify.',
+    a: 'Sites are written by hand in modern tools, mainly React and Astro, instead of a page builder. Online stores run on Shopify or a lighter custom setup. You don\u2019t need to know any of it.',
+  },
+  {
+    q: 'Do I own the website when it is finished?',
+    a: 'Yes. Once the project is paid in full, you own the final deliverables, as set out in your project agreement.',
+  },
+  {
+    q: 'How do payments work?',
+    a: 'A deposit is required before work begins, and the balance is due when the project is complete, unless your agreement says otherwise. The price is quoted in writing first.',
   },
   {
     q: 'Can you redesign an existing website?',
@@ -44,10 +52,10 @@ export const HOME_FAQS: FAQ[] = [
   },
   {
     q: 'What makes Canvex Studio different from other web design agencies?',
-    a: 'You work directly with the founder, who both designs and builds your site. There are no account managers and no handoffs, and most studios are strong at design or engineering, rarely both.',
+    a: 'You work directly with the founder, who designs the site and builds it. There are no account managers and no handoffs, and the same person does the search and AI setup, so you don\u2019t need a designer and a separate SEO agency.',
   },
   {
     q: 'How do I get started with Canvex Studio?',
-    a: 'Book a free 30-minute discovery call at calendly.com/canvexstudio/30min, or send a message through the contact form on this site. Replies come within 24 hours.',
+    a: 'Book a free 30-minute call at calendly.com/canvexstudio/30min, or send a message through the contact form on this site. Replies come within 24 hours.',
   },
 ];

@@ -22,7 +22,7 @@ export default function TermsOfService() {
         </nav>
 
         <h1 className="text-5xl md:text-7xl font-display font-[560] tracking-[-0.035em] mb-4">Terms of Service</h1>
-        <p className="text-ink-2 text-sm mb-16">Last updated: July 14, 2026</p>
+        <p className="text-ink-2 text-sm mb-16">Last updated: December 27, 2026</p>
 
         <div className="prose prose-invert prose-sm max-w-none space-y-10 text-ink-2 leading-relaxed">
 
@@ -33,7 +33,7 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-ink font-bold text-xl uppercase tracking-wide mb-4">2. Services</h2>
-            <p>Canvex Studio provides web design, web development, creative direction, and experience design services. Specific deliverables, timelines, payment terms, and intellectual property arrangements are defined in individual project agreements or statements of work signed between Canvex Studio and the client.</p>
+            <p>Canvex Studio provides website design and development, search engine optimization (SEO), answer engine optimization (AEO), and generative engine optimization (GEO) services. We do not guarantee search rankings or mentions by AI assistants. Specific deliverables, timelines, payment terms, and intellectual property arrangements are defined in individual project agreements or statements of work signed between Canvex Studio and the client.</p>
             <p className="mt-3">These Terms of Service govern use of the Site and form a general baseline for all client engagements. Where a signed project agreement conflicts with these Terms, the project agreement takes precedence.</p>
           </section>
 

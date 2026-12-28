@@ -6,7 +6,7 @@ import { STUDIO } from '../data/site';
 import Logo from './Logo';
 
 // Homepage sections, in page order. The journal stays reachable from the footer.
-const NAV_ITEMS = ['Work', 'Services', 'Process', 'Pricing', 'About', 'Contact'];
+const NAV_ITEMS = ['Work', 'Services', 'About', 'Process', 'Pricing', 'Contact'];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -98,7 +98,7 @@ export default function Header() {
     <>
       <header
         className={`site-header header-slide-in fixed top-0 left-0 w-full z-50 transition-[background-color,border-color,padding] duration-500 border-b ${
-          scrolled ? 'py-3 bg-base/80 backdrop-blur-md border-line' : 'py-6 bg-transparent border-transparent'
+          scrolled ? 'py-3 bg-base/95 backdrop-blur-md border-line' : 'py-6 bg-transparent border-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center gap-6">
@@ -173,9 +173,9 @@ export default function Header() {
 
           <div className="mt-auto">
             <a href={STUDIO.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
-              Book a strategy call
+              Book a free call
             </a>
-            <p className="text-center text-sm text-ink-3 mt-4">Free 30-minute call · No pitch deck</p>
+            <p className="text-center text-sm text-ink-3 mt-4">30 minutes · No pitch deck</p>
           </div>
         </div>
       )}

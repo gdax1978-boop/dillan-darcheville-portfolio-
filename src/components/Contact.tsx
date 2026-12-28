@@ -59,7 +59,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="py-24 md:py-36 border-t border-line relative">
+    <section id="contact" aria-labelledby="contact-title" className="py-24 md:py-32 border-t border-line relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
 

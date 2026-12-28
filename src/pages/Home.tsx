@@ -11,7 +11,6 @@ const Pricing     = lazy(() => import('../components/Pricing'));
 const FAQ         = lazy(() => import('../components/FAQ'));
 const About       = lazy(() => import('../components/About'));
 const Contact     = lazy(() => import('../components/Contact'));
-const FloatingCTA = lazy(() => import('../components/FloatingCTA'));
 
 
 export default function Home() {
@@ -31,7 +30,7 @@ export default function Home() {
 
   useSEO(
     'Canvex Studio | Web Design, SEO, AEO & GEO in New York',
-    'Websites built to be found by people, Google and AI. Web design, SEO, AEO and GEO in one build, from a founder-led studio in New York.',
+    'Websites for small businesses, designed and built by one person in New York and set up for Google and AI search. From $1,500. Free 30-minute call.',
     '/',
     homeSchemas
   );
@@ -42,12 +41,11 @@ export default function Home() {
       <Suspense fallback={null}>
         <Projects />
         <Services />
+        <About />
         <Process />
         <Pricing />
         <FAQ />
-        <About />
         <Contact />
-        <FloatingCTA />
       </Suspense>
     </main>
   );
