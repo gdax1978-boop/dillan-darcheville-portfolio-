@@ -29,3 +29,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'Instagram', url: '' },
   { label: 'X', url: '' },
 ];
+
+export const SITE = 'https://www.canvexstudio.com';
+
+/** Default share image, 1200x630. */
+export const OG_IMAGE = `${SITE}/og.jpg`;

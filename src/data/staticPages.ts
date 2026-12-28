@@ -5,6 +5,8 @@
 // component, otherwise the prerendered HTML and the hydrated DOM disagree and
 // Google sees a different title on each crawl pass.
 
+import { SERVICES, servicePath } from './services';
+
 export interface StaticPage {
   path: string;
   title: string;
@@ -23,11 +25,11 @@ export const STATIC_PAGES: StaticPage[] = [
     path: '/',
     title: 'Canvex Studio | Web Design, SEO, AEO & GEO in New York',
     description:
-      'Websites built to be found by people, Google and AI. Web design, SEO, AEO and GEO in one build, from a founder-led studio in New York.',
+      'Websites for small businesses, designed and built by one person in New York and set up for Google and AI search. From $1,500. Free 30-minute call.',
     ogType: 'website',
     priority: 1.0,
     changefreq: 'weekly',
-    lastmod: '2026-12-10',
+    lastmod: '2026-12-27',
   },
   {
     path: '/work',
@@ -37,27 +39,36 @@ export const STATIC_PAGES: StaticPage[] = [
     ogType: 'website',
     priority: 0.9,
     changefreq: 'monthly',
-    lastmod: '2026-12-10',
+    lastmod: '2026-12-27',
   },
-  {
-    path: '/blog',
-    title: 'The Journal | Design & Development Insights, Canvex Studio',
-    description:
-      'Web design and development insights by Dillan Darcheville of Canvex Studio, New York. Deep dives on UI design, React engineering, and creative direction.',
-    ogType: 'website',
-    priority: 0.9,
-    changefreq: 'weekly',
-    lastmod: '2026-09-24',
-  },
-  {
-    path: '/free-audit',
-    title: 'Free Website Audit, Real Lighthouse Data | Canvex Studio',
-    description:
-      'Free instant website audit using real Google Lighthouse data: Core Web Vitals, SEO, performance and accessibility scored live. By Canvex Studio, New York.',
+  ...SERVICES.map((service): StaticPage => ({
+    path: servicePath(service),
+    title: service.metaTitle,
+    description: service.metaDescription,
     ogType: 'website',
     priority: 0.9,
     changefreq: 'monthly',
-    lastmod: '2026-09-24',
+    lastmod: '2026-12-27',
+  })),
+  {
+    path: '/blog',
+    title: 'Journal: Websites, Search & AI Visibility | Canvex Studio',
+    description:
+      'Plain-English writing on websites, search and AI visibility for business owners, plus design and engineering notes, by Dillan Darcheville of Canvex Studio.',
+    ogType: 'website',
+    priority: 0.9,
+    changefreq: 'weekly',
+    lastmod: '2026-12-27',
+  },
+  {
+    path: '/free-audit',
+    title: 'Free Website & AI Visibility Audit | Canvex Studio',
+    description:
+      'Check your website for free: can Google and AI assistants read it, how fast is it on a phone, and is it secure? Real measurements in about 30 seconds.',
+    ogType: 'website',
+    priority: 0.9,
+    changefreq: 'monthly',
+    lastmod: '2026-12-27',
   },
   {
     path: '/privacy',

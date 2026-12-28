@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
         </nav>
 
         <h1 className="text-5xl md:text-7xl font-display font-[560] tracking-[-0.035em] mb-4">Privacy Policy</h1>
-        <p className="text-ink-2 text-sm mb-16">Last updated: July 14, 2026</p>
+        <p className="text-ink-2 text-sm mb-16">Last updated: December 27, 2026</p>
 
         <div className="prose prose-invert prose-sm max-w-none space-y-10 text-ink-2 leading-relaxed">
 
@@ -41,9 +41,7 @@ export default function PrivacyPolicy() {
             </ul>
             <p className="mt-4 mb-3"><strong className="text-ink">Information collected automatically:</strong></p>
             <ul className="list-disc list-inside space-y-2 ml-2">
-              <li>Analytics data (pages visited, time on site, referral source) via privacy-respecting analytics tools</li>
-              <li>Browser type, device type, and general location (country/region)</li>
-              <li>Cookies necessary for the site to function correctly (see Section 6)</li>
+              <li>Basic request data kept in our hosting provider's logs, such as IP address and browser type</li>
             </ul>
           </section>
 
@@ -54,7 +52,7 @@ export default function PrivacyPolicy() {
               <li>Respond to your inquiries and deliver our services</li>
               <li>Schedule discovery calls and manage project communication</li>
               <li>Send project updates, invoices, and relevant service information</li>
-              <li>Improve the Site and our services based on aggregated usage data</li>
+              <li>Improve the Site and our services based on feedback and server logs</li>
               <li>Comply with legal obligations</li>
             </ul>
             <p className="mt-4">We do not sell, rent, or trade your personal information to third parties.</p>
@@ -67,7 +65,8 @@ export default function PrivacyPolicy() {
               <li><strong className="text-ink">Calendly</strong>: for scheduling discovery calls. Subject to <a href="https://calendly.com/privacy" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:decoration-2">Calendly's Privacy Policy</a>.</li>
               <li><strong className="text-ink">EmailJS</strong>: for processing contact form submissions.</li>
               <li><strong className="text-ink">Vercel</strong>: for hosting. May log basic request metadata. Subject to <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:decoration-2">Vercel's Privacy Policy</a>.</li>
-              <li><strong className="text-ink">Unsplash / Mux</strong>: for media assets and video streaming used on the Site.</li>
+              <li><strong className="text-ink">Groq</strong>: for the site assistant and the written summary in the free audit. Messages you type to the assistant, and the address and scores of a site you audit, are sent to it.</li>
+              <li><strong className="text-ink">Google PageSpeed Insights</strong>: for the free audit. The website address you enter is sent to it.</li>
             </ul>
             <p className="mt-4">Each of these services operates under its own privacy policy. We only use services that meet reasonable data protection standards.</p>
           </section>
@@ -80,12 +79,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-ink font-bold text-xl uppercase tracking-wide mb-4">6. Cookies</h2>
-            <p>This Site uses cookies to:</p>
-            <ul className="list-disc list-inside space-y-2 ml-2 mt-3">
-              <li>Remember your cookie consent preference</li>
-              <li>Collect anonymous analytics to improve the Site</li>
-            </ul>
-            <p className="mt-4">You can decline non-essential cookies using the cookie banner when you first visit the Site. Declining non-essential cookies does not affect the core functionality of the Site.</p>
+            <p>This Site does not use advertising or analytics cookies, so there is no cookie banner. Our security and hosting providers may set a cookie that is strictly necessary to protect the Site. Calendly may set its own cookies when you open its booking page.</p>
           </section>
 
           <section>

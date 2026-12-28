@@ -23,7 +23,7 @@ export default function ProofStrip() {
         <h3 id="proof-title" className="t-h3 mb-3">Measured, not claimed.</h3>
         <p className="text-ink-2 text-[0.9375rem] max-w-sm">
           This site, scored by Google&rsquo;s own free speed and quality test (Lighthouse) on a phone, {MEASURED}.
-          Run it yourself; scores move a point or two between runs.
+          Run it yourself; the speed score varies from run to run.
         </p>
       </div>
       <dl className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-6">

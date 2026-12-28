@@ -3,12 +3,14 @@
 // schema in the prerendered HTML can never drift from the schema React
 // injects after hydration.
 
+import { OG_IMAGE, SITE } from './site';
 import type { Post } from './posts';
+import { readMinutes } from '../lib/readTime';
 import type { ProjectData } from './caseStudies';
 import { HOME_FAQS } from './faqs';
-import { SERVICES } from './services';
+import { SERVICES, servicePath, type Service } from './services';
 
-export const SITE = 'https://www.canvexstudio.com';
+export { SITE, OG_IMAGE };
 
 const AUTHOR = {
   '@type': 'Person',
@@ -27,8 +29,47 @@ const PUBLISHER = {
   '@type': 'Organization',
   name: 'Canvex Studio',
   url: SITE,
-  logo: { '@type': 'ImageObject', url: `${SITE}/dillan-profile.webp` },
+  logo: { '@type': 'ImageObject', url: `${SITE}/canvex-logo.webp` },
 };
+
+/** The @id each service already has in index.html's site-wide graph. */
+const serviceId = (s: Service) => `${SITE}/#service-${s.key === 'design' ? 'web-design' : s.key}`;
+
+const faqPage = (faqs: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+});
+
+/** /services/<slug>: breadcrumb, the page's subject, and the FAQ it shows. */
+export function serviceSchemas(service: Service) {
+  const url = `${SITE}${servicePath(service)}`;
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: service.fullName, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: service.metaTitle,
+      description: service.metaDescription,
+      inLanguage: 'en-US',
+      mainEntity: { '@id': serviceId(service) },
+    },
+    faqPage(service.faqs),
+  ];
+}
 
 export function blogPostSchemas(post: Post) {
   const postId = post.slug;
@@ -42,11 +83,11 @@ export function blogPostSchemas(post: Post) {
     datePublished: post.isoDate,
     dateModified: post.isoDate,
     wordCount,
-    timeRequired: post.readTime,
+    timeRequired: `PT${readMinutes(post)}M`,
     inLanguage: 'en-US',
     author: AUTHOR,
     publisher: PUBLISHER,
-    image: { '@type': 'ImageObject', url: post.image, width: 2000, height: 1333 },
+    image: { '@type': 'ImageObject', url: `${SITE}/og/${post.slug}.jpg`, width: 1200, height: 630 },
     articleSection: post.category,
     url: `${SITE}/blog/${postId}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/blog/${postId}` },
@@ -131,20 +172,44 @@ export const homeSchemas = [
     itemListElement: SERVICES.map((svc, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      item: { '@id': `${SITE}/#service-${svc.key === 'design' ? 'web-design' : svc.key}` },
+      item: { '@id': serviceId(svc) },
     })),
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    // Built from the same list the page renders, so schema and visible text match.
-    mainEntity: HOME_FAQS.map(({ q, a }) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  },
+  // Built from the same list the page renders, so schema and visible text match.
+  faqPage(HOME_FAQS),
 ];
+
+/** /blog: breadcrumb + the list of articles. */
+export function blogIndexSchemas(posts: Post[]) {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE}/blog` },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      '@id': `${SITE}/blog`,
+      name: 'The Journal, Canvex Studio',
+      description: 'Writing on websites, search and AI visibility, design and engineering by Dillan Darcheville.',
+      url: `${SITE}/blog`,
+      publisher: PUBLISHER,
+      author: AUTHOR,
+      blogPost: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.title,
+        url: `${SITE}/blog/${p.slug}`,
+        datePublished: p.isoDate,
+        articleSection: p.category,
+        author: { '@type': 'Person', name: 'Dillan Darcheville' },
+      })),
+    },
+  ];
+}
 
 /** /work: breadcrumb + the list of case studies. */
 export function workSchemas(projects: ProjectData[]) {

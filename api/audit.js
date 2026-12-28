@@ -5,6 +5,7 @@
 //   PAGESPEED_API_KEY = <your free Google PageSpeed Insights API key>
 
 import { scanSecurity } from './_security.js';
+import { scanVisibility } from './_visibility.js';
 
 export const config = { maxDuration: 60 };
 
@@ -57,6 +58,7 @@ export default async function handler(req, res) {
   // key, rate-limited, or times out, we still return a real measured report
   // rather than dead-ending the visitor.
   const securityPromise = scanSecurity(target).catch(() => null);
+  const visibilityPromise = scanVisibility(target).catch(() => null);
 
   async function runPageSpeed() {
     if (!key) return { ok: false, reason: 'no_api_key' };
@@ -76,7 +78,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const [psi, security] = await Promise.all([runPageSpeed(), securityPromise]);
+    const [psi, security, visibility] = await Promise.all([runPageSpeed(), securityPromise, visibilityPromise]);
 
     if (!psi.ok && !security) {
       // Nothing could be measured at all — the site is genuinely unreachable.
@@ -91,6 +93,7 @@ export default async function handler(req, res) {
       loadingExperience: psi.ok ? (psi.json.loadingExperience || null) : null,
       originLoadingExperience: psi.ok ? (psi.json.originLoadingExperience || null) : null,
       security, // Observatory-calibrated security scan, measured directly
+      visibility, // can AI crawlers read it? see _visibility.js
       psiUnavailable: psi.ok ? undefined : psi.reason,
     });
   } finally {

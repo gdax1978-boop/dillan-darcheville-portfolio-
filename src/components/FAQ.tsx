@@ -7,9 +7,9 @@ import { STUDIO } from '../data/site';
  * no-JS visitors read it), opens with keyboard and screen readers out of the box,
  * and needs no JavaScript. The old accordion only rendered an answer after a click.
  */
-function FAQItem({ q, a }: { q: string; a: string }) {
+export function FAQItem({ q, a, open }: { q: string; a: string; open?: boolean }) {
   return (
-    <details className="group border-b border-line">
+    <details open={open} className="group border-b border-line">
       <summary className="flex items-center justify-between py-6 text-left gap-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded">
         <h3 className="text-ink font-medium text-[1.0625rem] md:text-lg tracking-[-0.01em] group-hover:text-accent transition-colors">{q}</h3>
         <ChevronDown aria-hidden="true" className="w-5 h-5 text-ink-3 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180 group-open:text-accent" />
@@ -21,7 +21,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 
 export default function FAQ() {
   return (
-      <section id="faq" aria-labelledby="faq-title" className="py-24 md:py-36 border-t border-line">
+      <section id="faq" aria-labelledby="faq-title" className="py-24 md:py-32 border-t border-line">
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
@@ -40,8 +40,8 @@ export default function FAQ() {
           </div>
         </div>
         <div className="lg:col-span-8 border-t border-line">
-          {HOME_FAQS.map((faq) => (
-            <FAQItem key={faq.q} q={faq.q} a={faq.a} />
+          {HOME_FAQS.map((faq, i) => (
+            <FAQItem key={faq.q} q={faq.q} a={faq.a} open={i === 0} />
           ))}
         </div>
       </div>

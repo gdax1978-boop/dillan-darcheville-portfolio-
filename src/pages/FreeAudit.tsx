@@ -5,6 +5,8 @@ import {
   ExternalLink, Zap, Eye, Search, Shield, Gauge, Clock, TrendingDown,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Breadcrumb from '../components/Breadcrumb';
+import VisibilityReport, { type VisibilityScan } from '../components/VisibilityReport';
 import { useSEO } from '../lib/useSEO';
 
 /* ─────────────────────────────  types  ───────────────────────────── */
@@ -69,6 +71,8 @@ interface AuditResult {
   fieldData: boolean;
   screenshot?: string;
   security?: SecurityScan | null;
+  /** Can AI crawlers read the site? Null when the homepage could not be fetched. */
+  visibility?: VisibilityScan | null;
   /** Set when Lighthouse could not run, so the report is security-only. */
   psiUnavailable?: string;
 }
@@ -257,7 +261,7 @@ function securityOnlyResult(sec: SecurityScan, reason?: string): Partial<AuditRe
   const risk: AuditResult['revenueRisk'] = serious.length
     ? {
         level: serious.some(f => f.severity === 'critical') ? 'High' : 'Moderate',
-        headline: 'Security gaps are exposing your visitors',
+        headline: 'Security gaps to close',
         detail: `Your site scores ${sec.grade} (${sec.score}/100) on the Mozilla Observatory scale, with ${serious.length} serious ${serious.length === 1 ? 'issue' : 'issues'} open. The most urgent is: ${serious[0].title.toLowerCase()}.`,
       }
     : {
@@ -288,7 +292,7 @@ async function fetchPageSpeed(url: string): Promise<Partial<AuditResult> & { lcp
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 60000);
-  let json: { lighthouseResult?: LHResult | null; loadingExperience?: LoadingExperience | null; originLoadingExperience?: LoadingExperience | null; security?: SecurityScan | null; psiUnavailable?: string };
+  let json: { lighthouseResult?: LHResult | null; loadingExperience?: LoadingExperience | null; originLoadingExperience?: LoadingExperience | null; security?: SecurityScan | null; visibility?: VisibilityScan | null; psiUnavailable?: string };
   try {
     const res = await fetch(endpoint, { signal: controller.signal });
     if (!res.ok) throw new Error(`audit ${res.status}`);
@@ -302,7 +306,7 @@ async function fetchPageSpeed(url: string): Promise<Partial<AuditResult> & { lcp
   // third party, so deliver that real measured report instead of dead-ending.
   if (!lhr) {
     if (!json.security) throw new Error('No measurement available');
-    return securityOnlyResult(json.security, json.psiUnavailable);
+    return { ...securityOnlyResult(json.security, json.psiUnavailable), visibility: json.visibility };
   }
 
   const catScore = (id: string) => Math.round((lhr.categories[id]?.score ?? 0) * 100);
@@ -377,15 +381,14 @@ async function fetchPageSpeed(url: string): Promise<Partial<AuditResult> & { lcp
 
   const screenshot = A['final-screenshot']?.details?.data;
 
-  return { overall, grade: getGrade(overall), categories, vitals, opportunities, revenueRisk: risk, screenshot, fieldData, security: json.security ?? null, lcpNumeric, perf };
+  return { overall, grade: getGrade(overall), categories, vitals, opportunities, revenueRisk: risk, screenshot, fieldData, security: json.security, visibility: json.visibility ?? null, lcpNumeric, perf };
 }
 
 /* ───────────────  AI narrative layer (interprets the REAL data)  ─────────────── */
 
 async function fetchNarrative(
   url: string,
-  data: Partial<AuditResult> & { perf: number },
-  apiKey: string
+  data: Partial<AuditResult> & { perf: number }
 ): Promise<{ summary: string; conversion: string; topFixes: string[]; cta: string }> {
   const cats = (data.categories ?? []).map(c => `${c.name}: ${c.score}/100`).join(', ');
   const vitals = (data.vitals ?? []).map(v => `${v.label} ${v.value} (${v.rating})`).join(', ');
@@ -397,99 +400,29 @@ async function fetchNarrative(
     .join('; ') || 'none flagged';
   const secGrade = data.security ? `${data.security.grade} (${data.security.score}/100)` : 'not measured';
 
-  const prompt = `You are the lead web strategist at Canvex Studio, New York. Below is REAL Google Lighthouse data and a real HTTP security scan measured live for ${url}. Interpret it for a non-technical business owner. Never invent numbers, only reference the data given.
+  const vis = data.visibility;
+  const measured = [
+    `Scores (mobile): ${cats}`,
+    `Core Web Vitals: ${vitals || 'not measured'}`,
+    `Top speed opportunities: ${opps}`,
+    `AI visibility: ${vis ? `${vis.score}/100. ${vis.checks.filter(c => c.status !== 'pass').map(c => c.title).join('; ') || 'no gaps found'}` : 'not measured'}`,
+    `Security grade: ${secGrade}`,
+    `Security findings: ${secFindings}`,
+  ].join('. ');
 
-MEASURED (mobile):
-Scores, ${cats}
-Core Web Vitals, ${vitals}
-Top speed opportunities, ${opps}
-Security grade, ${secGrade}
-Security findings, ${secFindings}
-
-Respond ONLY as valid JSON:
-{
-  "summary": "<2 sentences naming the single biggest problem hurting this business, in plain English, referencing the real numbers>",
-  "conversion": "<1-2 sentences on what a real visitor experiences and how it affects trust or conversions>",
-  "topFixes": ["<business-impact fix 1>", "<fix 2>", "<fix 3>"],
-  "cta": "<one punchy sentence on what Canvex Studio could unlock for this specific site>"
-}`;
-
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  // The prompt and the AI key live on the server (api/narrative.js).
+  const res = await fetch('/api/narrative', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: 'llama-3.1-8b-instant',
-      messages: [{ role: 'user', content: prompt }],
-      max_tokens: 700,
-      temperature: 0.5,
-      response_format: { type: 'json_object' },
-    }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url, measured }),
   });
-  const json = await res.json();
-  const raw = JSON.parse(json.choices?.[0]?.message?.content ?? '{}');
+  if (!res.ok) throw new Error(`narrative ${res.status}`);
+  const raw = await res.json();
   return {
     summary: raw.summary ?? '',
     conversion: raw.conversion ?? '',
     topFixes: Array.isArray(raw.topFixes) ? raw.topFixes.slice(0, 3) : [],
-    cta: raw.cta ?? 'A focused rebuild could turn this site into a lead engine.',
-  };
-}
-
-/* AI-only fallback when real Lighthouse data isn't available (no PSI key / site unreachable).
-   Produces the same shape so the page always renders something useful. */
-async function runAIOnlyAudit(url: string, apiKey: string): Promise<AuditResult> {
-  const prompt = `You are the lead web strategist at Canvex Studio, New York. Give an honest preliminary audit of this website: ${url}
-
-CRITICAL ACCURACY RULES:
-- You have NOT loaded or measured this site. Do NOT invent specific measurements: no exact load times ("4.5 seconds"), no exact percentages, no made-up metric values.
-- Frame issues as risks to verify ("likely...", "commonly...", "often..."), not as measured facts.
-- Base your assessment on well-known best-practice risks for a site of this type and industry.
-- Score conservatively and consistently: most sites land 45-70. Never claim a win you cannot infer.
-
-Respond ONLY as valid JSON:
-{
-  "overall": <0-100>,
-  "summary": "<2 sentences on the single biggest problem and the potential>",
-  "conversion": "<1-2 sentences on the likely visitor experience and conversion impact>",
-  "categories": [
-    {"name":"Visual Design","score":<0-100>,"issues":["<issue>","<issue>"],"wins":["<win>"]},
-    {"name":"Performance","score":<0-100>,"issues":["<issue>","<issue>"],"wins":["<win>"]},
-    {"name":"SEO & Visibility","score":<0-100>,"issues":["<issue>","<issue>"],"wins":["<win>"]},
-    {"name":"Conversion","score":<0-100>,"issues":["<issue>","<issue>"],"wins":["<win>"]},
-    {"name":"Security","score":<0-100>,"issues":["<issue about HTTPS, security headers, mixed content, exposed data, or outdated libraries>","<issue>"],"wins":["<win>"]}
-  ],
-  "topFixes": ["<fix 1>","<fix 2>","<fix 3>"],
-  "cta": "<one punchy sentence on what a rebuild could unlock>"
-}
-Be specific. Most sites score 40-70; only exceptional sites exceed 80.`;
-
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: 'llama-3.1-8b-instant',
-      messages: [{ role: 'user', content: prompt }],
-      max_tokens: 800, temperature: 0.6, response_format: { type: 'json_object' },
-    }),
-  });
-  const json = await res.json();
-  const raw = JSON.parse(json.choices?.[0]?.message?.content ?? '{}');
-  const icons = [Eye, Zap, Search, TrendingDown, Shield];
-  const overall = raw.overall ?? 55;
-  return {
-    url, overall, grade: getGrade(overall),
-    summary: raw.summary ?? 'Analysis complete.',
-    conversion: raw.conversion ?? '',
-    categories: (raw.categories ?? []).map((c: { name: string; score: number; issues: string[]; wins: string[] }, i: number) => ({
-      ...c, icon: icons[i] ?? Eye, level: getLevel(c.score), measured: false,
-    })),
-    vitals: [], opportunities: [],
-    topFixes: Array.isArray(raw.topFixes) ? raw.topFixes.slice(0, 3) : [],
-    revenueRisk: { level: 'Moderate', headline: 'Estimated from an AI review',
-      detail: 'For exact Core Web Vitals and a bounce-risk estimate, this site needs a live Lighthouse scan.' },
-    cta: raw.cta ?? 'A focused rebuild could turn this site into a lead engine.',
-    measured: false,
-    fieldData: false,
+    cta: raw.cta || 'Fixing these first would make the biggest difference.',
   };
 }
 
@@ -500,7 +433,7 @@ function templatedNarrative(data: Partial<AuditResult> & { perf: number }): { su
   let summary: string;
   if (data.psiUnavailable) {
     summary = serious.length
-      ? `Your site scores ${data.security?.grade} (${data.security?.score}/100) for security, with ${serious.length} serious ${serious.length === 1 ? 'gap' : 'gaps'} an attacker could use today.`
+      ? `Your site scores ${data.security?.grade} (${data.security?.score}/100) for security, with ${serious.length} serious ${serious.length === 1 ? 'gap' : 'gaps'} to close.`
       : `Your site scores ${data.security?.grade} (${data.security?.score}/100) for security with no serious gaps open.`;
   } else if (weakest) {
     summary = `Your biggest weak point is ${weakest.name} at ${weakest.score}/100. That's the area dragging down your visibility and the visitor experience the most.`;
@@ -511,16 +444,18 @@ function templatedNarrative(data: Partial<AuditResult> & { perf: number }): { su
     .filter(f => f.severity === 'critical' || f.severity === 'high')
     .slice(0, 2)
     .map(f => `${f.title}. ${f.detail}`);
+  for (const c of data.visibility?.checks ?? []) {
+    if (c.status === 'fail' && fixes.length < 3) fixes.unshift(`${c.title}. ${c.detail}`);
+  }
   for (const o of data.opportunities ?? []) {
     if (fixes.length >= 3) break;
     fixes.push(`${o.title}, potential to save ${o.savingsLabel} of load time.`);
   }
-  while (fixes.length < 3 && weakest) fixes.push(`Address failing ${weakest.name.toLowerCase()} checks flagged above.`);
   return {
     summary,
     conversion: (data.revenueRisk?.detail) ?? '',
     topFixes: fixes.slice(0, 3),
-    cta: 'A focused rebuild could turn these red scores green, and turn visitors into booked calls.',
+    cta: 'Some of these are small fixes, some need more. A free call will tell you which.',
   };
 }
 
@@ -541,7 +476,7 @@ function ScoreRing({ score, size = 160 }: { score: number; size?: number }) {
           initial={{ strokeDashoffset: circ }}
           animate={{ strokeDashoffset: circ - (score / 100) * circ }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          style={{ filter: `drop-shadow(0 0 8px ${color})` }}
+          
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -556,8 +491,8 @@ function ScoreRing({ score, size = 160 }: { score: number; size?: number }) {
 }
 
 const LOADING_STEPS = [
-  'Launching Google Lighthouse…',
-  'Loading your site on a real mobile device…',
+  'Opening your site…',
+  'Checking whether AI crawlers can read your pages…',
   'Measuring Core Web Vitals…',
   'Scoring SEO, accessibility & best practices…',
   'Writing your action plan…',
@@ -574,8 +509,8 @@ export default function FreeAudit() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useSEO(
-    'Free Website Audit, Real Lighthouse Data | Canvex Studio',
-    'Free instant website audit using real Google Lighthouse data: Core Web Vitals, SEO, performance and accessibility scored live. By Canvex Studio, New York.',
+    'Free Website & AI Visibility Audit | Canvex Studio',
+    'Check your website for free: can Google and AI assistants read it, how fast is it on a phone, and is it secure? Real measurements in about 30 seconds.',
     '/free-audit',
     {
       '@context': 'https://schema.org',
@@ -584,7 +519,7 @@ export default function FreeAudit() {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Instant website audit using real Google Lighthouse data: Core Web Vitals, performance, SEO, and accessibility, translated into a plain-English action plan.',
+      description: 'Free website audit: AI visibility, Google Lighthouse speed, SEO and accessibility scores, and a security scan, explained in plain English.',
       url: 'https://www.canvexstudio.com/free-audit',
       provider: { '@type': 'Organization', name: 'Canvex Studio', url: 'https://www.canvexstudio.com' },
     }
@@ -600,7 +535,8 @@ export default function FreeAudit() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = normalizeUrl(url);
+    // Read the field itself: text typed before hydration never reached React state.
+    const trimmed = normalizeUrl(inputRef.current?.value || url);
     if (!trimmed) {
       setErrorMsg("That doesn't look like a website address. Try something like yourwebsite.com");
       setState('error');
@@ -609,7 +545,6 @@ export default function FreeAudit() {
 
     setState('loading');
     setErrorMsg('');
-    const apiKey = import.meta.env.VITE_GROQ_API_KEY || import.meta.env.VITE_GROK_API_KEY;
 
     try {
       // 1. REAL measured data from Google Lighthouse
@@ -618,7 +553,7 @@ export default function FreeAudit() {
       // 2. AI (or templated) narrative layered on top of real numbers
       let narrative;
       try {
-        narrative = apiKey ? await fetchNarrative(trimmed, measured, apiKey) : templatedNarrative(measured);
+        narrative = await fetchNarrative(trimmed, measured);
       } catch {
         narrative = templatedNarrative(measured);
       }
@@ -633,6 +568,7 @@ export default function FreeAudit() {
         revenueRisk: measured.revenueRisk!,
         screenshot: measured.screenshot,
         security: measured.security,
+        visibility: measured.visibility,
         psiUnavailable: measured.psiUnavailable,
         measured: true,
         fieldData: measured.fieldData!,
@@ -643,14 +579,7 @@ export default function FreeAudit() {
       });
       setState('result');
     } catch {
-      // Real Lighthouse unavailable (no PSI key, quota, or site unreachable): degrade to AI-only, never a dead end.
-      if (apiKey) {
-        try {
-          setResult(await runAIOnlyAudit(trimmed, apiKey));
-          setState('result');
-          return;
-        } catch { /* fall through to error */ }
-      }
+      // Nothing could be measured. Say so: a made-up score would be worse than none.
       setErrorMsg("We couldn't complete a live scan of that URL. Check the address is public and reachable, then try again.");
       setState('error');
     }
@@ -665,39 +594,20 @@ export default function FreeAudit() {
 
   return (
     <main className="min-h-screen bg-base text-ink overflow-hidden">
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 -right-40 w-[700px] h-[700px] bg-accent/8 rounded-full blur-[140px]" />
-        <div className="absolute bottom-0 -left-40 w-[500px] h-[500px] bg-purple-900/10 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 pt-36 pb-24">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-ink-2 mb-12 font-medium uppercase tracking-widest">
-          <Link to="/" className="hover:text-accent transition-colors">Home</Link>
-          <span>/</span>
-          <span className="text-ink-2">Free Audit</span>
-        </nav>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-24">
+        <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Free audit' }]} />
 
         <AnimatePresence mode="wait" initial={false}>
 
           {/* ── IDLE ── */}
           {state === 'idle' && (
             <motion.div key="idle" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/5 text-accent text-xs font-bold uppercase tracking-widest mb-8">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                Powered by Google Lighthouse · Free · No Email
-              </div>
-
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-[560] tracking-[-0.035em] mb-6 leading-none">
-                IS YOUR SITE<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-accent">COSTING YOU</span><br />
-                CLIENTS?
+              <h1 className="t-h1 max-w-4xl mb-7">
+                Can Google and AI <span className="serif-em text-accent">read</span> your website?
               </h1>
-
-              <p className="text-ink-2 text-xl leading-relaxed max-w-2xl mb-6">
-                This isn't an AI guess. We run a live scan with <span className="text-ink">Google Lighthouse</span>, Google's open-source diagnostic tool, whose scores reflect many of the technical factors search engines consider. Then we translate the Core Web Vitals, SEO and accessibility results into a plain-English action plan.
-              </p>
-              <p className="text-ink-2 text-sm max-w-2xl mb-12">
-                Real measured data · Core Web Vitals · Bounce-risk estimate · Takes ~30 seconds.
+              <p className="t-lead max-w-2xl mb-10">
+                Type your address and find out. The audit opens your live site, measures it and explains the
+                results in plain English. It is free, there is no sign-up, and it takes about 30 seconds.
               </p>
 
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-2xl mb-12">
@@ -713,27 +623,26 @@ export default function FreeAudit() {
                   placeholder="yourwebsite.com"
                   required
                   aria-label="Your website address"
-                  className="flex-1 px-6 py-4 rounded-full border border-line bg-elev text-ink placeholder:text-ink-3 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all text-base"
+                  className="flex-1 px-6 py-4 rounded-full border border-line bg-elev text-ink placeholder:text-ink-3 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all text-[1rem]"
                 />
-                <button type="submit" className="group flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-ink rounded-full font-semibold text-sm hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
-                  Run Live Audit
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <button type="submit" className="btn btn-primary min-h-14 px-8">
+                  Check my site
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </form>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl">
+              <dl className="grid grid-cols-1 md:grid-cols-3 gap-x-8 mt-20 md:mt-28">
                 {[
-                  { icon: Gauge, label: 'Core Web Vitals' },
-                  { icon: Zap, label: 'Performance' },
-                  { icon: Search, label: 'SEO & Visibility' },
-                  { icon: TrendingDown, label: 'Bounce Risk' },
-                ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex items-center gap-2 text-ink-3 text-sm">
-                    <Icon className="w-4 h-4 text-accent shrink-0" />
-                    {label}
+                  ['AI visibility', 'Are the crawlers behind ChatGPT, Perplexity, Claude and Google allowed in, and is there text for them to read?'],
+                  ['Google Lighthouse', 'Speed on a phone, search basics, accessibility and best practices, scored by Google\u2019s own open-source tool.'],
+                  ['Security', 'Encryption, browser protections and exposed details, graded on Mozilla\u2019s public scale.'],
+                ].map(([title, body]) => (
+                  <div key={title} className="border-t border-line-strong pt-5 pb-8">
+                    <dt className="t-h3 mb-2">{title}</dt>
+                    <dd className="text-ink-2">{body}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </motion.div>
           )}
 
@@ -746,7 +655,7 @@ export default function FreeAudit() {
                 </div>
                 <div className="absolute inset-0 rounded-full border-2 border-accent/10 animate-ping" />
               </div>
-              <h2 className="text-2xl font-display font-[560] mb-3">Running Live Scan</h2>
+              <h2 className="text-2xl font-display font-[560] mb-3">Checking your site</h2>
               <AnimatePresence mode="wait">
                 <motion.p key={step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="text-ink-3">
                   {LOADING_STEPS[step]}
@@ -761,7 +670,7 @@ export default function FreeAudit() {
             <motion.div key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center min-h-[60vh] text-center gap-6">
               <XCircle className="w-12 h-12 text-red-400" />
               <p className="text-ink-2 max-w-md">{errorMsg}</p>
-              <button onClick={reset} className="px-6 py-3 bg-accent text-accent-ink rounded-full font-medium text-sm hover:scale-105 transition-transform">Try Again</button>
+              <button onClick={reset} className="px-6 py-3 bg-accent text-accent-ink rounded-full font-medium text-sm transition-transform">Try again</button>
             </motion.div>
           )}
 
@@ -769,22 +678,12 @@ export default function FreeAudit() {
           {state === 'result' && result && (
             <motion.div key="result" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
 
-              {/* Preliminary banner, shown only when we could NOT run a real measurement */}
-              {!result.measured && (
-                <div className="flex items-start gap-3 p-4 rounded-2xl border border-yellow-500/30 bg-yellow-500/5 mb-8">
-                  <AlertTriangle className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" />
-                  <p className="text-yellow-200/80 text-sm leading-relaxed">
-                    <span className="font-medium text-yellow-200">Preliminary review.</span> A live measurement wasn't available for this URL, so these are best-practice estimates, not measured figures. Book a call for a full, measured Lighthouse audit.
-                  </p>
-                </div>
-              )}
-
               {/* Lighthouse unavailable: the security half is still fully measured */}
-              {result.measured && result.psiUnavailable && (
-                <div className="flex items-start gap-3 p-4 rounded-2xl border border-accent/25 bg-accent/5 mb-8">
+              {result.psiUnavailable && (
+                <div className="flex items-start gap-3 p-4 rounded-xl border border-accent/25 bg-accent/5 mb-8">
                   <Shield className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                   <p className="text-ink-2 text-sm leading-relaxed">
-                    <span className="font-medium text-ink">Security report only.</span> The Google Lighthouse
+                    <span className="font-medium text-ink">Partial report.</span> The Google Lighthouse
                     {result.psiUnavailable === 'timeout' ? ' scan timed out' : ' scan was unavailable'} for this run, so
                     performance, SEO and accessibility are not scored below. Everything shown is still measured directly
                     against your live site.
@@ -792,14 +691,19 @@ export default function FreeAudit() {
                 </div>
               )}
 
-              {/* Header */}
+              {/* Without Lighthouse the AI check is the headline; its own title carries the h1. */}
+              {result.psiUnavailable && result.visibility ? (
+                <h1 className="t-h2 mb-10 break-words">
+                  Results for <span className="serif-em text-accent">{result.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                </h1>
+              ) : (
+                <>
+              {/* Overall grade */}
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 mb-14">
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 text-xs text-ink-2 font-medium uppercase tracking-widest mb-4">
+                  <div className="flex items-center gap-2 text-sm text-ink-2 mb-4">
                     <span>
-                      {!result.measured ? 'Preliminary Review'
-                        : result.psiUnavailable ? 'Live Security Report'
-                        : 'Live Lighthouse Report'}
+                      {result.psiUnavailable ? 'Live scan, without Lighthouse' : 'Live scan'}
                     </span>
                     <span>·</span>
                     <a href={result.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-accent transition-colors truncate max-w-[220px]">
@@ -812,7 +716,7 @@ export default function FreeAudit() {
                     </span>
                     <div>
                       <h1 className="text-3xl md:text-4xl font-display font-[560] tracking-[-0.035em] leading-none">
-                        Overall Grade
+                        {result.psiUnavailable ? 'Security grade' : 'Overall grade'}
                       </h1>
                       <p className="text-ink-2 text-sm mt-1">
                         {result.psiUnavailable
@@ -834,11 +738,35 @@ export default function FreeAudit() {
                 </div>
               </div>
 
-              {/* Category scores */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                </>
+              )}
+
+              {result.visibility && <VisibilityReport scan={result.visibility} />}
+
+              {/* Top priorities (AI-interpreted business impact) */}
+              {result.topFixes.length > 0 && (
+                <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
+                  className="p-8 rounded-xl border border-accent/20 bg-accent/5 mb-6">
+                  <h2 className="t-h3 mb-5">{result.topFixes.length === 1 ? 'Fix this first' : `Your top ${result.topFixes.length} priorities`}</h2>
+                  <div className="space-y-4">
+                    {result.topFixes.map((fix, i) => (
+                      <div key={i} className="flex items-start gap-4">
+                        <span className="text-accent font-display font-[560] text-2xl leading-none shrink-0 mt-0.5">{i + 1}</span>
+                        <p className="text-ink leading-relaxed">{fix}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {result.conversion && (
+                    <p className="text-ink-3 text-sm leading-relaxed mt-6 pt-6 border-t border-line">{result.conversion}</p>
+                  )}
+                </motion.div>
+              )}
+
+              {/* Category scores. With security alone, the full section below says it all. */}
+              {!result.psiUnavailable && <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
                 {result.categories.map((cat, i) => (
                   <motion.div key={cat.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
-                    className="p-6 rounded-2xl border border-line bg-elev">
+                    className="p-6 rounded-xl border border-line bg-elev">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl bg-elev border border-line flex items-center justify-center">
@@ -851,8 +779,8 @@ export default function FreeAudit() {
                         <span className="text-ink-2 text-xs ml-1">/100</span>
                       </div>
                     </div>
-                    <div className="h-1 w-full bg-elev rounded-full mb-4 overflow-hidden">
-                      <motion.div className="h-full rounded-full" style={{ background: SCORE_COLORS[cat.level], boxShadow: `0 0 8px ${SCORE_COLORS[cat.level]}` }}
+                    <div className="h-1 w-full bg-line rounded-full mb-4 overflow-hidden">
+                      <motion.div className="h-full rounded-full" style={{ background: SCORE_COLORS[cat.level] }}
                         initial={{ width: 0 }} animate={{ width: `${cat.score}%` }} transition={{ duration: 1, delay: i * 0.08 + 0.3, ease: [0.22, 1, 0.36, 1] }} />
                     </div>
                     <div className="space-y-1.5">
@@ -872,18 +800,18 @@ export default function FreeAudit() {
                     </div>
                   </motion.div>
                 ))}
-              </div>
+              </div>}
 
               {/* Core Web Vitals */}
               {result.vitals.length > 0 && (
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-                  className="p-8 rounded-2xl border border-line bg-elev mb-6">
+                  className="p-8 rounded-xl border border-line bg-elev mb-6">
                   <div className="flex items-center justify-between gap-2 mb-6">
                     <div className="flex items-center gap-2">
                       <Gauge className="w-4 h-4 text-accent" />
-                      <p className="text-xs font-bold uppercase tracking-widest text-accent">Core Web Vitals</p>
+                      <h2 className="t-h3">Core Web Vitals</h2>
                     </div>
-                    <span className="text-[10px] uppercase tracking-wider font-medium px-2 py-1 rounded-full border border-line text-ink-3">
+                    <span className="text-xs font-medium px-2 py-1 rounded-full border border-line text-ink-3">
                       {result.fieldData ? 'Real-user data · 28-day' : 'Lab estimate · single run'}
                     </span>
                   </div>
@@ -891,8 +819,8 @@ export default function FreeAudit() {
                     {result.vitals.map(v => (
                       <div key={v.key} className="text-center">
                         <div className="font-display font-[560] text-2xl mb-1" style={{ color: VITAL_COLORS[v.rating] }}>{v.value}</div>
-                        <div className="text-[10px] uppercase tracking-wider text-ink-3 font-medium leading-tight mb-1">{v.label}</div>
-                        <div className="text-[10px] text-ink-2">{v.threshold}</div>
+                        <div className="text-xs text-ink-3 font-medium leading-tight mb-1">{v.label}</div>
+                        <div className="text-xs text-ink-2">{v.threshold}</div>
                       </div>
                     ))}
                   </div>
@@ -902,27 +830,27 @@ export default function FreeAudit() {
               {/* Security report (Observatory-calibrated) */}
               {result.security && (
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
-                  className="p-8 rounded-2xl border border-line bg-elev mb-6">
+                  className="p-8 rounded-xl border border-line bg-elev mb-6">
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-6">
                     <div className="flex items-center gap-2">
                       <Shield className="w-4 h-4 shrink-0 text-accent" />
-                      <p className="text-xs font-bold uppercase tracking-widest text-accent whitespace-nowrap">Security Report</p>
+                      <h2 className="t-h3 whitespace-nowrap">Security</h2>
                     </div>
                     <div className="flex items-center gap-3 ml-auto">
-                      <span className="text-[10px] uppercase tracking-wider font-medium px-2 py-1 rounded-full border border-line text-ink-3 whitespace-nowrap">
+                      <span className="text-xs font-medium px-2 py-1 rounded-full border border-line text-ink-3 whitespace-nowrap">
                         Mozilla Observatory scale
                       </span>
                       <span className="font-display font-[560] text-3xl leading-none" style={{ color: SCORE_COLORS[getLevel(result.security.score)] }}>
-                        {result.security.grade}
+                        {result.security.grade} <span className="text-sm font-normal text-ink-3">{result.security.score}/100</span>
                       </span>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    {result.security.findings.map(f => (
+                    {result.security.findings.filter(f => f.severity !== 'pass').map(f => (
                       <div key={f.id} className="flex items-start gap-3 border-b border-line pb-3 last:border-0 last:pb-0">
                         <span
-                          className="text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded-md shrink-0 mt-0.5 w-[64px] text-center"
+                          className="text-xs font-medium px-2 py-1 rounded-md shrink-0 mt-0.5 w-[4.75rem] text-center"
                           style={{ color: SEVERITY_COLORS[f.severity], background: `${SEVERITY_COLORS[f.severity]}1A` }}
                         >
                           {SEVERITY_LABELS[f.severity]}
@@ -940,32 +868,43 @@ export default function FreeAudit() {
                     ))}
                   </div>
 
-                  <p className="text-ink-2 text-[11px] leading-relaxed mt-6 pt-5 border-t border-line">
+                  {result.security.findings.some(f => f.severity === 'pass') && (
+                    <details className="mt-5 pt-5 border-t border-line">
+                      <summary className="cursor-pointer text-sm text-ink-2 hover:text-ink">
+                        {result.security.findings.filter(f => f.severity === 'pass').length} checks passed
+                      </summary>
+                      <ul className="mt-4 space-y-2 text-sm text-ink-2">
+                        {result.security.findings.filter(f => f.severity === 'pass').map(f => <li key={f.id}>{f.title}</li>)}
+                      </ul>
+                    </details>
+                  )}
+
+                  <p className="text-ink-2 text-xs leading-relaxed mt-6 pt-5 border-t border-line">
                     Scored live against your real HTTP response using the Mozilla HTTP Observatory methodology, starting at 100 and applying each modifier above. Checks cover HTTPS enforcement, HSTS, Content Security Policy, clickjacking, cookie flags, CORS, Subresource Integrity, mixed content and version disclosure.
                   </p>
                 </motion.div>
               )}
 
-              {/* Revenue risk */}
-              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
-                className="p-8 rounded-2xl border mb-6" style={{ borderColor: `${RISK_COLORS[result.revenueRisk.level]}40`, background: `${RISK_COLORS[result.revenueRisk.level]}0D` }}>
+              {/* Revenue risk: with security alone it would only repeat the section above. */}
+              {!result.psiUnavailable && <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
+                className="p-8 rounded-xl border mb-6" style={{ borderColor: `${RISK_COLORS[result.revenueRisk.level]}40`, background: `${RISK_COLORS[result.revenueRisk.level]}0D` }}>
                 <div className="flex items-center gap-3 mb-3">
                   <TrendingDown className="w-5 h-5" style={{ color: RISK_COLORS[result.revenueRisk.level] }} />
-                  <span className="text-xs font-bold uppercase tracking-widest" style={{ color: RISK_COLORS[result.revenueRisk.level] }}>
-                    Bounce Risk: {result.revenueRisk.level}
+                  <span className="text-sm font-medium" style={{ color: RISK_COLORS[result.revenueRisk.level] }}>
+                    Risk of losing visitors: {result.revenueRisk.level}
                   </span>
                 </div>
                 <p className="text-ink font-medium text-lg mb-2">{result.revenueRisk.headline}</p>
                 <p className="text-ink-2 leading-relaxed">{result.revenueRisk.detail}</p>
-              </motion.div>
+              </motion.div>}
 
               {/* Speed opportunities (real ms savings) */}
               {result.opportunities.length > 0 && (
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}
-                  className="p-8 rounded-2xl border border-line bg-elev mb-6">
+                  className="p-8 rounded-xl border border-line bg-elev mb-6">
                   <div className="flex items-center gap-2 mb-5">
                     <Clock className="w-4 h-4 text-accent" />
-                    <p className="text-xs font-bold uppercase tracking-widest text-accent">Biggest Speed Wins</p>
+                    <h2 className="t-h3">Biggest speed wins</h2>
                   </div>
                   <div className="space-y-3">
                     {result.opportunities.map((o, i) => (
@@ -978,50 +917,29 @@ export default function FreeAudit() {
                 </motion.div>
               )}
 
-              {/* Top priorities (AI-interpreted business impact) */}
-              {result.topFixes.length > 0 && (
-                <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-                  className="p-8 rounded-2xl border border-accent/20 bg-accent/5 mb-6">
-                  <p className="text-xs font-bold uppercase tracking-widest text-accent mb-5">Your Top 3 Priorities</p>
-                  <div className="space-y-4">
-                    {result.topFixes.map((fix, i) => (
-                      <div key={i} className="flex items-start gap-4">
-                        <span className="text-accent font-display font-[560] text-2xl leading-none shrink-0 mt-0.5">{i + 1}</span>
-                        <p className="text-ink leading-relaxed">{fix}</p>
-                      </div>
-                    ))}
-                  </div>
-                  {result.conversion && (
-                    <p className="text-ink-3 text-sm leading-relaxed mt-6 pt-6 border-t border-line">{result.conversion}</p>
-                  )}
-                </motion.div>
-              )}
-
               {/* CTA */}
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }}
-                className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 p-8 rounded-2xl border border-line bg-elev/80">
+                className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 p-8 rounded-xl border border-line bg-elev/80">
                 <div>
-                  <p className="text-ink-3 text-xs font-bold uppercase tracking-widest mb-2">Ready to fix it?</p>
+                  <p className="text-ink-3 text-sm mb-2">Ready to fix it?</p>
                   <p className="text-ink font-medium text-lg max-w-md">{result.cta}</p>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                   <a href="https://calendly.com/canvexstudio/30min" target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-6 py-3.5 bg-accent text-accent-ink rounded-full font-semibold text-sm hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
-                    <CalendarDays className="w-4 h-4" />Book a Free Call
+                    className="flex items-center gap-2 px-6 py-3.5 bg-accent text-accent-ink rounded-full font-semibold text-sm transition-all whitespace-nowrap">
+                    <CalendarDays className="w-4 h-4" />Book a free call
                   </a>
                   <button onClick={reset}
                     className="flex items-center gap-2 px-6 py-3.5 border border-line-strong rounded-full font-medium text-sm text-ink-2 hover:text-ink hover:border-line-strong transition-all whitespace-nowrap">
-                    Audit Another Site
+                    Check another site
                   </button>
                 </div>
               </motion.div>
 
               <p className="text-center text-ink-2 text-xs mt-8">
-                {!result.measured
-                  ? 'Preliminary AI review · Full measured audit by '
-                  : result.psiUnavailable
-                    ? 'Measured live against the Mozilla Observatory scale · Interpreted by '
-                    : 'Measured live with Google Lighthouse · Interpreted by '}
+                {result.psiUnavailable
+                  ? 'Measured live against the Mozilla Observatory scale. Explained by '
+                  : 'Measured live with Google Lighthouse. Explained by '}
                 <Link to="/" className="text-accent underline underline-offset-2 hover:decoration-2">Canvex Studio</Link>, New York
               </p>
             </motion.div>

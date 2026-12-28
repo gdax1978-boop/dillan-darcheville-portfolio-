@@ -21,7 +21,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { POSTS } from '../src/data/posts';
 import { projectsData } from '../src/data/caseStudies';
 import { STATIC_PAGES } from '../src/data/staticPages';
-import { blogPostSchemas, caseStudySchemas, homeSchemas, SITE, workSchemas } from '../src/data/schemas';
+import { blogIndexSchemas, blogPostSchemas, caseStudySchemas, homeSchemas, OG_IMAGE, serviceSchemas, SITE, workSchemas } from '../src/data/schemas';
+import { sortedPosts } from '../src/data/posts';
+import { SERVICE_LINKS, WORK_LINKS } from '../src/data/nav';
+import { SERVICES, servicePath } from '../src/data/services';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -45,7 +48,7 @@ interface Route {
  * Case studies carry no per-project date, so they share one. Bump this when a
  * case study's copy is revised so Google sees the page as genuinely updated.
  */
-const CASE_STUDY_LASTMOD = '2026-09-24';
+const CASE_STUDY_LASTMOD = '2026-12-27';
 
 /** Escape for use inside an HTML attribute value or text node. */
 function esc(s: string): string {
@@ -72,7 +75,25 @@ function abs(url: string): string {
   return /^https?:\/\//.test(url) ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`;
 }
 
+/** nav.ts repeats a few titles to keep the first download small. Refuse to ship a mismatch. */
+function assertNavMatches() {
+  const same = (x: unknown, y: unknown, what: string) => {
+    if (JSON.stringify(x) !== JSON.stringify(y)) throw new Error(`src/data/nav.ts is out of date: ${what}`);
+  };
+  same(SERVICE_LINKS, SERVICES.map((s) => [s.name, servicePath(s)]), 'SERVICE_LINKS');
+  same(WORK_LINKS, Object.values(projectsData).map((p) => [p.title, `/case-study/${p.slug}`]), 'WORK_LINKS');
+}
+
+function staticJsonLd(route: string): object[] | undefined {
+  if (route === '/') return homeSchemas;
+  if (route === '/work') return workSchemas(Object.values(projectsData));
+  if (route === '/blog') return blogIndexSchemas(sortedPosts());
+  const service = SERVICES.find((s) => servicePath(s) === route);
+  return service ? serviceSchemas(service) : undefined;
+}
+
 function buildRoutes(): Route[] {
+  assertNavMatches();
   const routes: Route[] = STATIC_PAGES.map((p) => ({
     path: p.path,
     title: p.title,
@@ -80,15 +101,14 @@ function buildRoutes(): Route[] {
     ogType: p.ogType,
     // ContactPage, service ItemList, and FAQPage belong to the homepage only.
     // They used to be hardcoded in index.html, which put them on every route.
-    jsonLd: p.path === '/' ? homeSchemas : p.path === '/work' ? workSchemas(Object.values(projectsData)) : undefined,
+    jsonLd: staticJsonLd(p.path),
     priority: p.priority,
     changefreq: p.changefreq,
     lastmod: p.lastmod,
     ...(p.path === '/'
       ? {
-          image: `${SITE}/dillan-profile.webp`,
-          imageTitle:
-            'Dillan Darcheville, Web Designer & Developer, Canvex Studio, New York',
+          image: OG_IMAGE,
+          imageTitle: 'Canvex Studio: websites built to be found by people, by Google and by AI',
         }
       : {}),
   }));
@@ -99,12 +119,11 @@ function buildRoutes(): Route[] {
       title: post.seoTitle,
       description: post.description,
       ogType: 'article',
-      image: post.image,
+      image: `${SITE}/og/${post.slug}.jpg`,
       jsonLd: blogPostSchemas(post),
       priority: 0.8,
       changefreq: 'monthly',
       lastmod: post.isoDate,
-      imageTitle: `${post.title}, Canvex Studio`,
     });
   }
 
@@ -114,7 +133,7 @@ function buildRoutes(): Route[] {
       title: `${cs.title} Case Study | Canvex Studio`,
       description: cs.metaDescription,
       ogType: 'article',
-      image: abs(cs.image),
+      image: `${SITE}/og/${cs.slug}.jpg`,
       jsonLd: caseStudySchemas(cs),
       priority: 0.9,
       changefreq: 'monthly',
@@ -133,14 +152,15 @@ function setMeta(html: string, attr: 'name' | 'property', key: string, value: st
     console.warn(`  ! no <meta ${attr}="${key}"> in template, skipped`);
     return html;
   }
-  return html.replace(re, `$1${esc(value)}$2`);
+  // A function, not a string: in a string, the "$1" of "$1,500" is a group reference.
+  return html.replace(re, (_m, before: string, after: string) => before + esc(value) + after);
 }
 
 function renderRoute(template: string, route: Route, appHtml: string): string {
   const url = route.path === '/' ? `${SITE}/` : `${SITE}${route.path}`;
   let html = template;
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(route.title)}</title>`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(route.title)}</title>`);
   html = html.replace(
     /(<link rel="canonical" href=")[^"]*(")/i,
     `$1${esc(url)}$2`
@@ -167,10 +187,10 @@ function renderRoute(template: string, route: Route, appHtml: string): string {
     const script = `<script type="application/ld+json" id="page-jsonld">${JSON.stringify(
       route.jsonLd
     ).replace(/</g, '\\u003c')}</script>`;
-    html = html.replace('</head>', `  ${script}\n  </head>`);
+    html = html.replace('</head>', () => `  ${script}\n  </head>`);
   }
 
-  html = html.replace('<div id="root"></div>', `<div id="root">${emailOff(appHtml)}</div>`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${emailOff(appHtml)}</div>`);
 
   return html;
 }
@@ -225,7 +245,7 @@ function render404(template: string, appHtml: string): string {
   html = html.replace(/\s*<link rel="canonical"[^>]*>/i, '');
   html = html.replace(/(<meta name="robots" content=")[^"]*(")/i, '$1noindex, follow$2');
   html = html.replace('<html lang="en">', '<html lang="en" data-404>');
-  html = html.replace('<div id="root"></div>', `<div id="root">${emailOff(appHtml)}</div>`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${emailOff(appHtml)}</div>`);
   return html;
 }
 
